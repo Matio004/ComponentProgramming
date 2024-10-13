@@ -5,12 +5,18 @@ import java.util.Random;
 
 import static java.lang.Math.floorMod;
 
-public class GameBoard {
+public class GameOfLifeBoard {
     private boolean[][] board;
     private final int width;
     private final int height;
 
-    public GameBoard(int width, int height) {
+    /**
+     * Creates nested boolean tabel of given size and puts in random values
+     *
+     * @param width int width of the board
+     * @param height int height of the board
+     */
+    public GameOfLifeBoard(int width, int height) {
         this.width = width;
         this.height = height;
         board = new boolean[height][width];
@@ -23,12 +29,25 @@ public class GameBoard {
         }
     }
 
-    public GameBoard(boolean[][] board, int width, int height) {
+    /**
+     * Clones given tabel
+     *
+     * @param board 2 dimensional tabel
+     * @param width int width of the board
+     * @param height int height of the board
+     */
+    public GameOfLifeBoard(boolean[][] board, int width, int height) {
         this.width = width;
         this.height = height;
         this.board = board.clone();
     }
 
+    /**
+     *
+     * @param x col index
+     * @param y row index
+     * @return count of neighbours for tile of given coordinates. Max neighbours = 8
+     */
     private int countNeighbours(int x, int y) {
         int count = 0;
 
@@ -47,6 +66,10 @@ public class GameBoard {
         return count;
     }
 
+    /**
+     * Updates temp tabel and replaces current based on following rules:
+     *
+     */
     public void doStep() {
         boolean[][] temp = new boolean[height][width];
 
@@ -69,6 +92,10 @@ public class GameBoard {
         board = temp;
     }
 
+    /**
+     *
+     * @return Returns copy
+     */
     public boolean[][] getBoard() {
         return board.clone();
     }

@@ -1,18 +1,18 @@
-import org.example.GameBoard;
+import org.example.GameOfLifeBoard;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class GameBoardTest {
+public class GameOfLifeBoardTest {
 
     @Test
-    public void testGameBoard() {
-        GameBoard gameBoard = new GameBoard(3, 3);
-        GameBoard gameBoard1 = new GameBoard(3, 3);
+    public void testGameOfLifeBoard() {
+        GameOfLifeBoard gameOfLifeBoard = new GameOfLifeBoard(3, 3);
+        GameOfLifeBoard gameOfLifeBoard1 = new GameOfLifeBoard(3, 3);
 
-        assertFalse(Arrays.deepEquals(gameBoard.getBoard(), gameBoard1.getBoard()));
+        assertFalse(Arrays.deepEquals(gameOfLifeBoard.getBoard(), gameOfLifeBoard1.getBoard()));
     }
 
     @Test
@@ -32,14 +32,14 @@ public class GameBoardTest {
                 {false, true, true, false},
                 {false, false, false, false}
         };
-        GameBoard gameBoard = new GameBoard(testBoard, 4, 4);
-        gameBoard.doStep();
+        GameOfLifeBoard gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
+        gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameBoard.getBoard(), expectedBoard);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
 
         // Alive with 3 neighbours
-        gameBoard.doStep();
-        assertArrayEquals(gameBoard.getBoard(), expectedBoard);
+        gameOfLifeBoard.doStep();
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
 
         // Alive with 1 neighbour
         final boolean[][] testBoard1 = {
@@ -56,10 +56,10 @@ public class GameBoardTest {
                 {false, false, false, false}
         };
 
-        gameBoard = new GameBoard(testBoard1, 4, 4);
-        gameBoard.doStep();
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard1, 4, 4);
+        gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameBoard.getBoard(), expectedBoard1);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard1);
 
         // Alive with 0 neighbours
         final boolean[][] testBoard2 = {
@@ -74,10 +74,10 @@ public class GameBoardTest {
                 {false, false, false}
         };
 
-        gameBoard = new GameBoard(testBoard2, 3, 3);
-        gameBoard.doStep();
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard2, 3, 3);
+        gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameBoard.getBoard(), expectedBoard2);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard2);
 
         // Alive with 4 neighbours
         final boolean[][] testBoard3 = {
@@ -96,10 +96,10 @@ public class GameBoardTest {
                 {false, false, false, false, false}
         };
 
-        gameBoard = new GameBoard(testBoard3, 5, 5);
-        gameBoard.doStep();
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard3, 5, 5);
+        gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameBoard.getBoard(), expectedBoard3);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard3);
 
         // Border case
         final boolean[][] testBoard4 = {
@@ -118,9 +118,9 @@ public class GameBoardTest {
                 {false, false, false, false, false}
         };
 
-        gameBoard = new GameBoard(testBoard4, 5, 5);
-        gameBoard.doStep();
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard4, 5, 5);
+        gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameBoard.getBoard(), expectedBoard4);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard4);
     }
 }
