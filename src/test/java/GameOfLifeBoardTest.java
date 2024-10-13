@@ -6,121 +6,119 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameOfLifeBoardTest {
+    int[] testBoard;
+    int[] expectedBoard;
+
+    GameOfLifeBoard gameOfLifeBoard;
 
     @Test
     public void testGameOfLifeBoard() {
-        GameOfLifeBoard gameOfLifeBoard = new GameOfLifeBoard(3, 3);
+        gameOfLifeBoard = new GameOfLifeBoard(3, 3);
         GameOfLifeBoard gameOfLifeBoard1 = new GameOfLifeBoard(3, 3);
 
-        assertFalse(Arrays.deepEquals(gameOfLifeBoard.getBoard(), gameOfLifeBoard1.getBoard()));
+        assertFalse(Arrays.equals(gameOfLifeBoard.getBoard(), gameOfLifeBoard1.getBoard()));
     }
 
     @Test
-    public void testDoStep() {
+    public void testDoStepDead2Neighbours() {
         // Dead with neighbours
         // Alive with 2 neighbours
-        final boolean[][] testBoard = {
-                {false, false, false, false},
-                {false, true, true, false},
-                {false, true, false, false},
-                {false, false, false, false}
-        };
+        testBoard = new int[]{608};
 
-        final boolean[][] expectedBoard = {
-                {false, false, false, false},
-                {false, true, true, false},
-                {false, true, true, false},
-                {false, false, false, false}
-        };
-        GameOfLifeBoard gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
+        expectedBoard = new int[]{1632};
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
         gameOfLifeBoard.doStep();
 
         assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+    }
 
+    @Test
+    public void testDoStepAlive3Neighbours() {
         // Alive with 3 neighbours
+        testBoard = new int[]{1632};
+        expectedBoard = new int[]{1632};
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
         gameOfLifeBoard.doStep();
+
         assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+    }
 
+    @Test
+    public void testDoStepAlive1Neighbour() {
         // Alive with 1 neighbour
-        final boolean[][] testBoard1 = {
-                {false, false, false, false},
-                {false, false, false, false},
-                {false, true, true, false},
-                {false, false, false, false}
-        };
+        testBoard = new int[]{1536};
 
-        final boolean[][] expectedBoard1 = {
-                {false, false, false, false},
-                {false, false, false, false},
-                {false, false, false, false},
-                {false, false, false, false}
-        };
+        expectedBoard = new int[]{0};
 
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard1, 4, 4);
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard1);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+    }
 
+    @Test
+    public void testDoStepAlive0Neighbours() {
         // Alive with 0 neighbours
-        final boolean[][] testBoard2 = {
-                {false, false, false},
-                {false, true, false},
-                {false, false, false}
-        };
+        testBoard = new int[]{16};
 
-        final boolean[][] expectedBoard2 = {
-                {false, false, false},
-                {false, false, false},
-                {false, false, false}
-        };
+        expectedBoard = new int[]{0};
 
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard2, 3, 3);
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard2);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+    }
 
+    @Test
+    public void testDoStepAlive4Neighbours() {
         // Alive with 4 neighbours
-        final boolean[][] testBoard3 = {
-                {false, false, false, false, false},
-                {false, false, true, false, false},
-                {false, true, true, true, false},
-                {false, false, true, false, false},
-                {false, false, false, false, false}
-        };
+        testBoard = new int[]{145_536};
 
-        final boolean[][] expectedBoard3 = {
-                {false, false, false, false, false},
-                {false, true, true, true, false},
-                {false, true, false, true, false},
-                {false, true, true, true, false},
-                {false, false, false, false, false}
-        };
+        expectedBoard = new int[]{469_440};
 
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard3, 5, 5);
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard3);
-
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+    }
+    @Test
+    public void testDoStepBorderCase() {
         // Border case
-        final boolean[][] testBoard4 = {
-                {false, false, false, false, false},
-                {false, false, false, false, false},
-                {true, false, false, false, true},
-                {true, false, false, false, false},
-                {false, false, false, false, false}
-        };
+        testBoard = new int[]{50_176};
 
-        final boolean[][] expectedBoard4 = {
-                {false, false, false, false, false},
-                {false, false, false, false, false},
-                {true, false, false, false, true},
-                {true, false, false, false, true},
-                {false, false, false, false, false}
-        };
+        expectedBoard = new int[]{574_464};
 
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard4, 5, 5);
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard4);
+        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+    }
+
+    @Test
+    public void testDoStepExtra() {
+        // extra test
+        testBoard = new int[]{
+                0b00_001000_000000_000000_000000_000000,
+                0b0000_000000_000000_000000_000000_0110
+        };
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 6, 6);
+        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+        gameOfLifeBoard.doStep();
+        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+        gameOfLifeBoard.doStep();
+        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+        gameOfLifeBoard.doStep();
+        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+    }
+
+    @Test
+    public void testGetBoard() {
+        testBoard = new int[]{16};
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        int[] temp = gameOfLifeBoard.getBoard();
+        temp[0] = 120;
+
+        assertFalse(Arrays.equals(gameOfLifeBoard.getBoard(), temp));
+        assertArrayEquals(gameOfLifeBoard.getBoard(), testBoard);
     }
 }
