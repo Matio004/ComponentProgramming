@@ -2,6 +2,7 @@ package org.example;
 
 
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.Random;
 
 import static java.lang.Math.floorMod;
@@ -83,7 +84,7 @@ public class GameOfLifeBoard {
      * @param x col
      * @return true - alive; false - dead
      */
-    private boolean get(int y, int x) {
+    public boolean get(int y, int x) {
         int mask = 1;
         mask <<= getIndex(y, x);
 
@@ -153,28 +154,28 @@ public class GameOfLifeBoard {
     }
 
     /**
-     * Safety requirements force to return copy.
-     * Returns raw tabel of int. Hard to read.
-     * @return Returns copy
+     * Auto generated method.
+     * @param o any object
+     * @return true - equal; false - not
      */
-    public int[] getBoard() {
-        return board.clone();
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        GameOfLifeBoard that = (GameOfLifeBoard) o;
+        return width == that.width && height == that.height && Objects.deepEquals(board, that.board);
     }
 
     /**
-     * Returns more user-friendly data than getBoard().
-     *
-     * @return table of String each String is a new row
+     * If hashes are equal it means all attributes are the same.
+     * @return hash code
      */
-    public String[] getStringBoard() {
-        String[] strings = new String[height];
-
-        for (int i = 0; i < height; i++) {
-            strings[i] = "";
-            for (int j = 0; j < width; j++) {
-                strings[i] += get(i, j) ? 1 : 0;
-            }
-        }
-        return strings;
+    @Override
+    public int hashCode() {
+        return Objects.hash(Arrays.hashCode(board), width, height);
     }
 }

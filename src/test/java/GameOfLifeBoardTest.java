@@ -2,15 +2,15 @@ import org.example.GameOfLifeBoard;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameOfLifeBoardTest {
-    int[] testBoard;
+    int[] testBoard = new int[]{16};
     int[] expectedBoard;
 
     GameOfLifeBoard gameOfLifeBoard;
+    GameOfLifeBoard gameOfLifeBoard1;
 
     /**
      * Testing the constructor of GameOfLifeBoard
@@ -19,9 +19,9 @@ public class GameOfLifeBoardTest {
     @Test
     public void testGameOfLifeBoard() {
         gameOfLifeBoard = new GameOfLifeBoard(3, 3);
-        GameOfLifeBoard gameOfLifeBoard1 = new GameOfLifeBoard(3, 3);
+        gameOfLifeBoard1 = new GameOfLifeBoard(3, 3);
 
-        assertFalse(Arrays.equals(gameOfLifeBoard.getBoard(), gameOfLifeBoard1.getBoard()));
+        assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -35,9 +35,10 @@ public class GameOfLifeBoardTest {
 
         expectedBoard = new int[]{1632};
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -49,9 +50,10 @@ public class GameOfLifeBoardTest {
         testBoard = new int[]{1632};
         expectedBoard = new int[]{1632};
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -65,9 +67,10 @@ public class GameOfLifeBoardTest {
         expectedBoard = new int[]{0};
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4);
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -81,9 +84,10 @@ public class GameOfLifeBoardTest {
         expectedBoard = new int[]{0};
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 3, 3);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -97,10 +101,10 @@ public class GameOfLifeBoardTest {
         expectedBoard = new int[]{469_440};
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5);
-        gameOfLifeBoard.getBoard();
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -116,9 +120,10 @@ public class GameOfLifeBoardTest {
         expectedBoard = new int[]{574_464};
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5);
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5);
         gameOfLifeBoard.doStep();
 
-        assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
@@ -126,20 +131,25 @@ public class GameOfLifeBoardTest {
      */
     @DisplayName("Board with binary representation")
     @Test
-    public void testDoStepExtra() {
-        // extra test
+    public void testDoStepManyPieces() {
+        // Multiple board pieces
         testBoard = new int[]{
                 0b00_001000_000000_000000_000000_000000,
                 0b0000_000000_000000_000000_000000_0110
         };
+        expectedBoard = new int[]{
+
+        };
+
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 6, 6);
-        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 6, 6);
+
         gameOfLifeBoard.doStep();
-        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+
         gameOfLifeBoard.doStep();
-        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+
         gameOfLifeBoard.doStep();
-        System.out.println(Arrays.toString(gameOfLifeBoard.getBoard()));
+
     }
 
     /**
@@ -148,13 +158,67 @@ public class GameOfLifeBoardTest {
      */
     @Test
     @DisplayName("Returning a copy of a board state")
-    public void testGetBoard() {
+    public void testGet() {
         testBoard = new int[]{16};
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
-        int[] temp = gameOfLifeBoard.getBoard();
-        temp[0] = 120;
 
-        assertFalse(Arrays.equals(gameOfLifeBoard.getBoard(), temp));
-        assertArrayEquals(gameOfLifeBoard.getBoard(), testBoard);
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (i == 1 && j == 1) {
+                    continue;
+                }
+                assertFalse(gameOfLifeBoard.get(i, j));
+            }
+        }
+        assertTrue(gameOfLifeBoard.get(1, 1));
+    }
+
+    @Test
+    public void testEqualsSameObjects() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        gameOfLifeBoard1 = gameOfLifeBoard;
+
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
+    }
+
+    @Test
+    public void testEqualsNull() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        assertNotEquals(gameOfLifeBoard, null);
+    }
+
+    @Test
+    public void testEqualsOtherClass() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        assertNotEquals(gameOfLifeBoard, new Object());
+    }
+
+    @Test
+    public void testEqualsDifferentWidth() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 4, 3);
+        assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
+    }
+
+    @Test
+    public void testEqualsDifferentHeight() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 4);
+        assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
+    }
+
+    @Test
+    public void testEqualsDifferentBoard() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        gameOfLifeBoard1 = new GameOfLifeBoard(new int[]{17}, 3, 3);
+        assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
+    }
+
+    @Test
+    public void testHashCode() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
+        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 3);
+
+        assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
     }
 }
