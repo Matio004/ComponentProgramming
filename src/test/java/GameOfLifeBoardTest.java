@@ -247,5 +247,8 @@ public class GameOfLifeBoardTest {
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 3);
 
         assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
+
+        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 4);
+        assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
     }
 }
