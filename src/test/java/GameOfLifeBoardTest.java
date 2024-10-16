@@ -97,6 +97,7 @@ public class GameOfLifeBoardTest {
         expectedBoard = new int[]{469_440};
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5);
+        gameOfLifeBoard.getBoard();
         gameOfLifeBoard.doStep();
 
         assertArrayEquals(gameOfLifeBoard.getBoard(), expectedBoard);

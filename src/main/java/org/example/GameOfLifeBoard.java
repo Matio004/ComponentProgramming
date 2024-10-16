@@ -1,6 +1,7 @@
 package org.example;
 
 
+import java.util.Arrays;
 import java.util.Random;
 
 import static java.lang.Math.floorMod;
@@ -153,9 +154,27 @@ public class GameOfLifeBoard {
 
     /**
      * Safety requirements force to return copy.
+     * Returns raw tabel of int. Hard to read.
      * @return Returns copy
      */
     public int[] getBoard() {
         return board.clone();
+    }
+
+    /**
+     * Returns more user-friendly data than getBoard().
+     *
+     * @return table of String each String is a new row
+     */
+    public String[] getStringBoard() {
+        String[] strings = new String[height];
+
+        for (int i = 0; i < height; i++) {
+            strings[i] = "";
+            for (int j = 0; j < width; j++) {
+                strings[i] += get(i, j) ? 1 : 0;
+            }
+        }
+        return strings;
     }
 }
