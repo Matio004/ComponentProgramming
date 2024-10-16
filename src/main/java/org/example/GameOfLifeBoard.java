@@ -11,7 +11,7 @@ public class GameOfLifeBoard {
     private final int height;
 
     /**
-     * Creates tabel of int to match size of the board. 1 bit is one cell.
+     * Creates table of int to match size of the board. 1 bit is one cell.
      * Top left corner is the youngest bit.
      *
      * @param width int width of the board
@@ -33,9 +33,9 @@ public class GameOfLifeBoard {
     }
 
     /**
-     * Clones given tabel.
+     * Clones given table.
      *
-     * @param board 2 dimensional tabel
+     * @param board 2 dimensional table
      * @param width int width of the board
      * @param height int height of the board
      */
