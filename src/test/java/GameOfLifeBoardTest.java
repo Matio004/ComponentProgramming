@@ -174,10 +174,9 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     *
+     * Testing if the same newly created objects are equal
      */
     @Test
-    @DisplayName("Testing ")
     public void testEqualsSameObjects() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         gameOfLifeBoard1 = gameOfLifeBoard;
@@ -237,7 +236,11 @@ public class GameOfLifeBoardTest {
         gameOfLifeBoard1 = new GameOfLifeBoard(new int[]{17}, 3, 3);
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
-    
+
+    /**
+     *  Testing that hashes for the objects having the same attributes are equal
+     *  Testing that hashes for the objects having different attributes are different
+     */
     @Test
     public void testHashCode() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
