@@ -13,8 +13,9 @@ public class GameOfLifeBoardTest {
     GameOfLifeBoard gameOfLifeBoard1;
 
     /**
-     * Testing the constructor of GameOfLifeBoard
-     * Asserting that the initial state of the two generated boards (with the same dimensions) is not the same == boards are randomly generated
+     * Testing the constructor of GameOfLifeBoard.
+     * Asserting that the initial state of the two generated boards
+     * (with the same dimensions) is not the same == boards are randomly generated.
      */
     @Test
     public void testGameOfLifeBoard() {
@@ -25,8 +26,9 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the case of an alive cell with two alive neighbours with the expected result being the remaining of alive in the next step
-     * and that a dead cells with three living neighbours comes alive
+     * Testing the case of an alive cell with two alive neighbours
+     * with the expected result being the remaining of alive in the next step
+     * and that a dead cells with three living neighbours comes alive.
      */
     @Test
     @DisplayName("Alive with two neighbors remains alive, dead with three neighbours comes alive")
@@ -42,7 +44,8 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the case of an alive cell with three neighbours with the expected result of remaining alive in the next step
+     * Testing the case of an alive cell with three neighbours
+     * with the expected result of remaining alive in the next step.
      */
     @Test
     @DisplayName("Remaining alive with three neighbours")
@@ -57,7 +60,8 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the case of an alive cell dying from underpopulation in the next step due to having only one neighbour
+     * Testing the case of an alive cell dying from underpopulation
+     * in the next step due to having only one neighbour.
      */
     @Test
     @DisplayName("Dying from underpopulation with only one neighbour")
@@ -74,7 +78,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the case of a single alive cell dying from underpopulation
+     * Testing the case of a single alive cell dying from underpopulation.
      */
     @Test
     @DisplayName("Dying from underpopulation with no neighbours")
@@ -91,7 +95,8 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the case of a cell dying from overpopulation while having 4 neighbours
+     * Testing the case of a cell dying from
+     * overpopulation while having 4 neighbours.
      */
     @Test
     @DisplayName("Dying from overpopulation with 4 neighbours")
@@ -108,8 +113,8 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing a case where a cell near the border of a board is checked
-     * Ensuring correct borders wrapping
+     * Testing a case where a cell near the border of a board is checked.
+     * Ensuring correct borders wrapping.
      */
     @Test
     @DisplayName("Border cell checked")
@@ -127,10 +132,10 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing a case where the board is not fitting one integer
+     * Testing a case where the board is not fitting one integer.
      */
-    @DisplayName("Board not fitting one integer")
     @Test
+    @DisplayName("Board not fitting one integer")
     public void testDoStepManyPieces() {
         // Multiple board pieces
         testBoard = new int[]{
@@ -138,7 +143,8 @@ public class GameOfLifeBoardTest {
                 0b0000_000000_000000_000000_000000_0110
         };
         expectedBoard = new int[]{
-
+                0b00_011000_000000_000000_000000_000000,
+                0b0000_000000_000000_000000_000000_0110
         };
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 6, 6);
@@ -146,15 +152,12 @@ public class GameOfLifeBoardTest {
 
         gameOfLifeBoard.doStep();
 
-        gameOfLifeBoard.doStep();
-
-        gameOfLifeBoard.doStep();
-
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
     /**
-     * Testing the return of a copy of the board state
-     * Ensuring that the returned array does not affect the state
+     * Testing the return of a copy of the board state.
+     * Ensuring that the returned array does not affect the state.
      */
     @Test
     @DisplayName("Returning a copy of a board state")
@@ -174,7 +177,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing if the same newly created objects are equal
+     * Testing if the same newly created objects are equal.
      */
     @Test
     public void testEqualsSameObjects() {
@@ -185,7 +188,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing null board
+     * Testing null board.
      */
     @Test
     @DisplayName("Testing equality - null board")
@@ -195,7 +198,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing equality between new identical objects
+     * Testing equality between new identical objects.
      */
     @Test
     @DisplayName("Testing equality - new object")
@@ -205,7 +208,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the lack of equality between boards of different widths
+     * Testing the lack of equality between boards of different widths.
      */
     @Test
     @DisplayName("Testing the lack of equality between boards of different widths")
@@ -216,7 +219,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the lack of equality between boards of different heights
+     * Testing the lack of equality between boards of different heights.
      */
     @Test
     @DisplayName("Testing the lack of equality between boards of different heights")
@@ -227,7 +230,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the lack of equality between different boards
+     * Testing the lack of equality between different boards.
      */
     @Test
     @DisplayName("Testing the lack of equality between different boards")
@@ -238,8 +241,8 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     *  Testing that hashes for the objects having the same attributes are equal
-     *  Testing that hashes for the objects having different attributes are different
+     *  Testing that hashes for the objects having the same attributes are equal.
+     *  Testing that hashes for the objects having different attributes are different.
      */
     @Test
     public void testHashCode() {
@@ -249,6 +252,6 @@ public class GameOfLifeBoardTest {
         assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
 
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 4);
-        assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
+        assertNotEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
     }
 }
