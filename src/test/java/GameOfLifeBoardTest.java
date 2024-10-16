@@ -127,9 +127,9 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Visual conformation of the game's behaviour done by displaying a binary representation
+     * Testing a case where the board is not fitting one integer
      */
-    @DisplayName("Board with binary representation")
+    @DisplayName("Board not fitting one integer")
     @Test
     public void testDoStepManyPieces() {
         // Multiple board pieces
@@ -173,7 +173,11 @@ public class GameOfLifeBoardTest {
         assertTrue(gameOfLifeBoard.get(1, 1));
     }
 
+    /**
+     *
+     */
     @Test
+    @DisplayName("Testing ")
     public void testEqualsSameObjects() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         gameOfLifeBoard1 = gameOfLifeBoard;
@@ -181,39 +185,59 @@ public class GameOfLifeBoardTest {
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
+    /**
+     * Testing null board
+     */
     @Test
+    @DisplayName("Testing equality - null board")
     public void testEqualsNull() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         assertNotEquals(gameOfLifeBoard, null);
     }
 
+    /**
+     * Testing equality between new identical objects
+     */
     @Test
+    @DisplayName("Testing equality - new object")
     public void testEqualsOtherClass() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         assertNotEquals(gameOfLifeBoard, new Object());
     }
 
+    /**
+     * Testing the lack of equality between boards of different widths
+     */
     @Test
+    @DisplayName("Testing the lack of equality between boards of different widths")
     public void testEqualsDifferentWidth() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 4, 3);
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
+    /**
+     * Testing the lack of equality between boards of different heights
+     */
     @Test
+    @DisplayName("Testing the lack of equality between boards of different heights")
     public void testEqualsDifferentHeight() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 4);
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
+    /**
+     * Testing the lack of equality between different boards
+     */
     @Test
+    @DisplayName("Testing the lack of equality between different boards")
     public void testEqualsDifferentBoard() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
         gameOfLifeBoard1 = new GameOfLifeBoard(new int[]{17}, 3, 3);
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
-
+    
     @Test
     public void testHashCode() {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3);
