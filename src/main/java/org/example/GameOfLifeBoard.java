@@ -75,12 +75,12 @@ public class GameOfLifeBoard {
         if (x < 0) {
             throw new IndexOutOfBoundsException("Col index " + x + " is lower than 0");
         }
-        if (y > height) {
+        if (y >= height) {
             throw new IndexOutOfBoundsException(
                     "Row index " + y + " is out if bounds - height of the board is " + height + '.'
             );
         }
-        if (x > width) {
+        if (x >= width) {
             throw new IndexOutOfBoundsException(
                     "Col index " + x + " is out if bounds - width of the board is " + width + '.'
             );

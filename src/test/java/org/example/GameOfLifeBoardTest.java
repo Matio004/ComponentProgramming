@@ -62,8 +62,8 @@ public class GameOfLifeBoardTest {
 
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(-1, 0));
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(0, -1));
-        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(4, 0));
-        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(0, 4));
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(3, 0));
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(0, 3));
     }
 
     /**
