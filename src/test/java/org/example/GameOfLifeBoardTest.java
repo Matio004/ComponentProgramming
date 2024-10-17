@@ -48,8 +48,14 @@ public class GameOfLifeBoardTest {
         assertTrue(gameOfLifeBoard.get(1, 1));
     }
 
+    /**
+     * Ensuring the correctness of exceptions:
+     * - column index cannot be lower than 0
+     * - column index cannot be higher than the width
+     * - row index cannot be lower than 0
+     * - row index cannot be higher than the height
+     */
     @Test
-    @DisplayName("")
     public void testGetExceptions() {
         testBoard = new int[]{16};
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);

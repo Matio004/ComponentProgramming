@@ -60,10 +60,11 @@ public class GameOfLifeBoard {
     }
 
     /**
-     * Distance in line from the youngest bit of board[0].
+     * Distance in line from the youngest bit of board[0]
+     *
      * @param y row
      * @param x col
-     * @return index of cell counting from tom left
+     * @return index of cell counting from top left
      */
     private int getRawIndex(int y, int x) throws IndexOutOfBoundsException {
         // Java % is not math accurate
@@ -80,7 +81,7 @@ public class GameOfLifeBoard {
         }
         if (x > width) {
             throw new IndexOutOfBoundsException(
-                    "Col index " + x + " is out if bounds - width of the board is " + height + '.'
+                    "Col index " + x + " is out if bounds - width of the board is " + width + '.'
             );
         }
         return y * width + x;
@@ -88,6 +89,7 @@ public class GameOfLifeBoard {
 
     /**
      * Calculates in which int the cell is located based on coordinates.
+     *
      * @param y row
      * @param x col
      * @return index of int in which the cell is stored
@@ -98,6 +100,7 @@ public class GameOfLifeBoard {
 
     /**
      * Calculates which bit represents the cell.
+     *
      * @param y row
      * @param x col
      * @return index of required bit
@@ -108,6 +111,7 @@ public class GameOfLifeBoard {
 
     /**
      * Checks whether the cell is dead or alive.
+     *
      * @param y row
      * @param x col
      * @return true - alive; false - dead
@@ -121,6 +125,7 @@ public class GameOfLifeBoard {
 
     /**
      * Inserts value into given position.
+     *
      * @param y row
      * @param x col
      * @param value true - alive; false - dead
@@ -142,6 +147,7 @@ public class GameOfLifeBoard {
 
     /**
      * Auto generated method.
+     *
      * @param o any object
      * @return true - equal; false - not
      */
@@ -159,6 +165,7 @@ public class GameOfLifeBoard {
 
     /**
      * If hashes are equal it means all attributes are the same.
+     *
      * @return hash code
      */
     @Override
