@@ -34,7 +34,7 @@ public class GameOfLifeBoard {
         this.simulator = simulator;
 
         int countBits = width * height;
-        int length = countBits / 32 + 1;
+        int length = countBits / (Integer.BYTES * 8) + 1;
 
         board = new int[length];
         Random random = new Random();

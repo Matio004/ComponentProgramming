@@ -67,7 +67,9 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     *
+     * Testing the set method
+     * Ensuring that the cell can be correctly set to dead (false) and alive (true)
+     * Ensuring proper boundary checking
      */
     @Test
     public void testSet() {
@@ -83,14 +85,25 @@ public class GameOfLifeBoardTest {
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.set(15, 0, true));
     }
 
+    /**
+     * Testing the getHeight method
+     */
     @Test
     public void testGetHeight() {
+        gameOfLifeBoard = new GameOfLifeBoard(new int[]{16}, 3, 3, simulator);
+
+        assertEquals(3, gameOfLifeBoard.getHeight());
 
     }
 
+    /**
+     * Testing the getWidth method
+     */
     @Test
     public void testGetWidth() {
+        gameOfLifeBoard = new GameOfLifeBoard(new int[]{16}, 3, 3, simulator);
 
+        assertEquals(3, gameOfLifeBoard.getWidth());
     }
 
     /**
