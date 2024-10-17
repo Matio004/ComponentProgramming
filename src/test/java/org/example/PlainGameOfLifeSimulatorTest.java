@@ -27,7 +27,7 @@ class PlainGameOfLifeSimulatorTest {
         expectedBoard = new int[]{1632};
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4, simulator);
-        gameOfLifeBoard.doStep();
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
@@ -43,7 +43,7 @@ class PlainGameOfLifeSimulatorTest {
         expectedBoard = new int[]{1632};
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4, simulator);
-        gameOfLifeBoard.doStep();
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
@@ -61,7 +61,7 @@ class PlainGameOfLifeSimulatorTest {
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4, simulator);
-        gameOfLifeBoard.doStep();
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
@@ -78,7 +78,7 @@ class PlainGameOfLifeSimulatorTest {
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 3, 3, simulator);
-        gameOfLifeBoard.doStep();
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
@@ -97,8 +97,7 @@ class PlainGameOfLifeSimulatorTest {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5, simulator);
 
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5, simulator);
-        gameOfLifeBoard.doStep();
-
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
@@ -117,7 +116,7 @@ class PlainGameOfLifeSimulatorTest {
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5, simulator);
-        gameOfLifeBoard.doStep();
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
@@ -141,7 +140,7 @@ class PlainGameOfLifeSimulatorTest {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 6, 6, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 6, 6, simulator);
 
-        gameOfLifeBoard.doStep();
+        gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }

@@ -67,6 +67,33 @@ public class GameOfLifeBoardTest {
     }
 
     /**
+     *
+     */
+    @Test
+    public void testSet() {
+        testBoard = new int[]{16};
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+
+        gameOfLifeBoard.set(1, 1, false);
+        assertEquals(gameOfLifeBoard, new GameOfLifeBoard(new int[]{0}, 3, 3, simulator));
+
+        gameOfLifeBoard.set(1, 1, true);
+        assertEquals(gameOfLifeBoard, new GameOfLifeBoard(new int[]{16}, 3, 3, simulator));
+
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.set(15, 0, true));
+    }
+
+    @Test
+    public void testGetHeight() {
+
+    }
+
+    @Test
+    public void testGetWidth() {
+
+    }
+
+    /**
      * Testing if the same newly created objects are equal.
      */
     @Test

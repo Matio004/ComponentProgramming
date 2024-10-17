@@ -65,6 +65,7 @@ public class GameOfLifeBoard {
      *
      * @param y row
      * @param x col
+     * @throws IndexOutOfBoundsException if index is lower than 0 or higher than possible
      * @return index of cell counting from top left
      */
     private int getRawIndex(int y, int x) throws IndexOutOfBoundsException {
@@ -142,7 +143,7 @@ public class GameOfLifeBoard {
     /**
      * Calls {@link GameOfLifeSimulator}.doStep().
      */
-    public void doStep() {
+    public void doSimulationStep() {
         simulator.doStep(this);
     }
 
