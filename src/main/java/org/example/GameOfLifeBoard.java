@@ -65,8 +65,8 @@ public class GameOfLifeBoard {
      *
      * @param y row
      * @param x col
-     * @throws IndexOutOfBoundsException if index is lower than 0 or higher than possible
      * @return index of cell counting from top left
+     * @throws IndexOutOfBoundsException if index is lower than 0 or higher than possible
      */
     private int getRawIndex(int y, int x) throws IndexOutOfBoundsException {
         // Java % is not math accurate
