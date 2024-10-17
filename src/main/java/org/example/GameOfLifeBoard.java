@@ -5,12 +5,20 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
 
-import static java.lang.Math.floorMod;
-
 public class GameOfLifeBoard {
-    private int[] board;
+    private final int[] board;
     private final int width;
     private final int height;
+
+    private GameOfLifeSimulator simulator;
+
+    public GameOfLifeBoard(GameOfLifeBoard gameOfLifeBoard) {
+        this.width = gameOfLifeBoard.width;
+        this.height = gameOfLifeBoard.height;
+
+        this.board = gameOfLifeBoard.board.clone();
+        this.simulator = gameOfLifeBoard.simulator;
+    }
 
     /**
      * Creates table of int to match size of the board. 1 bit is one cell.
@@ -18,10 +26,12 @@ public class GameOfLifeBoard {
      *
      * @param width int width of the board
      * @param height int height of the board
+     * @param simulator {@link GameOfLifeSimulator} implementation
      */
-    public GameOfLifeBoard(int width, int height) {
+    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) {
         this.width = width;
         this.height = height;
+        this.simulator = simulator;
 
         int countBits = width * height;
         int length = countBits / 32 + 1;
@@ -40,10 +50,12 @@ public class GameOfLifeBoard {
      * @param board 2 dimensional table
      * @param width int width of the board
      * @param height int height of the board
+     * @param simulator {@link GameOfLifeSimulator} implementation
      */
-    public GameOfLifeBoard(int[] board, int width, int height) {
+    public GameOfLifeBoard(int[] board, int width, int height, GameOfLifeSimulator simulator) {
         this.width = width;
         this.height = height;
+        this.simulator = simulator;
         this.board = board.clone();
     }
 
@@ -53,9 +65,25 @@ public class GameOfLifeBoard {
      * @param x col
      * @return index of cell counting from tom left
      */
-    private int getRawIndex(int y, int x) {
+    private int getRawIndex(int y, int x) throws IndexOutOfBoundsException {
         // Java % is not math accurate
-        return floorMod(y, height) * width + floorMod(x, width);
+        if (y < 0) {
+            throw new IndexOutOfBoundsException("Row index " + y + " is lower than 0");
+        }
+        if (x < 0) {
+            throw new IndexOutOfBoundsException("Col index " + x + " is lower than 0");
+        }
+        if (y > height) {
+            throw new IndexOutOfBoundsException(
+                    "Row index " + y + " is out if bounds - height of the board is " + height + '.'
+            );
+        }
+        if (x > width) {
+            throw new IndexOutOfBoundsException(
+                    "Col index " + x + " is out if bounds - width of the board is " + height + '.'
+            );
+        }
+        return y * width + x;
     }
 
     /**
@@ -75,7 +103,7 @@ public class GameOfLifeBoard {
      * @return index of required bit
      */
     private int getIndex(int y, int x) {
-        return getRawIndex(y, x) - getBoardIndex(y, x) * (Integer.BYTES * 8);
+        return getRawIndex(y, x) - getBoardIndex(y, x) * Integer.BYTES * 8;
     }
 
     /**
@@ -92,65 +120,24 @@ public class GameOfLifeBoard {
     }
 
     /**
-     * Check whether neighbour cells are alive.
-     * @param x col index
-     * @param y row index
-     * @return count of neighbours for tile of given coordinates. Max neighbours = 8
+     * Inserts value into given position.
+     * @param y row
+     * @param x col
+     * @param value true - alive; false - dead
      */
-    private int countNeighbours(int y, int x) {
-        int count = 0;
-
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                if (i == 0 && j == 0) {
-                    continue;
-                }
-                if (get(y + i, x + j)) {
-                    count++;
-                }
-            }
+    public void set(int y, int x, boolean value) {
+        if (value) {
+            board[getBoardIndex(y, x)] |= 1 << getIndex(y, x);
+        } else {
+            board[getBoardIndex(y, x)] &= ~(1 << getIndex(y, x));
         }
-        return count;
     }
 
     /**
-     * Updates temp tabel and replaces current based on following rules.
-     * <ul>
-     *     <li>A dead cell with exactly three living neighbors becomes alive in the next step</li>
-     *     <li>a living cell with two or three living neighbors remains alive</li>
-     *     <li>a living cell with only one neighbor dies from loneliness</li>
-     *     <li>a living cell with more than three neighbors dies from crowding</li>
-     * </ul>
-     *
+     * Calls {@link GameOfLifeSimulator}.doStep().
      */
     public void doStep() {
-        int[] temp = new int[board.length];
-        int toSet;
-
-        int neighbours;
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                neighbours = countNeighbours(i, j);
-
-                if (get(i, j)) {
-                    if (neighbours <= 1) {
-                        toSet = 0;
-                    } else if (neighbours <= 3) {
-                        toSet = 1;
-                    } else {
-                        toSet = 0;
-                    }
-                } else {
-                    if (neighbours == 3) {
-                        toSet = 1;
-                    } else {
-                        toSet = 0;
-                    }
-                }
-                temp[getBoardIndex(i, j)] ^= toSet << getIndex(i, j);
-            }
-        }
-        board = temp;
+        simulator.doStep(this);
     }
 
     /**
@@ -177,5 +164,38 @@ public class GameOfLifeBoard {
     @Override
     public int hashCode() {
         return Objects.hash(Arrays.hashCode(board), width, height);
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("GameOfLife{width=");
+        stringBuilder.append(width);
+        stringBuilder.append(", height=");
+        stringBuilder.append(height);
+        stringBuilder.append(", board=[\"");
+
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                stringBuilder.append(get(i, j) ? 1 : 0);
+            }
+            stringBuilder.append("\"");
+
+            if (i + 1 < height) {
+                stringBuilder.append(", \"");
+            }
+        }
+        stringBuilder.append("], simulator=");
+        stringBuilder.append(simulator.getClass().getName());
+        stringBuilder.append("}");
+        return stringBuilder.toString();
     }
 }
