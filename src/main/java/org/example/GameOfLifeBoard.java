@@ -10,7 +10,7 @@ public class GameOfLifeBoard {
     private final int width;
     private final int height;
 
-    private GameOfLifeSimulator simulator;
+    private final GameOfLifeSimulator simulator;
 
     public GameOfLifeBoard(GameOfLifeBoard gameOfLifeBoard) {
         this.width = gameOfLifeBoard.width;

@@ -130,12 +130,25 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testHashCode() {
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator );
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 3, simulator);
 
         assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
 
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 4, simulator);
         assertNotEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
+    }
+
+    @Test
+    public void testToString() {
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+
+        assertTrue(gameOfLifeBoard.toString().contains("width"));
+        assertTrue(gameOfLifeBoard.toString().contains("height"));
+        assertTrue(gameOfLifeBoard.toString().contains("board"));
+        assertTrue(gameOfLifeBoard.toString().contains("simulator"));
+        assertTrue(gameOfLifeBoard.toString().contains("["));
+        assertTrue(gameOfLifeBoard.toString().contains("]"));
+
     }
 }

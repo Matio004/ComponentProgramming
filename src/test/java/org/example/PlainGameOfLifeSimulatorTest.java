@@ -95,10 +95,10 @@ class PlainGameOfLifeSimulatorTest {
         expectedBoard = new int[]{469_440};
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5, simulator);
-        System.out.println(gameOfLifeBoard);
+
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5, simulator);
         gameOfLifeBoard.doStep();
-        System.out.println(gameOfLifeBoard);
+
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
