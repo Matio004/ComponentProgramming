@@ -60,7 +60,8 @@ public class GameOfLifeBoard {
     }
 
     /**
-     * Distance in line from the youngest bit of board[0]
+     * Distance in line from the youngest bit of board[0].
+     * Ensuring the row and column indices are valid.
      *
      * @param y row
      * @param x col
