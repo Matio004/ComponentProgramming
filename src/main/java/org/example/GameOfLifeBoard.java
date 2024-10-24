@@ -6,138 +6,60 @@ import java.util.Objects;
 import java.util.Random;
 
 public class GameOfLifeBoard {
-    private final int[] board;
+    private final GameOfLifeCell[][] cells;
     private final int width;
     private final int height;
-
     private final GameOfLifeSimulator simulator;
 
     public GameOfLifeBoard(GameOfLifeBoard gameOfLifeBoard) {
         this.width = gameOfLifeBoard.width;
         this.height = gameOfLifeBoard.height;
-
-        this.board = gameOfLifeBoard.board.clone();
+        this.cells = new GameOfLifeCell[width][height];
         this.simulator = gameOfLifeBoard.simulator;
+
+        initializeCells();
     }
 
-    /**
-     * Creates table of int to match size of the board. 1 bit is one cell.
-     * Top left corner is the youngest bit.
-     *
-     * @param width int width of the board
-     * @param height int height of the board
-     * @param simulator {@link GameOfLifeSimulator} implementation
-     */
-    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) {
-        this.width = width;
-        this.height = height;
-        this.simulator = simulator;
+    private void initializeCells() {
+        for(int y = 0; y < height; y++) {
+            for(int x = 0; x < width; x++) {
+                cells[y][x] = new GameOfLifeCell(false, null);
+            }
+        }
+        setNeighbours();
+    }
 
-        int countBits = width * height;
-        int length = countBits / (Integer.BYTES * 8) + 1;
-
-        board = new int[length];
-        Random random = new Random();
-
-        for (int i = 0; i < length; i++) {
-            board[i] = random.nextInt();
+    private void setNeighbours() {
+        for(int y = 0; y < height; y++) {
+            for(int x = 0; x < width; x++) {
+                GameOfLifeCell[] neighbours = getNeighborCells(y, x);
+                cells[y][x].setNeighbours(neighbours);
+            }
         }
     }
 
-    /**
-     * Clones given table.
-     *
-     * @param board 2 dimensional table
-     * @param width int width of the board
-     * @param height int height of the board
-     * @param simulator {@link GameOfLifeSimulator} implementation
-     */
-    public GameOfLifeBoard(int[] board, int width, int height, GameOfLifeSimulator simulator) {
-        this.width = width;
-        this.height = height;
-        this.simulator = simulator;
-        this.board = board.clone();
+    private GameOfLifeCell[] getNeighborCells(int y, int x) {
+                GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
+        int neighborsArrayPositionIndex = 0;
+        for (int ro = 0; ro < 8; ro++) {
+            for (int co = 0; co < 8; co++) {
+                if (ro == 0 && co == 0) continue;
+                int Nx = x + ro;
+                int Ny = y + co;
+
+                if (Nx >= 0 && Nx < width && Ny >= 0 && Ny < height) {
+                    neighbours[neighborsArrayPositionIndex++] = cells[Ny][Nx];
+                }
+            }
+        }
+        return neighbours;
     }
 
-    /**
-     * Distance in line from the youngest bit of board[0].
-     * Ensuring the row and column indices are valid.
-     *
-     * @param y row
-     * @param x col
-     * @return index of cell counting from top left
-     * @throws IndexOutOfBoundsException if index is lower than 0 or higher than possible
-     */
-    private int getRawIndex(int y, int x) throws IndexOutOfBoundsException {
-        // Java % is not math accurate
-        if (y < 0) {
-            throw new IndexOutOfBoundsException("Row index " + y + " is lower than 0");
+    public GameOfLifeCell getCell(int x, int y) {
+        if(y < 0 || y >= height || x < 0 || x >= width) {
+            throw new IndexOutOfBoundsException("Cell position not valid");
         }
-        if (x < 0) {
-            throw new IndexOutOfBoundsException("Col index " + x + " is lower than 0");
-        }
-        if (y >= height) {
-            throw new IndexOutOfBoundsException(
-                    "Row index " + y + " is out if bounds - height of the board is " + height + '.'
-            );
-        }
-        if (x >= width) {
-            throw new IndexOutOfBoundsException(
-                    "Col index " + x + " is out if bounds - width of the board is " + width + '.'
-            );
-        }
-        return y * width + x;
-    }
-
-    /**
-     * Calculates in which int the cell is located based on coordinates.
-     *
-     * @param y row
-     * @param x col
-     * @return index of int in which the cell is stored
-     */
-    private int getBoardIndex(int y, int x) throws IndexOutOfBoundsException {
-        return getRawIndex(y, x) / (Integer.BYTES * 8);
-    }
-
-    /**
-     * Calculates which bit represents the cell.
-     *
-     * @param y row
-     * @param x col
-     * @return index of required bit
-     */
-    private int getIndex(int y, int x) throws IndexOutOfBoundsException {
-        return getRawIndex(y, x) - getBoardIndex(y, x) * Integer.BYTES * 8;
-    }
-
-    /**
-     * Checks whether the cell is dead or alive.
-     *
-     * @param y row
-     * @param x col
-     * @return true - alive; false - dead
-     */
-    public boolean get(int y, int x) throws IndexOutOfBoundsException {
-        int mask = 1;
-        mask <<= getIndex(y, x);
-
-        return (board[getBoardIndex(y, x)] & mask) != 0;
-    }
-
-    /**
-     * Inserts value into given position.
-     *
-     * @param y row
-     * @param x col
-     * @param value true - alive; false - dead
-     */
-    public void set(int y, int x, boolean value) throws IndexOutOfBoundsException {
-        if (value) {
-            board[getBoardIndex(y, x)] |= 1 << getIndex(y, x);
-        } else {
-            board[getBoardIndex(y, x)] &= ~(1 << getIndex(y, x));
-        }
+        return cells[y][x];
     }
 
     /**
@@ -162,7 +84,7 @@ public class GameOfLifeBoard {
             return false;
         }
         GameOfLifeBoard that = (GameOfLifeBoard) o;
-        return width == that.width && height == that.height && Objects.deepEquals(board, that.board);
+        return width == that.width && height == that.height && Objects.deepEquals(cells, that.cells);
     }
 
     /**
@@ -172,7 +94,7 @@ public class GameOfLifeBoard {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(Arrays.hashCode(board), width, height);
+        return Objects.hash(Arrays.hashCode(cells), width, height);
     }
 
     public int getWidth() {
@@ -194,7 +116,7 @@ public class GameOfLifeBoard {
 
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                stringBuilder.append(get(i, j) ? 1 : 0);
+                stringBuilder.append(getCell(i, j).getCellValue() ? 1 : 0);
             }
             stringBuilder.append("\"");
 
@@ -208,3 +130,5 @@ public class GameOfLifeBoard {
         return stringBuilder.toString();
     }
 }
+
+

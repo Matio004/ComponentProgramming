@@ -12,6 +12,9 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
      * @return count of neighbours for tile of given coordinates. Max neighbours = 8
      */
     private int countNeighbours(int y, int x, GameOfLifeBoard board) {
+        GameOfLifeCell cell = board.getCell(x, y);
+        GameOfLifeCell neighbour = cell.ge();
+
         int count = 0;
 
         for (int i = -1; i < 2; i++) {
