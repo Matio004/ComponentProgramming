@@ -96,7 +96,7 @@ public class GameOfLifeBoard {
      * @param x col
      * @return index of int in which the cell is stored
      */
-    private int getBoardIndex(int y, int x) {
+    private int getBoardIndex(int y, int x) throws IndexOutOfBoundsException {
         return getRawIndex(y, x) / (Integer.BYTES * 8);
     }
 
@@ -107,7 +107,7 @@ public class GameOfLifeBoard {
      * @param x col
      * @return index of required bit
      */
-    private int getIndex(int y, int x) {
+    private int getIndex(int y, int x) throws IndexOutOfBoundsException {
         return getRawIndex(y, x) - getBoardIndex(y, x) * Integer.BYTES * 8;
     }
 
@@ -118,7 +118,7 @@ public class GameOfLifeBoard {
      * @param x col
      * @return true - alive; false - dead
      */
-    public boolean get(int y, int x) {
+    public boolean get(int y, int x) throws IndexOutOfBoundsException {
         int mask = 1;
         mask <<= getIndex(y, x);
 
@@ -132,7 +132,7 @@ public class GameOfLifeBoard {
      * @param x col
      * @param value true - alive; false - dead
      */
-    public void set(int y, int x, boolean value) {
+    public void set(int y, int x, boolean value) throws IndexOutOfBoundsException {
         if (value) {
             board[getBoardIndex(y, x)] |= 1 << getIndex(y, x);
         } else {
