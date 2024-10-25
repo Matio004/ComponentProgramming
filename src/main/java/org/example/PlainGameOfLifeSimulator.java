@@ -13,7 +13,7 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
      */
     private int countNeighbours(int y, int x, GameOfLifeBoard board) {
         GameOfLifeCell cell = board.getCell(x, y);
-        GameOfLifeCell neighbour = cell.;
+        GameOfLifeCell[] neighbour = cell.getNeighbours();
 
         int count = 0;
 
