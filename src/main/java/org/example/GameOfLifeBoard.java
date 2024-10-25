@@ -23,7 +23,7 @@ public class GameOfLifeBoard {
     private void initializeCells() {
         for(int y = 0; y < height; y++) {
             for(int x = 0; x < width; x++) {
-                cells[y][x] = new GameOfLifeCell(false, null);
+                cells[y][x] = new GameOfLifeCell(false);
             }
         }
         setNeighbours();
@@ -39,10 +39,10 @@ public class GameOfLifeBoard {
     }
 
     private GameOfLifeCell[] getNeighborCells(int y, int x) {
-                GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
+        GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
         int neighborsArrayPositionIndex = 0;
-        for (int ro = 0; ro < 8; ro++) {
-            for (int co = 0; co < 8; co++) {
+        for (int ro = -1; ro <= 1; ro++) {
+            for (int co = -1; co <= 1; co++) {
                 if (ro == 0 && co == 0) continue;
                 int Nx = x + ro;
                 int Ny = y + co;

@@ -4,7 +4,7 @@ public class GameOfLifeCell {
     private boolean value;
     private GameOfLifeCell[] neighbours;
 
-    public GameOfLifeCell(boolean value, GameOfLifeCell neighbours) {
+    public GameOfLifeCell(boolean value) {
         this.value = value;
         this.neighbours = new GameOfLifeCell[8];
     }
@@ -13,19 +13,23 @@ public class GameOfLifeCell {
         this.neighbours = neighbours;
     }
 
+    public GameOfLifeCell[] getNeighbours() {
+        return neighbours;
+    }
+
     public boolean getCellValue() {
         return value;
     }
 
     public boolean nextState() {
         int aliveNeighbors = 0;
-        for (GameOfLifeCell neighbour : neighbours){
-            if (neighbour != null && neighbour.getCellValue()){
+        for (GameOfLifeCell neighbour : neighbours) {
+            if (neighbour != null && neighbour.getCellValue()) {
                 aliveNeighbors++;
             }
         }
 
-        if(value && (aliveNeighbors < 2 || aliveNeighbors > 3)) {
+        if (value && (aliveNeighbors < 2 || aliveNeighbors > 3)) {
             return false;
         } else if (!value && aliveNeighbors == 3) {
             return true;
@@ -36,6 +40,4 @@ public class GameOfLifeCell {
     public void updateState(boolean newState) {
         this.value = newState;
     }
-
-
 }
