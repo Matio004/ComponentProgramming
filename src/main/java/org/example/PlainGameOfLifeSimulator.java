@@ -17,24 +17,16 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
 
         int count = 0;
 
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                if (i == 0 && j == 0) {
-                    continue;
-                }
-                if (board.get(
-                        // wraps the board
-                        floorMod(y + i, board.getHeight()), floorMod(x + j, board.getWidth())
-                )) {
-                    count++;
-                }
+        for (GameOfLifeCell neighbours : cell.getNeighbours()) {
+            if (neighbour != null && neighbours.getCellValue()) {
+                count++;
             }
         }
         return count;
     }
 
     /**
-     * Updates temp tabel and replaces current based on following rules.
+     * Updates temp table and replaces current based on following rules.
      * <ul>
      *     <li>A dead cell with exactly three living neighbors becomes alive in the next step</li>
      *     <li>a living cell with two or three living neighbors remains alive</li>
@@ -49,17 +41,9 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
         int neighbours;
         for (int i = 0; i < board.getHeight(); i++) {
             for (int j = 0; j < board.getWidth(); j++) {
-                neighbours = countNeighbours(i, j, temp);
-
-                if (temp.get(i, j)) {
-                    if (neighbours <= 1) {
-                        board.set(i, j, false);
-                    } else {
-                        board.set(i, j, neighbours <= 3);
-                    }
-                } else {
-                    board.set(i, j, neighbours == 3);
-                }
+                GameOfLifeCell cell = temp.getCell(i, j);
+                boolean nextState = cell.getCellValue();
+                board.getCell(i,j).updateState(nextState);
             }
         }
     }
