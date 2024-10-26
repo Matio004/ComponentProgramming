@@ -1,12 +1,10 @@
 package org.example;
 
-
 import java.util.Arrays;
 import java.util.Objects;
-import java.util.Random;
 
 public class GameOfLifeBoard {
-    private final GameOfLifeCell[][] cells;
+    private final GameOfLifeCell[] cells;
     private final int width;
     private final int height;
     private final GameOfLifeSimulator simulator;
@@ -14,17 +12,15 @@ public class GameOfLifeBoard {
     public GameOfLifeBoard(GameOfLifeBoard gameOfLifeBoard) {
         this.width = gameOfLifeBoard.width;
         this.height = gameOfLifeBoard.height;
-        this.cells = new GameOfLifeCell[width][height];
+        this.cells = new GameOfLifeCell[width*height];
         this.simulator = gameOfLifeBoard.simulator;
 
         initializeCells();
     }
 
     private void initializeCells() {
-        for(int y = 0; y < height; y++) {
-            for(int x = 0; x < width; x++) {
-                cells[y][x] = new GameOfLifeCell(false);
-            }
+        for(int i = 0; i < height; i++) {
+                cells[i]= new GameOfLifeCell(false);
         }
         setNeighbours();
     }
@@ -33,11 +29,27 @@ public class GameOfLifeBoard {
         for(int y = 0; y < height; y++) {
             for(int x = 0; x < width; x++) {
                 GameOfLifeCell[] neighbours = getNeighborCells(y, x);
-                cells[y][x].setNeighbours(neighbours);
+                getCell(y,x).setNeighbours(neighbours);
             }
         }
     }
 
+    /**
+     *
+     * @param x
+     * @param y
+     * @return 1D index
+     */
+    private int getIndex(int x, int y) {
+        return y * width + x;
+    }
+
+    /**
+     * Returns the cells neighbouring the given cell
+     * @param y
+     * @param x
+     * @return neighbours
+     */
     private GameOfLifeCell[] getNeighborCells(int y, int x) {
         GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
         int neighborsArrayPositionIndex = 0;
@@ -48,18 +60,21 @@ public class GameOfLifeBoard {
                 int Ny = y + co;
 
                 if (Nx >= 0 && Nx < width && Ny >= 0 && Ny < height) {
-                    neighbours[neighborsArrayPositionIndex++] = cells[Ny][Nx];
+                    neighbours[neighborsArrayPositionIndex++] = getCell(Nx, Ny);
                 }
             }
         }
         return neighbours;
     }
 
+    /**
+     *
+     * @param x
+     * @param y
+     * @return
+     */
     public GameOfLifeCell getCell(int x, int y) {
-        if(y < 0 || y >= height || x < 0 || x >= width) {
-            throw new IndexOutOfBoundsException("Cell position not valid");
-        }
-        return cells[y][x];
+        return cells[getIndex(x, y)];
     }
 
     /**
