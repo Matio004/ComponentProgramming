@@ -55,9 +55,6 @@ public class GameOfLifeBoard {
     private void bindNeighbours() {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                if (i == 1 && j == 1) {
-                    System.out.println(Arrays.deepToString(getNeighbours(i, j)));
-                }
                 get(i, j).setNeighbours(getNeighbours(i, j));
             }
         }

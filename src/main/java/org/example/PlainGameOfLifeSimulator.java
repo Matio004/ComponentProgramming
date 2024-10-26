@@ -1,29 +1,6 @@
 package org.example;
 
-import static java.lang.Math.floorMod;
-
 public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
-
-    /**
-     * Check whether neighbour cells are alive.
-     * @param x col index
-     * @param y row index
-     * @param board board
-     * @return count of neighbours for tile of given coordinates. Max neighbours = 8
-     */
-    private int countNeighbours(int y, int x, GameOfLifeBoard board) {
-        GameOfLifeCell cell = board.get(y, x);
-        GameOfLifeCell[] neighbour = cell.getNeighbours();
-
-        int count = 0;
-
-        for (GameOfLifeCell neighbours : cell.getNeighbours()) {
-            if (neighbour != null && neighbours.getCellValue()) {
-                count++;
-            }
-        }
-        return count;
-    }
 
     /**
      * Updates temp table and replaces current based on following rules.
