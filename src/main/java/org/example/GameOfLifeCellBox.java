@@ -1,11 +1,13 @@
 package org.example;
 
-public interface GameOfLifeCellBox {
-    default int countAliveCells() {
+public class GameOfLifeCellBox {
+    private GameOfLifeCell[] cells;
+
+    public int countAliveCells() {
         return -1;
     }
 
-    default int countDeadCells() {
+    public int countDeadCells() {
         return -1;
     }
 }

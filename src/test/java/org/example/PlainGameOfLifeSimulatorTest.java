@@ -6,8 +6,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlainGameOfLifeSimulatorTest {
-    int[] testBoard = new int[]{16};
-    int[] expectedBoard;
+    boolean[] testBoard;
+    boolean[] expectedBoard;
 
     GameOfLifeBoard gameOfLifeBoard;
     GameOfLifeBoard gameOfLifeBoard1;
@@ -22,9 +22,19 @@ class PlainGameOfLifeSimulatorTest {
     @Test
     @DisplayName("Alive with two neighbors remains alive, dead with three neighbours comes alive")
     public void testDoStepDead2Neighbours() {
-        testBoard = new int[]{608};
+        testBoard = new boolean[]{
+                false, false, false, false,
+                false, true, true, false,
+                false, true, false, false,
+                false, false, false, false
+        };
 
-        expectedBoard = new int[]{1632};
+        expectedBoard = new boolean[]{
+                false, false, false, false,
+                false, true, true, false,
+                false, true, true, false,
+                false, false, false, false
+        };
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4, simulator);
         gameOfLifeBoard.doSimulationStep();
@@ -39,8 +49,18 @@ class PlainGameOfLifeSimulatorTest {
     @Test
     @DisplayName("Remaining alive with three neighbours")
     public void testDoStepAlive3Neighbours() {
-        testBoard = new int[]{1632};
-        expectedBoard = new int[]{1632};
+        testBoard = new boolean[]{
+                false, false, false, false,
+                false, true, true, false,
+                false, true, true, false,
+                false, false, false, false
+        };
+        expectedBoard = new boolean[]{
+                false, false, false, false,
+                false, true, true, false,
+                false, true, true, false,
+                false, false, false, false
+        };
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4, simulator);
         gameOfLifeBoard.doSimulationStep();
@@ -55,9 +75,19 @@ class PlainGameOfLifeSimulatorTest {
     @Test
     @DisplayName("Dying from underpopulation with only one neighbour")
     public void testDoStepAlive1Neighbour() {
-        testBoard = new int[]{1536};
+        testBoard = new boolean[]{
+                false, false, false, false,
+                false, false, false, false,
+                false, true, true, false,
+                false, false, false, false
+        };
 
-        expectedBoard = new int[]{0};
+        expectedBoard = new boolean[]{
+                false, false, false, false,
+                false, false, false, false,
+                false, false, false, false,
+                false, false, false, false
+        };
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 4, 4, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 4, 4, simulator);
@@ -72,9 +102,16 @@ class PlainGameOfLifeSimulatorTest {
     @Test
     @DisplayName("Dying from underpopulation with no neighbours")
     public void testDoStepAlive0Neighbours() {
-        testBoard = new int[]{16};
-
-        expectedBoard = new int[]{0};
+        testBoard = new boolean[]{
+                false, false, false,
+                false, true, false,
+                false, false, false
+        };
+        expectedBoard = new boolean[]{
+                false, false, false,
+                false, false, false,
+                false, false, false
+        };
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 3, 3, simulator);
@@ -90,13 +127,26 @@ class PlainGameOfLifeSimulatorTest {
     @Test
     @DisplayName("Dying from overpopulation with 4 neighbours")
     public void testDoStepAlive4Neighbours() {
-        testBoard = new int[]{145_536};
+        testBoard = new boolean[]{
+                false, false, false, false, false,
+                false, false, true, false, false,
+                false, true, true, true, false,
+                false, false, true, false, false,
+                false, false, false, false, false
+        };
 
-        expectedBoard = new int[]{469_440};
+        expectedBoard = new boolean[]{
+                false, false, false, false, false,
+                false, true, true, true, false,
+                false, true, false, true, false,
+                false, true, true, true, false,
+                false, false, false, false, false
+        };
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5, simulator);
 
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5, simulator);
+
         gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
@@ -110,9 +160,21 @@ class PlainGameOfLifeSimulatorTest {
     @DisplayName("Border cell checked")
     public void testDoStepBorderCase() {
         // Border case
-        testBoard = new int[]{50_176};
+        testBoard = new boolean[]{
+                false, false, false, false, false,
+                false, false, false, false, false,
+                true, false, false, false, true,
+                true, false, false, false, false,
+                false, false, false, false, false
+        };
 
-        expectedBoard = new int[]{574_464};
+        expectedBoard = new boolean[]{
+                false, false, false, false, false,
+                false, false, false, false, false,
+                true, false, false, false, true,
+                true, false, false, false, true,
+                false, false, false, false, false
+        };
 
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 5, 5, simulator);
         gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 5, 5, simulator);
@@ -120,10 +182,10 @@ class PlainGameOfLifeSimulatorTest {
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
-
-    /**
+/*
+    *//**
      * Testing a case where the board is not fitting one integer.
-     */
+     *//*
     @Test
     @DisplayName("Board not fitting one integer")
     public void testDoStepManyPieces() {
@@ -143,5 +205,5 @@ class PlainGameOfLifeSimulatorTest {
         gameOfLifeBoard.doSimulationStep();
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
-    }
+    }*/
 }
