@@ -52,14 +52,6 @@ public class GameOfLifeBoard {
         bindNeighbours();
     }
 
-    private void bindNeighbours() {
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                get(i, j).setNeighbours(getNeighbours(i, j));
-            }
-        }
-    }
-
     /**
      * Clones given table.
      *
@@ -80,6 +72,14 @@ public class GameOfLifeBoard {
         }
 
         bindNeighbours();
+    }
+
+    private void bindNeighbours() {
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                get(i, j).setNeighbours(getNeighbours(i, j));
+            }
+        }
     }
 
     private GameOfLifeCell[] getNeighbours(int y, int x) {
@@ -133,9 +133,28 @@ public class GameOfLifeBoard {
      * @param y row
      * @param x col
      * @return true - alive; false - dead
+     * @throws IndexOutOfBoundsException of cell counting from top left
      */
     public GameOfLifeCell get(int y, int x) throws IndexOutOfBoundsException {
         return board[getIndex(y, x)];
+    }
+
+    public GameOfLifeRow getRow(int y) throws IndexOutOfBoundsException {
+        GameOfLifeRow row = new GameOfLifeRow(width);
+
+        for (int i = 0; i < width; i++) {
+            row.append(get(y, i));
+        }
+        return row;
+    }
+
+    public GameOfLifeColumn getColumn(int x) throws IndexOutOfBoundsException {
+        GameOfLifeColumn column = new GameOfLifeColumn(height);
+
+        for (int i = 0; i < height; i++) {
+            column.append(get(i, x));
+        }
+        return column;
     }
 
     /**
@@ -144,6 +163,7 @@ public class GameOfLifeBoard {
      * @param y row
      * @param x col
      * @param value true - alive; false - dead
+     * @throws IndexOutOfBoundsException of cell counting from top left
      */
     public void set(int y, int x, boolean value) throws IndexOutOfBoundsException {
         board[getIndex(y, x)].updateState(value);

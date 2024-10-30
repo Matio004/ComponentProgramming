@@ -3,7 +3,7 @@ package org.example;
 import java.util.Objects;
 
 public class GameOfLifeCell {
-    private boolean value = false;
+    private boolean value;
     private GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
 
     public GameOfLifeCell(GameOfLifeCell cell) {
@@ -35,7 +35,7 @@ public class GameOfLifeCell {
     }
 
     public void setNeighbours(GameOfLifeCell[] neighbours) {
-        this.neighbours = neighbours.clone();
+        this.neighbours = neighbours;
     }
 
     private int countAliveNeighbours() {
@@ -50,8 +50,12 @@ public class GameOfLifeCell {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         GameOfLifeCell that = (GameOfLifeCell) o;
         return value == that.value;
     }
@@ -63,8 +67,6 @@ public class GameOfLifeCell {
 
     @Override
     public String toString() {
-        return "GameOfLifeCell{" +
-                "value=" + value +
-                '}';
+        return "GameOfLifeCell{" + "value=" + value + '}';
     }
 }

@@ -290,4 +290,32 @@ public class GameOfLifeBoardTest {
         assertTrue(gameOfLifeBoard.toString().contains("]"));
 
     }
+
+    @Test
+    public void testGetRow() {
+        testBoard = new boolean[]{
+                true, false, true,
+                false, true, false,
+                false, true, true
+        };
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getRow(-1));
+        assertEquals(gameOfLifeBoard.getRow(0), new GameOfLifeRow(new boolean[]{true, false, true}));
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getRow(3));
+    }
+
+    @Test
+    public void testGetColumn() {
+        testBoard = new boolean[]{
+                true, false, true,
+                false, true, false,
+                false, true, true
+        };
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getColumn(-1));
+        assertEquals(gameOfLifeBoard.getColumn(0), new GameOfLifeColumn(new boolean[]{true, false, false}));
+        assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getColumn(3));
+    }
 }

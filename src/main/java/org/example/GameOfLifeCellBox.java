@@ -1,14 +1,30 @@
 package org.example;
 
+import java.util.Arrays;
+import java.util.Objects;
+
 public class GameOfLifeCellBox {
-    private GameOfLifeCell[] cells;
+    private final GameOfLifeCell[] cells;
+    private int index = 0;
 
     public GameOfLifeCellBox(int length) {
         cells = new GameOfLifeCell[length];
+
+        for (int i = 0; i < cells.length; i++) {
+            cells[i] = new GameOfLifeCell(false);
+        }
     }
 
-    public void append(GameOfLifeCell cell) {
-        // fixed length
+    public GameOfLifeCellBox(boolean[] cells) {
+        this.cells = new GameOfLifeCell[cells.length];
+        for (int i = 0; i < cells.length; i++) {
+            this.cells[i] = new GameOfLifeCell(cells[i]);
+        }
+    }
+
+    public void append(GameOfLifeCell cell) throws IndexOutOfBoundsException {
+        cells[index] = cell;
+        index++;
     }
 
     public int countAliveCells() {
