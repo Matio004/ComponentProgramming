@@ -40,4 +40,21 @@ public class GameOfLifeCellBox {
     public int countDeadCells() {
         return cells.length - countAliveCells();
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        GameOfLifeCellBox that = (GameOfLifeCellBox) o;
+        return Objects.deepEquals(cells, that.cells);
+    }
+
+    @Override
+    public int hashCode() {
+        return Arrays.hashCode(cells);
+    }
 }
