@@ -14,6 +14,10 @@ public class GameOfLifeBoard {
 
     private final GameOfLifeSimulator simulator;
 
+    /**
+     * Copies all fields, copies each cell from the board and binds them.
+     * @param gameOfLifeBoard object to copy
+     */
     public GameOfLifeBoard(GameOfLifeBoard gameOfLifeBoard) {
         this.width = gameOfLifeBoard.width;
         this.height = gameOfLifeBoard.height;
@@ -139,6 +143,12 @@ public class GameOfLifeBoard {
         return board[getIndex(y, x)];
     }
 
+    /**
+     * Get one row from the board.
+     * @param y row index
+     * @return reference to {@link GameOfLifeRow} with references of {@link GameOfLifeCell}'s
+     * @throws IndexOutOfBoundsException when index out of bounds: lower than 0 or higher than height
+     */
     public GameOfLifeRow getRow(int y) throws IndexOutOfBoundsException {
         GameOfLifeRow row = new GameOfLifeRow(width);
 
@@ -148,6 +158,12 @@ public class GameOfLifeBoard {
         return row;
     }
 
+    /**
+     * Get one column from the board.
+     * @param x column reference
+     * @return reference to {@link GameOfLifeColumn} with references of {@link GameOfLifeColumn}'s
+     * @throws IndexOutOfBoundsException when index out of bounds: lower than 0 or higher than width
+     */
     public GameOfLifeColumn getColumn(int x) throws IndexOutOfBoundsException {
         GameOfLifeColumn column = new GameOfLifeColumn(height);
 

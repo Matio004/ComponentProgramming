@@ -6,11 +6,19 @@ public class GameOfLifeCell {
     private boolean value;
     private GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
 
+    /**
+     * Copies value filed.
+     * @param cell object to copy
+     */
     public GameOfLifeCell(GameOfLifeCell cell) {
         value = cell.value;
         neighbours = new GameOfLifeCell[8];
     }
 
+    /**
+     * Creates cell.
+     * @param value true - cell is alive; false - dead
+     */
     public GameOfLifeCell(boolean value) {
         this.value = value;
     }
@@ -19,6 +27,16 @@ public class GameOfLifeCell {
         return value;
     }
 
+    /**
+     * Calculates next state based on following rules.
+     * <ul>
+     *     <li>A dead cell with exactly three living neighbors becomes alive in the next step</li>
+     *     <li>a living cell with two or three living neighbors remains alive</li>
+     *     <li>a living cell with only one neighbor dies from loneliness</li>
+     *     <li>a living cell with more than three neighbors dies from crowding</li>
+     * </ul>
+     * @return calculated state
+     */
     public boolean nextState() {
         if (value) { // alive
             if (countAliveNeighbours() <= 1) {
@@ -34,10 +52,18 @@ public class GameOfLifeCell {
         value = newState;
     }
 
+    /**
+     * Assigns table of neighbors, not a deap copy.
+     * @param neighbours table
+     */
     public void setNeighbours(GameOfLifeCell[] neighbours) {
-        this.neighbours = neighbours;
+        this.neighbours = neighbours.clone();
     }
 
+    /**
+     * Calculates count of alive neighbors.
+     * @return count of cells with value = true
+     */
     private int countAliveNeighbours() {
         int counter = 0;
         for (GameOfLifeCell neighbour : neighbours) {
@@ -48,6 +74,11 @@ public class GameOfLifeCell {
         return counter;
     }
 
+    /**
+     * Auto generated method. Compares only value
+     * @param o any object
+     * @return true - equal; false - not
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -60,6 +91,10 @@ public class GameOfLifeCell {
         return value == that.value;
     }
 
+    /**
+     * Calculates hash. Uses value only.
+     * @return hash code
+     */
     @Override
     public int hashCode() {
         return Objects.hashCode(value);

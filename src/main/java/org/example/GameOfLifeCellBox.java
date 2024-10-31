@@ -7,6 +7,10 @@ public class GameOfLifeCellBox {
     private final GameOfLifeCell[] cells;
     private int index = 0;
 
+    /**
+     * Wrapped table has fixed length.
+     * @param length length of table
+     */
     public GameOfLifeCellBox(int length) {
         cells = new GameOfLifeCell[length];
 
@@ -15,6 +19,10 @@ public class GameOfLifeCellBox {
         }
     }
 
+    /**
+     * Wrapped table contains of cells created in order of cells[].
+     * @param cells booleans
+     */
     public GameOfLifeCellBox(boolean[] cells) {
         this.cells = new GameOfLifeCell[cells.length];
         for (int i = 0; i < cells.length; i++) {
@@ -22,11 +30,23 @@ public class GameOfLifeCellBox {
         }
     }
 
+    /**
+     * Adds item at the end of table.
+     * @param cell to append, is not copied
+     * @throws IndexOutOfBoundsException when user tries to append full box
+     */
     public void append(GameOfLifeCell cell) throws IndexOutOfBoundsException {
+        if (index >= cells.length) {
+            throw new IndexOutOfBoundsException("Index out of bounds, box is full!");
+        }
         cells[index] = cell;
         index++;
     }
 
+    /**
+     * Calculates count of alive cells.
+     * @return count of cells with value = true
+     */
     public int countAliveCells() {
         int counter = 0;
         for (GameOfLifeCell cell : cells) {
@@ -37,10 +57,19 @@ public class GameOfLifeCellBox {
         return counter;
     }
 
+    /**
+     * Calculates count of dead cells.
+     * @return count of cells with value = false
+     */
     public int countDeadCells() {
         return cells.length - countAliveCells();
     }
 
+    /**
+     * Compares values of all cells.
+     * @param o any object
+     * @return true - equal; false - not
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -53,6 +82,10 @@ public class GameOfLifeCellBox {
         return Objects.deepEquals(cells, that.cells);
     }
 
+    /**
+     * Calculate hash using table of cells.
+     * @return hash code
+     */
     @Override
     public int hashCode() {
         return Arrays.hashCode(cells);

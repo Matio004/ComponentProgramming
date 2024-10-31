@@ -291,6 +291,11 @@ public class GameOfLifeBoardTest {
 
     }
 
+    /**
+     * Tests than negative index causes exception to be thrown.
+     * Tests than to high index causes exception to be thrown.
+     * Tests than proper index returns proper row.
+     */
     @Test
     public void testGetRow() {
         testBoard = new boolean[]{
@@ -305,6 +310,11 @@ public class GameOfLifeBoardTest {
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getRow(3));
     }
 
+    /**
+     * Tests than negative index causes exception to be thrown.
+     * Tests than to width index causes exception to be thrown.
+     * Tests than proper index returns proper column.
+     */
     @Test
     public void testGetColumn() {
         testBoard = new boolean[]{

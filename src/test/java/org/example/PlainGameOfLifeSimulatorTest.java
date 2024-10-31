@@ -182,28 +182,4 @@ class PlainGameOfLifeSimulatorTest {
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
-/*
-    *//**
-     * Testing a case where the board is not fitting one integer.
-     *//*
-    @Test
-    @DisplayName("Board not fitting one integer")
-    public void testDoStepManyPieces() {
-        // Multiple board pieces
-        testBoard = new int[]{
-                0b00_001000_000000_000000_000000_000000,
-                0b0000_000000_000000_000000_000000_0110
-        };
-        expectedBoard = new int[]{
-                0b00_011000_000000_000000_000000_000000,
-                0b0000_000000_000000_000000_000000_0110
-        };
-
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 6, 6, simulator);
-        gameOfLifeBoard1 = new GameOfLifeBoard(expectedBoard, 6, 6, simulator);
-
-        gameOfLifeBoard.doSimulationStep();
-
-        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
-    }*/
 }

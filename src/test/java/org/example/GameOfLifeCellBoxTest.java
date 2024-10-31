@@ -8,6 +8,9 @@ class GameOfLifeCellBoxTest {
     GameOfLifeCellBox box;
     GameOfLifeCellBox box1;
 
+    /**
+     * Checks if cell is added to box.
+     */
     @Test
     void testAppend() {
         box = new GameOfLifeCellBox(2);
@@ -19,8 +22,13 @@ class GameOfLifeCellBoxTest {
         box.append(new GameOfLifeCell(true));
 
         assertEquals(2, box.countAliveCells());
+
+        assertThrows(IndexOutOfBoundsException.class, ()->box.append(new GameOfLifeCell(false)));
     }
 
+    /**
+     * Checks if count of alive cells is correctly calculated.
+     */
     @Test
     void testCountAliveCells() {
         box = new GameOfLifeCellBox(new boolean[]{
@@ -29,11 +37,100 @@ class GameOfLifeCellBoxTest {
         assertEquals(3, box.countAliveCells());
     }
 
+    /**
+     * Checks if count of dead cells is correctly calculated.
+     */
     @Test
     void testCountDeadCells() {
         box = new GameOfLifeCellBox(new boolean[]{
                 true, true, true, false, false
         });
         assertEquals(2, box.countDeadCells());
+    }
+
+    /**
+     * Two references to the same object.
+     */
+    @Test
+    void testEqualsSameObjects() {
+        box = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+        box1 = box;
+        assertEquals(box, box1);
+    }
+
+    /**
+     * If null reference is passed.
+     */
+    @Test
+    public void testEqualsNull() {
+        box = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+        assertNotEquals(box, null);
+    }
+
+    /**
+     * If instance of another class is passed.
+     */
+    @Test
+    public void testEqualsOtherClass() {
+        box = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+        assertNotEquals(box, new Object());
+    }
+
+    /**
+     * Compares GameOfLifeCellBox with GameOfLifeCellBox.
+     */
+    @Test
+    public void testEquals() {
+        box = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+        box1 = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+
+        assertEquals(box, box1);
+
+        box1 = new GameOfLifeCellBox(new boolean[]{
+                false, true, true, false, false
+        });
+        assertNotEquals(box, box1);
+    }
+
+    /**
+     * Compares row and column.
+     */
+    @Test
+    public void testEqualsRowColumn() {
+        box = new GameOfLifeColumn(new boolean[]{true, true, true, false, false});
+        box1 = new GameOfLifeRow(new boolean[]{true, true, true, false, false});
+
+        assertNotEquals(box, box1);
+    }
+
+    /**
+     * Testing that hashes for the objects having the same attributes are equal.
+     * Testing that hashes for the objects having different attributes are different.
+     */
+    @Test
+    void testHashCode() {
+        box = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+        box1 = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+
+        assertEquals(box.hashCode(), box1.hashCode());
+
+        box1 = new GameOfLifeCellBox(new boolean[]{
+                false, true, true, false, false
+        });
+        assertNotEquals(box.hashCode(), box1.hashCode());
     }
 }

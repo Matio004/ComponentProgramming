@@ -8,6 +8,9 @@ class GameOfLifeCellTest {
     GameOfLifeCell cell;
     GameOfLifeCell cell1;
 
+    /**
+     * Test getter.
+     */
     @Test
     void testGetCellValue() {
         cell = new GameOfLifeCell(true);
@@ -17,6 +20,15 @@ class GameOfLifeCellTest {
         assertFalse(cell.getCellValue());
     }
 
+    /**
+     * Tests following rules.
+     * <ul>
+     *     <li>A dead cell with exactly three living neighbors becomes alive in the next step</li>
+     *     <li>a living cell with two or three living neighbors remains alive</li>
+     *     <li>a living cell with only one neighbor dies from loneliness</li>
+     *     <li>a living cell with more than three neighbors dies from crowding</li>
+     * </ul>
+     */
     @Test
     void testNextState() {
         cell = new GameOfLifeCell(true);
@@ -54,6 +66,9 @@ class GameOfLifeCellTest {
         assertFalse(cell.nextState());
     }
 
+    /**
+     * Setter test.
+     */
     @Test
     void testUpdateState() {
         cell = new GameOfLifeCell(true);
@@ -63,6 +78,9 @@ class GameOfLifeCellTest {
         assertEquals(cell, new GameOfLifeCell(false));
     }
 
+    /**
+     * Two references to the same object.
+     */
     @Test
     void testEqualsSameObjects() {
         cell = new GameOfLifeCell(true);
@@ -70,18 +88,27 @@ class GameOfLifeCellTest {
         assertEquals(cell, cell1);
     }
 
+    /**
+     * If null reference is passed.
+     */
     @Test
     public void testEqualsNull() {
         cell = new GameOfLifeCell(true);
         assertNotEquals(cell, null);
     }
 
+    /**
+     * If instance of another class is passed.
+     */
     @Test
     public void testEqualsOtherClass() {
         cell = new GameOfLifeCell(true);
         assertNotEquals(cell, new Object());
     }
 
+    /**
+     * Compares GameOfLifeCellBox with GameOfLifeCellBox.
+     */
     @Test
     public void testEquals() {
         cell = new GameOfLifeCell(true);
@@ -93,6 +120,10 @@ class GameOfLifeCellTest {
         assertNotEquals(cell, cell1);
     }
 
+    /**
+     * Testing that hashes for the objects having the same attributes are equal.
+     * Testing that hashes for the objects having different attributes are different.
+     */
     @Test
     void testHashCode() {
         cell = new GameOfLifeCell(true);
