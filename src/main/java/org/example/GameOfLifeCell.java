@@ -107,16 +107,27 @@ public class GameOfLifeCell implements Subject{
         return "GameOfLifeCell{" + "value=" + value + '}';
     }
 
+    /**
+     * Attach new observer to the list of observers
+     * @param observer
+     */
     @Override
     public void attach(Observer observer) {
         observers.add(observer);
     }
 
+    /**
+     * Detach observer from the list if the given name is equal to the name of the observer
+     * @param name
+     */
     @Override
     public void detach(String name) {
         observers.removeIf((object)-> name.equals(object.getName()));
     }
 
+    /**
+     * Notify all observers
+     */
     @Override
     public void notifyObservers() {
         for (Observer observer: observers) {
