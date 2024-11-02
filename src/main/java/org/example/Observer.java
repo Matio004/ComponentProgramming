@@ -5,7 +5,7 @@ public interface Observer {
     /**
      * Updates the state of the observer
      */
-    void update();
+    void update(int y, int x, GameOfLifeCell cell);
 
     /**
      * Get the name of the given observer

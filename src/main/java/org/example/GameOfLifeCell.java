@@ -1,12 +1,10 @@
 package org.example;
 
-import java.util.ArrayList;
 import java.util.Objects;
 
-public class GameOfLifeCell implements Subject{
+public class GameOfLifeCell {
     private boolean value;
     private GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
-    private ArrayList<Observer> observers = new ArrayList<>();
 
     /**
      * Copies value filed.
@@ -105,33 +103,5 @@ public class GameOfLifeCell implements Subject{
     @Override
     public String toString() {
         return "GameOfLifeCell{" + "value=" + value + '}';
-    }
-
-    /**
-     * Attach new observer to the list of observers
-     * @param observer
-     */
-    @Override
-    public void attach(Observer observer) {
-        observers.add(observer);
-    }
-
-    /**
-     * Detach observer from the list if the given name is equal to the name of the observer
-     * @param name
-     */
-    @Override
-    public void detach(String name) {
-        observers.removeIf((object)-> name.equals(object.getName()));
-    }
-
-    /**
-     * Notify all observers
-     */
-    @Override
-    public void notifyObservers() {
-        for (Observer observer: observers) {
-            observer.update();
-        }
     }
 }

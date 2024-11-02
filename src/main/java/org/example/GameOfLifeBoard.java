@@ -1,18 +1,21 @@
 package org.example;
 
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
 
 import static java.lang.Math.floorMod;
 
-public class GameOfLifeBoard {
+public class GameOfLifeBoard implements Subject {
     private final GameOfLifeCell[] board;
     private final int width;
     private final int height;
 
     private final GameOfLifeSimulator simulator;
+
+    private ArrayList<Observer> observers = new ArrayList<>();
 
     /**
      * Copies all fields, copies each cell from the board and binds them.
@@ -31,6 +34,8 @@ public class GameOfLifeBoard {
         }
 
         bindNeighbours();
+
+        this.observers = new ArrayList<>();
     }
 
     /**
@@ -258,5 +263,34 @@ public class GameOfLifeBoard {
         stringBuilder.append(simulator.getClass().getName());
         stringBuilder.append("}");
         return stringBuilder.toString();
+    }
+
+
+    /**
+     * Attach new observer to the list of observers
+     * @param observer
+     */
+    @Override
+    public void attach(Observer observer) {
+        observers.add(observer);
+    }
+
+    /**
+     * Detach observer from the list if the given name is equal to the name of the observer
+     * @param name
+     */
+    @Override
+    public void detach(String name) {
+        observers.removeIf((object)-> name.equals(object.getName()));
+    }
+
+    /**
+     * Notify all observers
+     */
+    @Override
+    public void notifyObservers() {
+        for (Observer observer: observers) {
+            observer.update(-1, -1, null);
+        }
     }
 }

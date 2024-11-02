@@ -9,8 +9,15 @@ public class MirrorObserver implements Observer {
         this.board = board;
     }
 
+    /**
+     * Updates the state of the observer
+     *
+     * @param y
+     * @param x
+     * @param cell
+     */
     @Override
-    public void update() {
+    public void update(int y, int x, GameOfLifeCell cell) {
 
     }
 
