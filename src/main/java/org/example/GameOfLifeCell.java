@@ -1,10 +1,12 @@
 package org.example;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
-public class GameOfLifeCell {
+public class GameOfLifeCell implements Subject{
     private boolean value;
     private GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
+    private ArrayList<Observer> observers = new ArrayList<>();
 
     /**
      * Copies value filed.
@@ -103,5 +105,22 @@ public class GameOfLifeCell {
     @Override
     public String toString() {
         return "GameOfLifeCell{" + "value=" + value + '}';
+    }
+
+    @Override
+    public void attach(Observer observer) {
+        observers.add(observer);
+    }
+
+    @Override
+    public void detach(String name) {
+        observers.removeIf((object)-> name.equals(object.getName()));
+    }
+
+    @Override
+    public void notifyObservers() {
+        for (Observer observer: observers) {
+            observer.update();
+        }
     }
 }
