@@ -41,9 +41,13 @@ public class GameOfLifeBoard {
      * @param height int height of the board
      * @param simulator {@link GameOfLifeSimulator} implementation
      */
-    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) {
+    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) throws NullPointerException {
         this.width = width;
         this.height = height;
+
+        if (simulator == null) {
+            throw new NullPointerException("Simulator can not be null!");
+        }
         this.simulator = simulator;
 
         board = new GameOfLifeCell[width * height];
@@ -67,6 +71,9 @@ public class GameOfLifeBoard {
     public GameOfLifeBoard(boolean[] board, int width, int height, GameOfLifeSimulator simulator) {
         this.width = width;
         this.height = height;
+        if (simulator == null) {
+            throw new NullPointerException("Simulator can not be null!");
+        }
         this.simulator = simulator;
 
         this.board = new GameOfLifeCell[width * height];
