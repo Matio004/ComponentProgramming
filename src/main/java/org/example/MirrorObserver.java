@@ -12,13 +12,16 @@ public class MirrorObserver implements Observer {
     /**
      * Updates the state of the observer
      *
-     * @param y
-     * @param x
-     * @param cell
+     * @param subject
      */
     @Override
-    public void update(int y, int x, GameOfLifeCell cell) {
-
+    public void update(Subject subject) {
+        GameOfLifeBoard concreteSubject = (GameOfLifeBoard) subject;
+        for (int i = 0; i < concreteSubject.getHeight(); i++) {
+            for (int j = 0; j < concreteSubject.getWidth(); j++) {
+                board.set(i, j, concreteSubject.get(i, j).getCellValue());
+            }
+        }
     }
 
     @Override

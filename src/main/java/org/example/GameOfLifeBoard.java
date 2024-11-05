@@ -195,6 +195,7 @@ public class GameOfLifeBoard implements Subject {
      */
     public void set(int y, int x, boolean value) throws IndexOutOfBoundsException {
         board[getIndex(y, x)].updateState(value);
+        notifyObservers();
     }
 
     /**
@@ -290,7 +291,7 @@ public class GameOfLifeBoard implements Subject {
     @Override
     public void notifyObservers() {
         for (Observer observer: observers) {
-            observer.update(-1, -1, null);
+            observer.update(this);
         }
     }
 }
