@@ -10,13 +10,14 @@ public class MirrorObserver implements Observer {
     }
 
     /**
-     * Updates the state of the observer
+     * Updates the state of the observer.
      *
-     * @param subject
+     * @param subject the object being observed
      */
     @Override
     public void update(Subject subject) {
         GameOfLifeBoard concreteSubject = (GameOfLifeBoard) subject;
+
         for (int i = 0; i < concreteSubject.getHeight(); i++) {
             for (int j = 0; j < concreteSubject.getWidth(); j++) {
                 board.set(i, j, concreteSubject.get(i, j).getCellValue());
@@ -27,5 +28,9 @@ public class MirrorObserver implements Observer {
     @Override
     public String getName() {
         return name;
-    }
+    };
+
+    public GameOfLifeBoard getBoard() { return board;};
 }
+
+

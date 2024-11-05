@@ -8,6 +8,7 @@ public class GameOfLifeCell {
 
     /**
      * Copies value filed.
+     *
      * @param cell object to copy
      */
     public GameOfLifeCell(GameOfLifeCell cell) {
@@ -17,6 +18,7 @@ public class GameOfLifeCell {
 
     /**
      * Creates cell.
+     *
      * @param value true - cell is alive; false - dead
      */
     public GameOfLifeCell(boolean value) {
@@ -38,13 +40,13 @@ public class GameOfLifeCell {
      * @return calculated state
      */
     public boolean nextState() {
-        if (value) { // alive
+        if (value) {
             if (countAliveNeighbours() <= 1) {
                 return false;
             }
             return countAliveNeighbours() <= 3;
         }
-        // dead with 3 alive
+
         return countAliveNeighbours() == 3;
     }
 
@@ -54,6 +56,7 @@ public class GameOfLifeCell {
 
     /**
      * Assigns table of neighbors, not a deap copy.
+     *
      * @param neighbours table
      */
     public void setNeighbours(GameOfLifeCell[] neighbours) {
@@ -62,6 +65,7 @@ public class GameOfLifeCell {
 
     /**
      * Calculates count of alive neighbors.
+     *
      * @return count of cells with value = true
      */
     private int countAliveNeighbours() {
@@ -76,6 +80,7 @@ public class GameOfLifeCell {
 
     /**
      * Auto generated method. Compares only value
+     *
      * @param o any object
      * @return true - equal; false - not
      */
@@ -93,6 +98,7 @@ public class GameOfLifeCell {
 
     /**
      * Calculates hash. Uses value only.
+     *
      * @return hash code
      */
     @Override

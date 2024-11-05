@@ -61,7 +61,7 @@ class GameOfLifeCellBoxTest {
     }
 
     /**
-     * If null reference is passed.
+     * Tests whether null reference is passed.
      */
     @Test
     public void testEqualsNull() {
@@ -72,7 +72,7 @@ class GameOfLifeCellBoxTest {
     }
 
     /**
-     * If instance of another class is passed.
+     * Tests whether instance of another class is passed.
      */
     @Test
     public void testEqualsOtherClass() {

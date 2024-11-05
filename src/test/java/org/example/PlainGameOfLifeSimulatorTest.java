@@ -15,8 +15,8 @@ class PlainGameOfLifeSimulatorTest {
     GameOfLifeSimulator simulator = new PlainGameOfLifeSimulator();
 
     /**
-     * Testing the case of an alive cell with two alive neighbours
-     * with the expected result being the remaining of alive in the next step
+     * Testing the case of an alive cell with two alive neighbours.
+     * with the expected result being the remaining of alive in the next step.
      * and that a dead cells with three living neighbours comes alive.
      */
     @Test
@@ -43,7 +43,7 @@ class PlainGameOfLifeSimulatorTest {
     }
 
     /**
-     * Testing the case of an alive cell with three neighbours
+     * Testing the case of an alive cell with three neighbours.
      * with the expected result of remaining alive in the next step.
      */
     @Test

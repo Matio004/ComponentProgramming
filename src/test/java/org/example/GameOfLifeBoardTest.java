@@ -11,7 +11,6 @@ public class GameOfLifeBoardTest {
 
     GameOfLifeBoard gameOfLifeBoard;
     GameOfLifeBoard gameOfLifeBoard1;
-
     GameOfLifeSimulator simulator = new PlainGameOfLifeSimulator();
 
     /**
@@ -75,9 +74,9 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the set method
-     * Ensuring that the cell can be correctly set to dead (false) and alive (true)
-     * Ensuring proper boundary checking
+     * Testing the set method.
+     * Ensuring that the cell can be correctly set to dead (false) and alive (true).
+     * Ensuring proper boundary checking.
      */
     @Test
     public void testSet() {
@@ -106,7 +105,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the getHeight method
+     * Testing the getHeight method.
      */
     @Test
     public void testGetHeight() {
@@ -122,7 +121,7 @@ public class GameOfLifeBoardTest {
     }
 
     /**
-     * Testing the getWidth method
+     * Testing the getWidth method.
      */
     @Test
     public void testGetWidth() {
@@ -244,6 +243,7 @@ public class GameOfLifeBoardTest {
                 false, true, false,
                 false, false, false
         }, 3, 3, simulator);
+
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 
@@ -269,6 +269,7 @@ public class GameOfLifeBoardTest {
                 false, false, false,
                 false, false, false
         };
+
         gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 4, simulator);
         assertNotEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
     }

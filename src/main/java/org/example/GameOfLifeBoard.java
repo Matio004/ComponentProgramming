@@ -14,7 +14,6 @@ public class GameOfLifeBoard implements Subject {
     private final int height;
 
     private final GameOfLifeSimulator simulator;
-
     private ArrayList<Observer> observers = new ArrayList<>();
 
     /**
@@ -156,7 +155,8 @@ public class GameOfLifeBoard implements Subject {
     }
 
     /**
-     * Get one row from the board.
+     * Gets and returns one row from the board.
+     *
      * @param y row index
      * @return reference to {@link GameOfLifeRow} with references of {@link GameOfLifeCell}'s
      * @throws IndexOutOfBoundsException when index out of bounds: lower than 0 or higher than height
@@ -171,7 +171,8 @@ public class GameOfLifeBoard implements Subject {
     }
 
     /**
-     * Get one column from the board.
+     * Gets and returns one column from the board.
+     *
      * @param x column reference
      * @return reference to {@link GameOfLifeColumn} with references of {@link GameOfLifeColumn}'s
      * @throws IndexOutOfBoundsException when index out of bounds: lower than 0 or higher than width
@@ -269,7 +270,7 @@ public class GameOfLifeBoard implements Subject {
 
     /**
      * Attach new observer to the list of observers
-     * @param observer
+     * @param observer observer
      */
     @Override
     public void attach(Observer observer) {
@@ -278,7 +279,7 @@ public class GameOfLifeBoard implements Subject {
 
     /**
      * Detach observer from the list if the given name is equal to the name of the observer
-     * @param name
+     * @param name name
      */
     @Override
     public void detach(String name) {

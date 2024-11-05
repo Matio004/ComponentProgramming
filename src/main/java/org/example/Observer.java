@@ -9,7 +9,10 @@ public interface Observer {
 
     /**
      * Get the name of the given observer
+     *
      * @return the name of the observer
      */
     String getName();
+
+    GameOfLifeBoard getBoard();
 }

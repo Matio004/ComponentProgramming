@@ -9,7 +9,7 @@ class GameOfLifeCellTest {
     GameOfLifeCell cell1;
 
     /**
-     * Test getter.
+     * Tests the cell value getter.
      */
     @Test
     void testGetCellValue() {
@@ -21,7 +21,7 @@ class GameOfLifeCellTest {
     }
 
     /**
-     * Tests following rules.
+     * Tests the following rules:
      * <ul>
      *     <li>A dead cell with exactly three living neighbors becomes alive in the next step</li>
      *     <li>a living cell with two or three living neighbors remains alive</li>
@@ -40,6 +40,7 @@ class GameOfLifeCellTest {
                 new GameOfLifeCell(true),
                 new GameOfLifeCell(true),
         });
+
         assertTrue(cell.nextState());
 
         cell = new GameOfLifeCell(false);
@@ -47,6 +48,7 @@ class GameOfLifeCellTest {
                 new GameOfLifeCell(true),
                 new GameOfLifeCell(true),
         });
+
         assertFalse(cell.nextState());
 
         cell.setNeighbours(new GameOfLifeCell[]{
@@ -54,6 +56,7 @@ class GameOfLifeCellTest {
                 new GameOfLifeCell(true),
                 new GameOfLifeCell(true),
         });
+
         assertTrue(cell.nextState());
 
         cell.setNeighbours(new GameOfLifeCell[]{
@@ -67,7 +70,7 @@ class GameOfLifeCellTest {
     }
 
     /**
-     * Setter test.
+     * Test update state setter.
      */
     @Test
     void testUpdateState() {
@@ -79,7 +82,7 @@ class GameOfLifeCellTest {
     }
 
     /**
-     * Two references to the same object.
+     * Tests the equality of two references to the same object.
      */
     @Test
     void testEqualsSameObjects() {
@@ -89,7 +92,7 @@ class GameOfLifeCellTest {
     }
 
     /**
-     * If null reference is passed.
+     * Tests whether the null reference is passed.
      */
     @Test
     public void testEqualsNull() {
@@ -98,7 +101,7 @@ class GameOfLifeCellTest {
     }
 
     /**
-     * If instance of another class is passed.
+     * Tests whether the instance of another class is passed.
      */
     @Test
     public void testEqualsOtherClass() {
@@ -113,7 +116,6 @@ class GameOfLifeCellTest {
     public void testEquals() {
         cell = new GameOfLifeCell(true);
         cell1 = new GameOfLifeCell(true);
-
         assertEquals(cell, cell1);
 
         cell1 = new GameOfLifeCell(false);
@@ -128,7 +130,6 @@ class GameOfLifeCellTest {
     void testHashCode() {
         cell = new GameOfLifeCell(true);
         cell1 = new GameOfLifeCell(true);
-
         assertEquals(cell.hashCode(), cell1.hashCode());
 
         cell1 = new GameOfLifeCell(false);
@@ -138,7 +139,6 @@ class GameOfLifeCellTest {
     @Test
     void testToString() {
         cell = new GameOfLifeCell(true);
-
         assertTrue(cell.toString().contains("value=true"));
     }
 }
