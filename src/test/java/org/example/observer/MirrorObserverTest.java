@@ -13,7 +13,6 @@ class MirrorObserverTest {
      * - NullPointerException thrown if the GameOfLifeBoard parameter is null
      * - The exception is not thrown if the provided GameOfLifeBoard instance is valid
      */
-
     @Test
     void testMirrorObserver() {
         assertThrows(NullPointerException.class, () -> new MirrorObserver("test", null));
