@@ -27,6 +27,26 @@ class ObserverTest {
     }
 
     /**
+     * 
+     */
+    @Test
+    void testAttachNonUnique() {
+        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard mirror1 = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        observer = new MirrorObserver("test", mirror);
+        observer1 = new MirrorObserver("test", mirror1);
+
+        subject.attach(observer);
+        subject.attach(observer1);
+
+        subject.doSimulationStep();
+
+        assertEquals(subject, mirror);
+        assertNotEquals(subject, mirror1);
+    }
+
+    /**
      * On attach null throws NullPointerException.
      */
     @Test

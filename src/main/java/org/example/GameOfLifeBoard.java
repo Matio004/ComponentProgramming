@@ -117,6 +117,7 @@ public class GameOfLifeBoard extends Subject {
                 if (i == 0 && j == 0) {
                     continue;
                 }
+                // Java % is not math accurate
                 temp[index] = get(floorMod(y + i, height), floorMod(x + j, width));
                 index++;
             }
@@ -134,7 +135,6 @@ public class GameOfLifeBoard extends Subject {
      * @throws IndexOutOfBoundsException if index is lower than 0 or higher than possible
      */
     private int getIndex(int y, int x) throws IndexOutOfBoundsException {
-        // Java % is not math accurate
         if (y < 0) {
             throw new IndexOutOfBoundsException("Row index " + y + " is lower than 0");
         }
