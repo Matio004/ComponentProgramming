@@ -1,16 +1,20 @@
-package org.example;
+package org.example.observer;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 
 public abstract class Subject {
-    private final ArrayList<Observer> observers = new ArrayList<>();
+    private final HashSet<Observer> observers = new HashSet<>();
 
     /**
      * Attach new observer to the list of observers.
      *
      * @param observer observer
+     * @throws NullPointerException on attach null
      */
-    public void attach(Observer observer) {
+    public void attach(Observer observer) throws NullPointerException {
+        if (observer == null) {
+            throw new NullPointerException("You can not attach null reference!");
+        }
         observers.add(observer);
     }
 

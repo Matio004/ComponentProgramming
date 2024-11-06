@@ -1,11 +1,15 @@
-package org.example;
+package org.example.observer;
 
-public class MirrorObserver implements Observer {
-    private final String name;
+import org.example.GameOfLifeBoard;
+
+public class MirrorObserver extends AbstractObserver {
     private final GameOfLifeBoard board;
 
-    public MirrorObserver(String name, GameOfLifeBoard board) {
-        this.name = name;
+    public MirrorObserver(String name, GameOfLifeBoard board) throws NullPointerException {
+        super(name);
+        if (board == null) {
+            throw new NullPointerException("Board can not be null!");
+        }
         this.board = board;
     }
 
@@ -25,8 +29,4 @@ public class MirrorObserver implements Observer {
         }
     }
 
-    @Override
-    public String getName() {
-        return name;
-    }
 }

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.observer;
 
 public interface Observer {
 
@@ -15,4 +15,6 @@ public interface Observer {
      * @return the name of the observer
      */
     String getName();
+
+
 }

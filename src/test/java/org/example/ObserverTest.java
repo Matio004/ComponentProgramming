@@ -1,16 +1,22 @@
 package org.example;
 
+import org.example.observer.MirrorObserver;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ObserverTest {
+    MirrorObserver observer;
+    MirrorObserver observer1;
 
+    /**
+     * Checks if attached observer responds on notify.
+     */
     @Test
     void testAttach() {
         GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
         GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
-        MirrorObserver observer = new MirrorObserver("test", mirror);
+        observer = new MirrorObserver("test", mirror);
 
         subject.attach(observer);
 
@@ -20,30 +26,51 @@ class ObserverTest {
         assertEquals(subject, mirror);
     }
 
+    /**
+     * On attach null throws NullPointerException.
+     */
+    @Test
+    void testAttachNullPtr() {
+        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        assertThrows(NullPointerException.class, () -> subject.attach(null));
+    }
+
+    /**
+     * Checks if detaching works.
+     */
     @Test
     void testDetach() {
-        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard subject = new GameOfLifeBoard(new boolean[]{
+                false, false, false, false, false,
+                false, false, false, false, false,
+                false, true, true, true, false,
+                false, false, false, false, false,
+                false, false, false, false, false
+        }, 5, 5, new PlainGameOfLifeSimulator());
         GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
-        MirrorObserver observer = new MirrorObserver("test", mirror);
+        GameOfLifeBoard mirror1 = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        observer = new MirrorObserver("test", mirror);
+        observer1 = new MirrorObserver("test1", mirror1);
 
         subject.attach(observer);
-
-        assertNotEquals(subject, mirror);
+        subject.attach(observer1);
 
         subject.doSimulationStep();
         assertEquals(subject, mirror);
+        assertEquals(subject, mirror1);
 
         subject.detach("test");
         subject.doSimulationStep();
 
         assertNotEquals(subject, mirror);
+        assertEquals(subject, mirror1);
     }
 
     @Test
     void testNotifyObservers() {
         GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
         GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
-        MirrorObserver observer = new MirrorObserver("test", mirror);
+        observer = new MirrorObserver("test", mirror);
 
         subject.attach(observer);
 
@@ -52,4 +79,78 @@ class ObserverTest {
         subject.notifyObservers();
         assertEquals(subject, mirror);
     }
+
+    /**
+     * Tests the equality of two references to the same object.
+     */
+    @Test
+    void testEqualsSameObjects() {
+        observer = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        observer1 = observer;
+        assertEquals(observer, observer1);
+    }
+
+    /**
+     * Tests whether the null reference is passed.
+     */
+    @Test
+    public void testEqualsNull() {
+        observer = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        assertNotEquals(observer, null);
+    }
+
+    /**
+     * Tests whether the instance of another class is passed.
+     */
+    @Test
+    public void testEqualsOtherClass() {
+        observer = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        assertNotEquals(observer, new Object());
+    }
+
+    /**
+     * Compares GameOfLifeCellBox with GameOfLifeCellBox.
+     */
+    @Test
+    public void testEquals() {
+        observer = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        observer1 = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        assertEquals(observer, observer1);
+
+        observer1 = new MirrorObserver(
+                "test1", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        assertNotEquals(observer, observer1);
+    }
+
+    /**
+     * Testing that hashes for the objects having the same attributes are equal.
+     * Testing that hashes for the objects having different attributes are different.
+     */
+    @Test
+    void testHashCode() {
+        observer = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        observer1 = new MirrorObserver(
+                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        assertEquals(observer.hashCode(), observer1.hashCode());
+
+        observer1 = new MirrorObserver(
+                "test1", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+        );
+        assertNotEquals(observer.hashCode(), observer1.hashCode());
+    }
+
 }

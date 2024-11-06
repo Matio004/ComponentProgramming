@@ -27,7 +27,7 @@ public class GameOfLifeBoardTest {
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
 
         assertThrows(
-                NullPointerException.class, ()->{new GameOfLifeBoard(5, 5, null);}
+                NullPointerException.class, ()->new GameOfLifeBoard(5, 5, null)
         );
 
         assertDoesNotThrow(()->{new GameOfLifeBoard(3, 3, simulator);});
@@ -36,9 +36,9 @@ public class GameOfLifeBoardTest {
     @Test
     public void testGameOfLifeBoardBooleans() {
         assertThrows(
-                NullPointerException.class, ()->{
-                    new GameOfLifeBoard(new boolean[]{false}, 1, 1, null);
-                }
+                NullPointerException.class, ()-> new GameOfLifeBoard(
+                        new boolean[]{false}, 1, 1, null
+                )
         );
         assertDoesNotThrow(
                 ()->{

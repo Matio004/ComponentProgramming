@@ -1,0 +1,43 @@
+package org.example.observer;
+
+import java.util.Objects;
+
+public abstract class AbstractObserver implements Observer {
+    private final String name;
+
+    /**
+     * Base class for observers.
+     *
+     * @param name used later on for hash code
+     */
+    public AbstractObserver(String name) {
+        this.name = name;
+    }
+
+    /**
+     * Get the name of the given observer.
+     *
+     * @return the name of the observer
+     */
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        AbstractObserver that = (AbstractObserver) o;
+        return Objects.equals(name, that.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
+    }
+}

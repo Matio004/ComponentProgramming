@@ -50,6 +50,11 @@ public class GameOfLifeCell {
         return countAliveNeighbours() == 3;
     }
 
+    /**
+     * Value setter.
+     *
+     * @param newState boolean new state
+     */
     public void updateState(boolean newState) {
         value = newState;
     }

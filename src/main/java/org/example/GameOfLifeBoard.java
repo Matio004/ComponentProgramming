@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.observer.Subject;
+
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
@@ -88,6 +90,9 @@ public class GameOfLifeBoard extends Subject {
         bindNeighbours();
     }
 
+    /**
+     * Binds neighbors to each cell.
+     */
     private void bindNeighbours() {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
@@ -96,6 +101,13 @@ public class GameOfLifeBoard extends Subject {
         }
     }
 
+    /**
+     * Get table of 8 cells representing neighbors.
+     *
+     * @param y cell y coordinate
+     * @param x cell x coordinate
+     * @return table of cells length 8
+     */
     private GameOfLifeCell[] getNeighbours(int y, int x) {
         GameOfLifeCell[] temp = new GameOfLifeCell[8];
 
