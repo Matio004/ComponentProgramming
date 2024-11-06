@@ -1,22 +1,34 @@
 package org.example;
 
-public interface Subject {
+import java.util.ArrayList;
+
+public abstract class Subject {
+    private final ArrayList<Observer> observers = new ArrayList<>();
+
     /**
-     * Attaches the name to the subject.
+     * Attach new observer to the list of observers.
      *
      * @param observer observer
      */
-    void attach(Observer observer);
+    public void attach(Observer observer) {
+        observers.add(observer);
+    }
 
     /**
-     * Detaches the name from the subject
+     * Detach observer from the list if the given name is equal to the name of the observer.
      *
      * @param name name
      */
-    void detach(String name);
+    public void detach(String name) {
+        observers.removeIf((object) -> name.equals(object.getName()));
+    }
 
     /**
      * Notifies observers.
      */
-    void notifyObservers();
+    public void notifyObservers() {
+        for (Observer observer: observers) {
+            observer.update(this);
+        }
+    }
 }

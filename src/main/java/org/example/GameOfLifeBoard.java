@@ -1,20 +1,17 @@
 package org.example;
 
-
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Random;
 
 import static java.lang.Math.floorMod;
 
-public class GameOfLifeBoard implements Subject {
+public class GameOfLifeBoard extends Subject {
     private final GameOfLifeCell[] board;
     private final int width;
     private final int height;
 
     private final GameOfLifeSimulator simulator;
-    private ArrayList<Observer> observers = new ArrayList<>();
 
     /**
      * Copies all fields, copies each cell from the board and binds them.
@@ -33,8 +30,6 @@ public class GameOfLifeBoard implements Subject {
         }
 
         bindNeighbours();
-
-        this.observers = new ArrayList<>();
     }
 
     /**
@@ -44,6 +39,7 @@ public class GameOfLifeBoard implements Subject {
      * @param width int width of the board
      * @param height int height of the board
      * @param simulator {@link GameOfLifeSimulator} implementation
+     * @throws NullPointerException if simulator is null
      */
     public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) throws NullPointerException {
         this.width = width;
@@ -71,8 +67,11 @@ public class GameOfLifeBoard implements Subject {
      * @param width int width of the board
      * @param height int height of the board
      * @param simulator {@link GameOfLifeSimulator} implementation
+     * @throws NullPointerException if simulator is null
      */
-    public GameOfLifeBoard(boolean[] board, int width, int height, GameOfLifeSimulator simulator) {
+    public GameOfLifeBoard(
+            boolean[] board, int width, int height, GameOfLifeSimulator simulator
+    ) throws NullPointerException {
         this.width = width;
         this.height = height;
         if (simulator == null) {
@@ -196,7 +195,6 @@ public class GameOfLifeBoard implements Subject {
      */
     public void set(int y, int x, boolean value) throws IndexOutOfBoundsException {
         board[getIndex(y, x)].updateState(value);
-        notifyObservers();
     }
 
     /**
@@ -204,6 +202,7 @@ public class GameOfLifeBoard implements Subject {
      */
     public void doSimulationStep() {
         simulator.doStep(this);
+        notifyObservers();
     }
 
     /**
@@ -265,34 +264,5 @@ public class GameOfLifeBoard implements Subject {
         stringBuilder.append(simulator.getClass().getName());
         stringBuilder.append("}");
         return stringBuilder.toString();
-    }
-
-
-    /**
-     * Attach new observer to the list of observers
-     * @param observer observer
-     */
-    @Override
-    public void attach(Observer observer) {
-        observers.add(observer);
-    }
-
-    /**
-     * Detach observer from the list if the given name is equal to the name of the observer
-     * @param name name
-     */
-    @Override
-    public void detach(String name) {
-        observers.removeIf((object)-> name.equals(object.getName()));
-    }
-
-    /**
-     * Notify all observers
-     */
-    @Override
-    public void notifyObservers() {
-        for (Observer observer: observers) {
-            observer.update(this);
-        }
     }
 }

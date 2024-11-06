@@ -17,6 +17,7 @@ public class GameOfLifeBoardTest {
      * Testing the constructor of GameOfLifeBoard.
      * Asserting that the initial state of the two generated boards
      * (with the same dimensions) is not the same == boards are randomly generated.
+     * If null passed as simulator throws NullPointerException.
      */
     @Test
     public void testGameOfLifeBoard() {
@@ -24,6 +25,29 @@ public class GameOfLifeBoardTest {
         gameOfLifeBoard1 = new GameOfLifeBoard(3, 3, simulator);
 
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
+
+        assertThrows(
+                NullPointerException.class, ()->{new GameOfLifeBoard(5, 5, null);}
+        );
+
+        assertDoesNotThrow(()->{new GameOfLifeBoard(3, 3, simulator);});
+    }
+
+    @Test
+    public void testGameOfLifeBoardBooleans() {
+        assertThrows(
+                NullPointerException.class, ()->{
+                    new GameOfLifeBoard(new boolean[]{false}, 1, 1, null);
+                }
+        );
+        assertDoesNotThrow(
+                ()->{
+                    new GameOfLifeBoard(
+                            new boolean[]{false}, 1, 1,
+                            new PlainGameOfLifeSimulator());
+                }
+        );
+
     }
 
     /**

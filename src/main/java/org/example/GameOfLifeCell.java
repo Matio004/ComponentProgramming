@@ -40,13 +40,13 @@ public class GameOfLifeCell {
      * @return calculated state
      */
     public boolean nextState() {
-        if (value) {
+        if (value) {  // alive
             if (countAliveNeighbours() <= 1) {
                 return false;
             }
             return countAliveNeighbours() <= 3;
         }
-
+        // dead with 3 alive cells
         return countAliveNeighbours() == 3;
     }
 

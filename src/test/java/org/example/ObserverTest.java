@@ -1,63 +1,55 @@
 package org.example;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import javax.security.auth.Subject;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ObserverTest {
-    /**
-     * Tests the name getter.
-     */
-    @Test
-    public void testGetName() {
-        String name = "test";
-        MirrorObserver observer = new MirrorObserver(name, new GameOfLifeBoard(3,3, new PlainGameOfLifeSimulator()));
+class ObserverTest {
 
-        assertEquals(name, observer.getName());
+    @Test
+    void testAttach() {
+        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        MirrorObserver observer = new MirrorObserver("test", mirror);
+
+        subject.attach(observer);
+
+        assertNotEquals(subject, mirror);
+
+        subject.doSimulationStep();
+        assertEquals(subject, mirror);
     }
 
-    /**
-     * Tests the board getter.
-     */
     @Test
-    public void getBoard(){
+    void testDetach() {
+        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        MirrorObserver observer = new MirrorObserver("test", mirror);
 
-        GameOfLifeBoard testBoard = new GameOfLifeBoard(3,3, new PlainGameOfLifeSimulator());
-        MirrorObserver observer = new MirrorObserver("test", testBoard);
-        assertEquals(testBoard, observer.getBoard());
+        subject.attach(observer);
+
+        assertNotEquals(subject, mirror);
+
+        subject.doSimulationStep();
+        assertEquals(subject, mirror);
+
+        subject.detach("test");
+        subject.doSimulationStep();
+
+        assertNotEquals(subject, mirror);
     }
 
-    /**
-     * Tests the u
-     */
     @Test
-    public void testUpdate() {
-        boolean[] testBoard = new boolean[]{
-                false, true, false,
-                false, false, false,
-                true, false, true
-        };
+    void testNotifyObservers() {
+        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, new PlainGameOfLifeSimulator());
+        MirrorObserver observer = new MirrorObserver("test", mirror);
 
-        PlainGameOfLifeSimulator sim = new PlainGameOfLifeSimulator();
-        GameOfLifeBoard observedBoard = new GameOfLifeBoard(testBoard,3,3, sim);
-        MirrorObserver observer = new MirrorObserver("test", observedBoard);
-        observedBoard.attach(observer);
+        subject.attach(observer);
 
-        observedBoard.set(0,0, true);
-        observedBoard.set(2,2, false);
+        assertNotEquals(subject, mirror);
 
-        observer.update(observedBoard);
-
-        assertTrue(observer.getBoard().get(0,0).getCellValue());
-        assertFalse(observer.getBoard().get(2,2).getCellValue());
-
-        assertTrue(observer.getBoard().get(0,1).getCellValue());
-        assertFalse(observer.getBoard().get(0,2).getCellValue());
-        }
-
-
-
+        subject.notifyObservers();
+        assertEquals(subject, mirror);
     }
+}

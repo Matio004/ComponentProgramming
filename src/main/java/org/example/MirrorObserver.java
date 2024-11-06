@@ -2,7 +2,7 @@ package org.example;
 
 public class MirrorObserver implements Observer {
     private final String name;
-    private GameOfLifeBoard board;
+    private final GameOfLifeBoard board;
 
     public MirrorObserver(String name, GameOfLifeBoard board) {
         this.name = name;
@@ -28,9 +28,5 @@ public class MirrorObserver implements Observer {
     @Override
     public String getName() {
         return name;
-    };
-
-    public GameOfLifeBoard getBoard() { return board;};
+    }
 }
-
-
