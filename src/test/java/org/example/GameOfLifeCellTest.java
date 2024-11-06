@@ -136,6 +136,10 @@ class GameOfLifeCellTest {
         assertNotEquals(cell.hashCode(), cell1.hashCode());
     }
 
+    /**
+     * Testing toString method
+     * Tests if the output contains "value=true" when cell is alive
+     */
     @Test
     void testToString() {
         cell = new GameOfLifeCell(true);

@@ -298,6 +298,9 @@ public class GameOfLifeBoardTest {
         assertNotEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
     }
 
+    /**
+     * Tests toString method verifying that the output contains the words necessary for a correct structure.
+     */
     @Test
     public void testToString() {
         testBoard = new boolean[]{

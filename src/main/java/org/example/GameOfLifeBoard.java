@@ -17,6 +17,7 @@ public class GameOfLifeBoard extends Subject {
 
     /**
      * Copies all fields, copies each cell from the board and binds them.
+     *
      * @param gameOfLifeBoard object to copy
      */
     public GameOfLifeBoard(GameOfLifeBoard gameOfLifeBoard) {
