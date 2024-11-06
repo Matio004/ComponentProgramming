@@ -27,7 +27,7 @@ class ObserverTest {
     }
 
     /**
-     * 
+     * Tests that another observer with the same name as the one previously attached, cannot be attached to the same subject
      */
     @Test
     void testAttachNonUnique() {
