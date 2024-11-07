@@ -17,7 +17,7 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
 
         for (int i = 0; i < board.getHeight(); i++) {
             for (int j = 0; j < board.getWidth(); j++) {
-                board.get(i, j).updateState(temp.get(i, j).nextState());
+                board.set(i, j, temp.get(i, j).nextState());
             }
         }
     }

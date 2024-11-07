@@ -212,6 +212,7 @@ public class GameOfLifeBoard extends Subject {
      */
     public void set(int y, int x, boolean value) throws IndexOutOfBoundsException {
         board[getIndex(y, x)].updateState(value);
+        notifyObservers();
     }
 
     /**
@@ -219,7 +220,6 @@ public class GameOfLifeBoard extends Subject {
      */
     public void doSimulationStep() {
         simulator.doStep(this);
-        notifyObservers();
     }
 
     /**

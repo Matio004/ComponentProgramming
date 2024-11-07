@@ -64,8 +64,16 @@ public class GameOfLifeCell {
      *
      * @param neighbours table
      */
-    public void setNeighbours(GameOfLifeCell[] neighbours) {
-        this.neighbours = neighbours.clone();
+    public void setNeighbours(GameOfLifeCell[] neighbours) throws ArrayStoreException {
+        if (neighbours.length > 8) {
+            throw new ArrayStoreException("Cell must have exactly 8 neighbors!");
+        }
+        this.neighbours = new GameOfLifeCell[8];
+
+        System.arraycopy(neighbours, 0, this.neighbours, 0, neighbours.length);
+        for (int i = neighbours.length; i < 8; i++) {
+            this.neighbours[i] = new GameOfLifeCell(false);
+        }
     }
 
     /**
