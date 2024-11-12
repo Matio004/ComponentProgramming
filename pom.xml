@@ -21,6 +21,16 @@
             <email>251588@edu.p.lodz.pl</email>
         </developer>
     </developers>
+
+    <licenses>
+        <license>
+            <name>Creative Commons BY NA SA</name>
+            <url>https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt</url>
+            <distribution>repo</distribution>
+            <comments>Uznanie autorstwa-Użycie niekomercyjne-Na tych samych warunkach 4.0</comments>
+        </license>
+    </licenses>
+
     <properties>
         <java.version>23</java.version>
         <maven.compiler.resource>23</maven.compiler.resource>
