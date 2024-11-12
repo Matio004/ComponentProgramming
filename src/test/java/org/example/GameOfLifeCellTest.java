@@ -70,6 +70,37 @@ class GameOfLifeCellTest {
     }
 
     /**
+     *
+     */
+    @Test
+    void testSetNeighbors() {
+        cell = new GameOfLifeCell(true);
+
+        assertThrows(
+                ArrayStoreException.class, () -> cell.setNeighbours(
+                        new GameOfLifeCell[]{
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true)
+                        }
+                )
+        );
+
+        assertDoesNotThrow(
+                () -> cell.setNeighbours(
+                        new GameOfLifeCell[]{
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true), new GameOfLifeCell(true),
+                                new GameOfLifeCell(true), new GameOfLifeCell(true)
+                        }
+                )
+        );
+    }
+
+    /**
      * Test update state setter.
      */
     @Test

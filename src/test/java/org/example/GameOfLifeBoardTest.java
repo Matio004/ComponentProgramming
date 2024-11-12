@@ -30,7 +30,12 @@ public class GameOfLifeBoardTest {
                 NullPointerException.class, ()->new GameOfLifeBoard(5, 5, 2, null)
         );
 
+        assertThrows(
+                IndexOutOfBoundsException.class, ()->new GameOfLifeBoard(5, 5, 26, simulator)
+        );
+
         assertDoesNotThrow(()->{new GameOfLifeBoard(3, 3, 2, simulator);});
+        assertDoesNotThrow(()->{new GameOfLifeBoard(3, 3, 9, simulator);});
     }
 
     @Test

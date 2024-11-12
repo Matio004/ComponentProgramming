@@ -101,6 +101,23 @@ class ObserverTest {
     }
 
     /**
+     * Checks if observers are notified on set.
+     */
+    @Test
+    void testNotifyObserversOnSet() {
+        GameOfLifeBoard subject = new GameOfLifeBoard(5, 5, 2, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard mirror = new GameOfLifeBoard(5, 5, 2, new PlainGameOfLifeSimulator());
+        observer = new MirrorObserver("test", mirror);
+
+        subject.attach(observer);
+
+        assertNotEquals(subject, mirror);
+
+        subject.set(0, 0, true);
+        assertEquals(subject, mirror);
+    }
+
+    /**
      * Tests the equality of two references to the same object.
      */
     @Test

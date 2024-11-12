@@ -39,11 +39,15 @@ public class GameOfLifeBoard extends Subject {
      *
      * @param width     int width of the board
      * @param height    int height of the board
-     * @param maxAlive
+     * @param countAlive count of alive cells in board
      * @param simulator {@link GameOfLifeSimulator} implementation
      * @throws NullPointerException if simulator is null
+     * @throws IndexOutOfBoundsException if countAlive > width * height
      */
-    public GameOfLifeBoard(int width, int height, int maxAlive, GameOfLifeSimulator simulator) throws NullPointerException {
+    public GameOfLifeBoard(
+            int width, int height, int countAlive,
+            GameOfLifeSimulator simulator
+    ) throws NullPointerException, IndexOutOfBoundsException {
         this.width = width;
         this.height = height;
 
@@ -54,11 +58,15 @@ public class GameOfLifeBoard extends Subject {
 
         board = new GameOfLifeCell[width * height];
 
-        for (int i = 0; i < maxAlive; i++) {
+        if (board.length < countAlive) {
+            throw new IndexOutOfBoundsException("Count alive cells must be lower than board size!");
+        }
+
+        for (int i = 0; i < countAlive; i++) {
             board[i] = new GameOfLifeCell(true);
         }
 
-        for (int i = maxAlive; i < board.length; i++) {
+        for (int i = countAlive; i < board.length; i++) {
             board[i] = new GameOfLifeCell(false);
         }
 
