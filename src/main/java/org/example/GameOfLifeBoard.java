@@ -2,9 +2,7 @@ package org.example;
 
 import org.example.observer.Subject;
 
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 import static java.lang.Math.floorMod;
 
@@ -39,12 +37,13 @@ public class GameOfLifeBoard extends Subject {
      * Creates table of int to match size of the board. 1 bit is one cell.
      * Top left corner is the youngest bit.
      *
-     * @param width int width of the board
-     * @param height int height of the board
+     * @param width     int width of the board
+     * @param height    int height of the board
+     * @param maxAlive
      * @param simulator {@link GameOfLifeSimulator} implementation
      * @throws NullPointerException if simulator is null
      */
-    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) throws NullPointerException {
+    public GameOfLifeBoard(int width, int height, int maxAlive, GameOfLifeSimulator simulator) throws NullPointerException {
         this.width = width;
         this.height = height;
 
@@ -54,11 +53,16 @@ public class GameOfLifeBoard extends Subject {
         this.simulator = simulator;
 
         board = new GameOfLifeCell[width * height];
-        Random random = new Random();
 
-        for (int i = 0; i < board.length; i++) {
-            board[i] = new GameOfLifeCell(random.nextBoolean());
+        for (int i = 0; i < maxAlive; i++) {
+            board[i] = new GameOfLifeCell(true);
         }
+
+        for (int i = maxAlive; i < board.length; i++) {
+            board[i] = new GameOfLifeCell(false);
+        }
+
+        Collections.shuffle(Arrays.asList(board));
 
         bindNeighbours();
     }

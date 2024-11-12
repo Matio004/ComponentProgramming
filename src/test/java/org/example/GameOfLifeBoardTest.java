@@ -21,16 +21,16 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testGameOfLifeBoard() {
-        gameOfLifeBoard = new GameOfLifeBoard(3, 3, simulator);
-        gameOfLifeBoard1 = new GameOfLifeBoard(3, 3, simulator);
+        gameOfLifeBoard = new GameOfLifeBoard(3, 3, 2, simulator);
+        gameOfLifeBoard1 = new GameOfLifeBoard(3, 3, 2, simulator);
 
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
 
         assertThrows(
-                NullPointerException.class, ()->new GameOfLifeBoard(5, 5, null)
+                NullPointerException.class, ()->new GameOfLifeBoard(5, 5, 2, null)
         );
 
-        assertDoesNotThrow(()->{new GameOfLifeBoard(3, 3, simulator);});
+        assertDoesNotThrow(()->{new GameOfLifeBoard(3, 3, 2, simulator);});
     }
 
     @Test

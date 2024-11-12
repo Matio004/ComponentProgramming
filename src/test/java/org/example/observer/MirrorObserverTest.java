@@ -17,7 +17,7 @@ class MirrorObserverTest {
     void testMirrorObserver() {
         assertThrows(NullPointerException.class, () -> new MirrorObserver("test", null));
         assertDoesNotThrow(() -> new MirrorObserver(
-                "test", new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator())
+                "test", new GameOfLifeBoard(1, 1, 1, new PlainGameOfLifeSimulator())
                 )
         );
     }
