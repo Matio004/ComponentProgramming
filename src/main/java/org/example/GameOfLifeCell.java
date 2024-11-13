@@ -63,6 +63,7 @@ public class GameOfLifeCell {
      * Assigns table of neighbors, not a deap copy.
      *
      * @param neighbours table
+     * @throws ArrayStoreException cell must have exactly 8 neighbors
      */
     public void setNeighbours(GameOfLifeCell[] neighbours) throws ArrayStoreException {
         if (neighbours.length > 8) {

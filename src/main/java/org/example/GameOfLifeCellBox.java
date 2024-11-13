@@ -1,10 +1,11 @@
 package org.example;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 public class GameOfLifeCellBox {
-    private final GameOfLifeCell[] cells;
+    private final List<GameOfLifeCell> cells;
     private int index = 0;
 
     /**
@@ -12,11 +13,9 @@ public class GameOfLifeCellBox {
      * @param length length of table
      */
     public GameOfLifeCellBox(int length) {
-        cells = new GameOfLifeCell[length];
+        cells = Arrays.asList(new GameOfLifeCell[length]);
 
-        for (int i = 0; i < cells.length; i++) {
-            cells[i] = new GameOfLifeCell(false);
-        }
+        cells.replaceAll(ignored -> new GameOfLifeCell(false));
     }
 
     /**
@@ -24,9 +23,9 @@ public class GameOfLifeCellBox {
      * @param cells booleans
      */
     public GameOfLifeCellBox(boolean[] cells) {
-        this.cells = new GameOfLifeCell[cells.length];
+        this.cells = Arrays.asList(new GameOfLifeCell[cells.length]);
         for (int i = 0; i < cells.length; i++) {
-            this.cells[i] = new GameOfLifeCell(cells[i]);
+            this.cells.set(i, new GameOfLifeCell(cells[i]));
         }
     }
 
@@ -36,10 +35,10 @@ public class GameOfLifeCellBox {
      * @throws IndexOutOfBoundsException when user tries to append full box
      */
     public void append(GameOfLifeCell cell) throws IndexOutOfBoundsException {
-        if (index >= cells.length) {
+        if (index >= cells.size()) {
             throw new IndexOutOfBoundsException("Index out of bounds, box is full!");
         }
-        cells[index] = cell;
+        cells.set(index, cell);
         index++;
     }
 
@@ -62,7 +61,7 @@ public class GameOfLifeCellBox {
      * @return count of cells with value = false
      */
     public int countDeadCells() {
-        return cells.length - countAliveCells();
+        return cells.size() - countAliveCells();
     }
 
     /**
@@ -88,6 +87,6 @@ public class GameOfLifeCellBox {
      */
     @Override
     public int hashCode() {
-        return Arrays.hashCode(cells);
+        return Objects.hashCode(cells);
     }
 }
