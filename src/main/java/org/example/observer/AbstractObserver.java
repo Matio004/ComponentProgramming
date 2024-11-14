@@ -1,5 +1,8 @@
 package org.example.observer;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 import java.util.Objects;
 
 public abstract class AbstractObserver implements Observer {
@@ -26,18 +29,17 @@ public abstract class AbstractObserver implements Observer {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
         AbstractObserver that = (AbstractObserver) o;
-        return Objects.equals(name, that.name);
+
+        return new EqualsBuilder().append(name, that.name).isEquals();
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(name);
+        return new HashCodeBuilder(17, 37).append(name).toHashCode();
     }
 }

@@ -1,5 +1,7 @@
 package org.example;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.example.observer.Subject;
 
 import java.util.*;
@@ -238,14 +240,16 @@ public class GameOfLifeBoard extends Subject {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        GameOfLifeBoard that = (GameOfLifeBoard) o;
-        return width == that.width && height == that.height && Objects.deepEquals(board, that.board);
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        GameOfLifeBoard board1 = (GameOfLifeBoard) o;
+
+        return new EqualsBuilder()
+                .append(width, board1.width)
+                .append(height, board1.height)
+                .append(board, board1.board).isEquals();
     }
 
     /**
@@ -255,7 +259,10 @@ public class GameOfLifeBoard extends Subject {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(Arrays.hashCode(board), width, height);
+        return new HashCodeBuilder(17, 37)
+                .append(board)
+                .append(width)
+                .append(height).toHashCode();
     }
 
     public int getWidth() {

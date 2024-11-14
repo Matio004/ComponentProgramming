@@ -1,5 +1,8 @@
 package org.example;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 import java.util.Objects;
 
 public class GameOfLifeCell {
@@ -100,15 +103,15 @@ public class GameOfLifeCell {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
         GameOfLifeCell that = (GameOfLifeCell) o;
-        return value == that.value;
+
+        return new EqualsBuilder().append(value, that.value).isEquals();
     }
+
 
     /**
      * Calculates hash. Uses value only.
@@ -117,7 +120,7 @@ public class GameOfLifeCell {
      */
     @Override
     public int hashCode() {
-        return Objects.hashCode(value);
+        return new HashCodeBuilder(17, 37).append(value).toHashCode();
     }
 
     @Override

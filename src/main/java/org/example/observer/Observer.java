@@ -15,6 +15,4 @@ public interface Observer {
      * @return the name of the observer
      */
     String getName();
-
-
 }
