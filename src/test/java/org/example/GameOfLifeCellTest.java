@@ -70,7 +70,7 @@ class GameOfLifeCellTest {
     }
 
     /**
-     *
+     * Test if incorrect length of neighbors causes exception to be thrown.
      */
     @Test
     void testSetNeighbors() {
@@ -165,6 +165,32 @@ class GameOfLifeCellTest {
 
         cell1 = new GameOfLifeCell(false);
         assertNotEquals(cell.hashCode(), cell1.hashCode());
+    }
+
+    /**
+     * Test if equal objects have equal hash codes.
+     * Test if not equal objects have not equal hash codes.
+     */
+    @Test
+    void testEqualsHashCoherence() {
+        cell = new GameOfLifeCell(true);
+        cell1 = new GameOfLifeCell(true);
+
+        assertTrue(cell.equals(cell1) && cell.hashCode() == cell1.hashCode());
+        assertTrue(
+                cell.hashCode() == cell1.hashCode() &&
+                        cell.equals(cell1)
+        );
+
+        cell1 = new GameOfLifeCell(false);
+        assertTrue(
+                (!cell.equals(cell1)) &&
+                        cell.hashCode() != cell1.hashCode()
+        );
+        assertTrue(
+                cell.hashCode() != cell1.hashCode() &&
+                        !cell.equals(cell1)
+        );
     }
 
     /**

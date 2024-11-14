@@ -133,4 +133,36 @@ class GameOfLifeCellBoxTest {
         });
         assertNotEquals(box.hashCode(), box1.hashCode());
     }
+
+    /**
+     * Test if equal objects have equal hash codes.
+     * Test if not equal objects have not equal hash codes.
+     */
+    @Test
+    void testEqualsHashCoherence() {
+        box = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+        box1 = new GameOfLifeCellBox(new boolean[]{
+                true, true, true, false, false
+        });
+
+        assertTrue(box.equals(box1) && box.hashCode() == box1.hashCode());
+        assertTrue(
+                box.hashCode() == box1.hashCode() &&
+                        box.equals(box1)
+        );
+
+        box1 = new GameOfLifeCellBox(new boolean[]{
+                false, true, true, false, false
+        });
+        assertTrue(
+                (!box.equals(box1)) &&
+                        box.hashCode() != box1.hashCode()
+        );
+        assertTrue(
+                box.hashCode() != box1.hashCode() &&
+                        !box.equals(box1)
+        );
+    }
 }

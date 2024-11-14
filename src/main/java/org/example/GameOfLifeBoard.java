@@ -240,9 +240,13 @@ public class GameOfLifeBoard extends Subject {
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
+        if (this == o) {
+            return true;
+        }
 
-        if (o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
         GameOfLifeBoard board1 = (GameOfLifeBoard) o;
 

@@ -361,4 +361,42 @@ public class GameOfLifeBoardTest {
         assertEquals(gameOfLifeBoard.getColumn(0), new GameOfLifeColumn(new boolean[]{true, false, false}));
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getColumn(3));
     }
+
+    /**
+     * Test if equal objects have equal hash codes.
+     * Test if not equal objects have not equal hash codes.
+     */
+    @Test
+    void testEqualsHashCoherence() {
+        testBoard = new boolean[]{
+                false, false, false,
+                false, true, false,
+                false, false, false
+        };
+        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+
+        assertTrue(
+                gameOfLifeBoard.equals(gameOfLifeBoard1) &&
+                gameOfLifeBoard.hashCode() == gameOfLifeBoard1.hashCode()
+        );
+        assertTrue(
+                gameOfLifeBoard.hashCode() == gameOfLifeBoard1.hashCode() &&
+                gameOfLifeBoard.equals(gameOfLifeBoard1)
+        );
+
+        gameOfLifeBoard1 = new GameOfLifeBoard(new boolean[]{
+                true, false, false,
+                false, true, false,
+                false, false, false
+        }, 3, 3, simulator);
+        assertTrue(
+                (!gameOfLifeBoard.equals(gameOfLifeBoard1)) &&
+                        gameOfLifeBoard.hashCode() != gameOfLifeBoard1.hashCode()
+        );
+        assertTrue(
+                gameOfLifeBoard.hashCode() != gameOfLifeBoard1.hashCode() &&
+                        !gameOfLifeBoard.equals(gameOfLifeBoard1)
+        );
+    }
 }
