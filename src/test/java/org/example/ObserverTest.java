@@ -137,7 +137,7 @@ class ObserverTest {
         observer = new MirrorObserver(
                 "test", new GameOfLifeBoard(1, 1, 1, new PlainGameOfLifeSimulator())
         );
-        assertNotEquals(observer, null);
+        assertNotEquals(null, observer);
     }
 
     /**
@@ -148,7 +148,7 @@ class ObserverTest {
         observer = new MirrorObserver(
                 "test", new GameOfLifeBoard(1, 1, 1, new PlainGameOfLifeSimulator())
         );
-        assertNotEquals(observer, new Object());
+        assertNotEquals(new Object(), observer);
     }
 
     /**

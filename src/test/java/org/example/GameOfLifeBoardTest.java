@@ -192,7 +192,7 @@ public class GameOfLifeBoardTest {
                 false, false, false
         };
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
-        assertNotEquals(gameOfLifeBoard, null);
+        assertNotEquals(null, gameOfLifeBoard);
     }
 
     /**
@@ -207,7 +207,7 @@ public class GameOfLifeBoardTest {
                 false, false, false
         };
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
-        assertNotEquals(gameOfLifeBoard, new Object());
+        assertNotEquals(new Object(), gameOfLifeBoard);
     }
 
     /**
@@ -339,7 +339,7 @@ public class GameOfLifeBoardTest {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
 
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getRow(-1));
-        assertEquals(gameOfLifeBoard.getRow(0), new GameOfLifeRow(new boolean[]{true, false, true}));
+        assertEquals(new GameOfLifeRow(new boolean[]{true, false, true}), gameOfLifeBoard.getRow(0));
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getRow(3));
     }
 
@@ -358,7 +358,7 @@ public class GameOfLifeBoardTest {
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
 
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getColumn(-1));
-        assertEquals(gameOfLifeBoard.getColumn(0), new GameOfLifeColumn(new boolean[]{true, false, false}));
+        assertEquals(new GameOfLifeColumn(new boolean[]{true, false, false}), gameOfLifeBoard.getColumn(0));
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.getColumn(3));
     }
 

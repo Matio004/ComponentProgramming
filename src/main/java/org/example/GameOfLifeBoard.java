@@ -80,7 +80,7 @@ public class GameOfLifeBoard extends Subject {
     /**
      * Clones given table.
      *
-     * @param board 2 dimensional table
+     * @param board 2-dimensional table
      * @param width int width of the board
      * @param height int height of the board
      * @param simulator {@link GameOfLifeSimulator} implementation
