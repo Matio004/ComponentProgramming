@@ -128,7 +128,7 @@ class GameOfLifeCellTest {
     @Test
     public void testEqualsNull() {
         cell = new GameOfLifeCell(true);
-        assertNotEquals(null, cell);
+        assertNotEquals(cell, null);
     }
 
     /**
@@ -137,7 +137,7 @@ class GameOfLifeCellTest {
     @Test
     public void testEqualsOtherClass() {
         cell = new GameOfLifeCell(true);
-        assertNotEquals(new Object(), cell);
+        assertNotEquals(cell, new Object());
     }
 
     /**

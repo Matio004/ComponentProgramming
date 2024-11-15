@@ -68,7 +68,7 @@ class GameOfLifeCellBoxTest {
         box = new GameOfLifeCellBox(new boolean[]{
                 true, true, true, false, false
         });
-        assertNotEquals(null, box);
+        assertNotEquals(box, null);
     }
 
     /**
@@ -79,7 +79,7 @@ class GameOfLifeCellBoxTest {
         box = new GameOfLifeCellBox(new boolean[]{
                 true, true, true, false, false
         });
-        assertNotEquals(new Object(), box);
+        assertNotEquals(box, new Object());
     }
 
     /**

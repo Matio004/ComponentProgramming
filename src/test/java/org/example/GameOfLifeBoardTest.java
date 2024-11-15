@@ -192,7 +192,7 @@ public class GameOfLifeBoardTest {
                 false, false, false
         };
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
-        assertNotEquals(null, gameOfLifeBoard);
+        assertNotEquals(gameOfLifeBoard, null);
     }
 
     /**
@@ -207,7 +207,7 @@ public class GameOfLifeBoardTest {
                 false, false, false
         };
         gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
-        assertNotEquals(new Object(), gameOfLifeBoard);
+        assertNotEquals(gameOfLifeBoard, new Object());
     }
 
     /**
