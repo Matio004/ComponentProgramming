@@ -282,9 +282,9 @@ public class GameOfLifeBoard extends Subject {
     @Override
     public String toString() {
         return new ToStringBuilder(this)
-                .append("board", board)
                 .append("width", width)
                 .append("height", height)
+                .append("board", board)
                 .append("simulator", simulator)
                 .toString();
     }
