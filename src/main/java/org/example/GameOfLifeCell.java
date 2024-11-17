@@ -2,6 +2,7 @@ package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 
 public class GameOfLifeCell {
@@ -128,6 +129,8 @@ public class GameOfLifeCell {
 
     @Override
     public String toString() {
-        return "GameOfLifeCell{" + "value=" + value + '}';
+        return new ToStringBuilder(this)
+                .append("value", value)
+                .toString();
     }
 }

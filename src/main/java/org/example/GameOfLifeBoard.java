@@ -2,6 +2,8 @@ package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 import org.example.observer.Subject;
 
 import java.util.*;
@@ -279,26 +281,11 @@ public class GameOfLifeBoard extends Subject {
 
     @Override
     public String toString() {
-        StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append("GameOfLife{width=");
-        stringBuilder.append(width);
-        stringBuilder.append(", height=");
-        stringBuilder.append(height);
-        stringBuilder.append(", board=[\"");
-
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                stringBuilder.append(get(i, j).getCellValue());
-            }
-            stringBuilder.append("\"");
-
-            if (i + 1 < height) {
-                stringBuilder.append(", \"");
-            }
-        }
-        stringBuilder.append("], simulator=");
-        stringBuilder.append(simulator.getClass().getName());
-        stringBuilder.append("}");
-        return stringBuilder.toString();
+        return new ToStringBuilder(this)
+                .append("board", board)
+                .append("width", width)
+                .append("height", height)
+                .append("simulator", simulator)
+                .toString();
     }
 }

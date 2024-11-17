@@ -2,6 +2,7 @@ package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Arrays;
 import java.util.List;
@@ -93,5 +94,12 @@ public class GameOfLifeCellBox {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37).append(cells).toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("cells", cells)
+                .toString();
     }
 }
