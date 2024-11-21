@@ -281,7 +281,7 @@ public class GameOfLifeBoard extends Subject {
 
     @Override
     public String toString() {
-        return new ToStringBuilder(this)
+        return new ToStringBuilder(this, ToStringStyle.MULTI_LINE_STYLE)
                 .append("width", width)
                 .append("height", height)
                 .append("board", board)

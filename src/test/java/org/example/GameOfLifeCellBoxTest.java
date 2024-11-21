@@ -165,4 +165,10 @@ class GameOfLifeCellBoxTest {
                         !box.equals(box1)
         );
     }
+
+    @Test
+    void testToString() {
+        box = new GameOfLifeCellBox(new boolean[]{false, true});
+        assertDoesNotThrow(() -> box.toString());
+    }
 }
