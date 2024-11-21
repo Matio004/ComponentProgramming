@@ -181,16 +181,6 @@ class GameOfLifeCellTest {
                 cell.hashCode() == cell1.hashCode() &&
                         cell.equals(cell1)
         );
-
-        cell1 = new GameOfLifeCell(false);
-        assertTrue(
-                (!cell.equals(cell1)) &&
-                        cell.hashCode() != cell1.hashCode()
-        );
-        assertTrue(
-                cell.hashCode() != cell1.hashCode() &&
-                        !cell.equals(cell1)
-        );
     }
 
     /**

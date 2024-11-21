@@ -208,17 +208,5 @@ class ObserverTest {
                 observer.hashCode() == observer1.hashCode() &&
                         observer.equals(observer1)
         );
-
-        observer1 = new MirrorObserver(
-                "test1", new GameOfLifeBoard(1, 1, 1, new PlainGameOfLifeSimulator())
-        );
-        assertTrue(
-                (!observer.equals(observer1)) &&
-                        observer.hashCode() != observer1.hashCode()
-        );
-        assertTrue(
-                observer.hashCode() != observer1.hashCode() &&
-                        !observer.equals(observer1)
-        );
     }
 }

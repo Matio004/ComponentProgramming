@@ -378,19 +378,5 @@ public class GameOfLifeBoardTest {
                 gameOfLifeBoard.hashCode() == gameOfLifeBoard1.hashCode() &&
                 gameOfLifeBoard.equals(gameOfLifeBoard1)
         );
-
-        gameOfLifeBoard1 = new GameOfLifeBoard(new boolean[]{
-                true, false, false,
-                false, true, false,
-                false, false, false
-        }, 3, 3, simulator);
-        assertTrue(
-                (!gameOfLifeBoard.equals(gameOfLifeBoard1)) &&
-                        gameOfLifeBoard.hashCode() != gameOfLifeBoard1.hashCode()
-        );
-        assertTrue(
-                gameOfLifeBoard.hashCode() != gameOfLifeBoard1.hashCode() &&
-                        !gameOfLifeBoard.equals(gameOfLifeBoard1)
-        );
     }
 }

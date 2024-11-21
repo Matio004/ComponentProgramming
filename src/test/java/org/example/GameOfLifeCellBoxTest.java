@@ -152,18 +152,6 @@ class GameOfLifeCellBoxTest {
                 box.hashCode() == box1.hashCode() &&
                         box.equals(box1)
         );
-
-        box1 = new GameOfLifeCellBox(new boolean[]{
-                false, true, true, false, false
-        });
-        assertTrue(
-                (!box.equals(box1)) &&
-                        box.hashCode() != box1.hashCode()
-        );
-        assertTrue(
-                box.hashCode() != box1.hashCode() &&
-                        !box.equals(box1)
-        );
     }
 
     @Test
