@@ -5,16 +5,11 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
-import java.io.Externalizable;
-import java.io.IOException;
-import java.io.ObjectInput;
-import java.io.ObjectOutput;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class GameOfLifeCellBox {
-    private List<GameOfLifeCell> cells;
+    private final List<GameOfLifeCell> cells;
     private int index = 0;
 
     /**

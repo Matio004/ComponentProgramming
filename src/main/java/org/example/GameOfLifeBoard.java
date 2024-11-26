@@ -314,7 +314,7 @@ public class GameOfLifeBoard extends Subject implements Externalizable {
     }
 
     /**
-     * Reads from stream, binds neighbors
+     * Reads from stream, binds neighbors.
      * @param in the stream to read data from in order to restore the object
      * @throws IOException If any of the usual Input/ Output related exceptions occur
      * @throws ClassNotFoundException If the class of a serialized object cannot be found
