@@ -4,10 +4,15 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.io.Externalizable;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
+
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
 
-public class GameOfLifeCell {
+public class GameOfLifeCell implements Externalizable {
     private boolean value;
     private GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
 
@@ -135,4 +140,26 @@ public class GameOfLifeCell {
                 .append("value", value)
                 .toString();
     }
+
+    /**
+     *
+     * @param out the stream to write the object to
+     * @throws IOException
+     */
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        out.writeBoolean(value);
+    }
+
+    /**
+     *
+     * @param in the stream to read data from in order to restore the object
+     * @throws IOException
+     * @throws ClassNotFoundException
+     */
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        value = in.readBoolean();
+    }
+
 }

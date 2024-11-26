@@ -5,11 +5,16 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+import java.io.Externalizable;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class GameOfLifeCellBox {
-    private final List<GameOfLifeCell> cells;
+public class GameOfLifeCellBox implements Externalizable {
+    private List<GameOfLifeCell> cells;
     private int index = 0;
 
     /**
@@ -102,5 +107,17 @@ public class GameOfLifeCellBox {
         return new ToStringBuilder(this, ToStringStyle.NO_FIELD_NAMES_STYLE)
                 .append("cells", cells)
                 .toString();
+    }
+
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        out.writeObject(cells);
+        out.writeInt(index);
+    }
+
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        cells = (List<GameOfLifeCell>) in.readObject();
+        index = in.readInt();
     }
 }
