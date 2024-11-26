@@ -191,5 +191,10 @@
             </plugin>
         </plugins>
     </reporting>
-
+    <distributionManagement>
+        <site>
+            <id>${project.artifactId}-site</id>
+            <url>${project.baseUri}</url>
+        </site>
+    </distributionManagement>
 </project>
