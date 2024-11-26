@@ -109,12 +109,23 @@ public class GameOfLifeCellBox implements Externalizable {
                 .toString();
     }
 
+    /**
+     *
+     * @param out the stream to write the object to
+     * @throws IOException
+     */
     @Override
     public void writeExternal(ObjectOutput out) throws IOException {
         out.writeObject(cells);
         out.writeInt(index);
     }
 
+    /**
+     *
+     * @param in the stream to read data from in order to restore the object
+     * @throws IOException
+     * @throws ClassNotFoundException
+     */
     @Override
     public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
         cells = (List<GameOfLifeCell>) in.readObject();
