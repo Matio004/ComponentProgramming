@@ -1,36 +1,33 @@
 package org.example;
 
-import java.io.File;
-import java.nio.file.Paths;
+import java.io.*;
 
 public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
+    FileOutputStream outputStream;
+    FileInputStream inputStream;
 
-
-    public FileGameOfLifeBoardDao(String path) {
-
+    public FileGameOfLifeBoardDao(String path) throws FileNotFoundException {
+        outputStream = new FileOutputStream(path);
+        inputStream = new FileInputStream(path);
     }
 
-    /**
-     * @return
-     */
     @Override
-    public GameOfLifeBoard read() {
-        return null;
+    public GameOfLifeBoard read() throws IOException, ClassNotFoundException {
+        try (ObjectInputStream input = new ObjectInputStream(inputStream)) {
+            return (GameOfLifeBoard) input.readObject();
+        }
     }
 
-    /**
-     * @param obj
-     */
     @Override
-    public void write(GameOfLifeBoard obj) {
-
+    public void write(GameOfLifeBoard obj) throws IOException {
+        try (ObjectOutputStream output = new ObjectOutputStream(outputStream)) {
+            output.writeObject(obj);
+        }
     }
 
-    /**
-     * @throws Exception
-     */
     @Override
     public void close() throws Exception {
-
+        inputStream.close();
+        outputStream.close();
     }
 }

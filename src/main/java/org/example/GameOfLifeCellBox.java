@@ -116,7 +116,7 @@ public class GameOfLifeCellBox implements Externalizable {
      */
     @Override
     public void writeExternal(ObjectOutput out) throws IOException {
-        out.writeObject(cells);
+        out.writeObject(cells.toArray());
         out.writeInt(index);
     }
 
@@ -128,7 +128,7 @@ public class GameOfLifeCellBox implements Externalizable {
      */
     @Override
     public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
-        cells = (List<GameOfLifeCell>) in.readObject();
+        cells = Arrays.asList((GameOfLifeCell[]) in.readObject());
         index = in.readInt();
     }
 }

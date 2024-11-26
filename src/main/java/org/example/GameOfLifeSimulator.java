@@ -1,5 +1,7 @@
 package org.example;
 
-public interface GameOfLifeSimulator {
+import java.io.Serializable;
+
+public interface GameOfLifeSimulator extends Serializable {
     void doStep(GameOfLifeBoard board);
 }

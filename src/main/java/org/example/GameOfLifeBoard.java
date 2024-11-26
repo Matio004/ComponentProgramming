@@ -112,6 +112,12 @@ public class GameOfLifeBoard extends Subject implements Externalizable {
     }
 
     /**
+     * Constructor for Externalizable.
+     */
+    public GameOfLifeBoard() {
+    }
+
+    /**
      * Binds neighbors to each cell.
      */
     private void bindNeighbours() {
@@ -294,8 +300,9 @@ public class GameOfLifeBoard extends Subject implements Externalizable {
     }
 
     /**
+     * Writes object to stream.
      * @param out the stream to write the object to
-     * @throws IOException
+     * @throws IOException Any of the usual Input/ Output related exceptions
      */
     @Override
     public void writeExternal(ObjectOutput out) throws IOException {
@@ -307,9 +314,10 @@ public class GameOfLifeBoard extends Subject implements Externalizable {
     }
 
     /**
+     * Reads from stream, binds neighbors
      * @param in the stream to read data from in order to restore the object
-     * @throws IOException
-     * @throws ClassNotFoundException
+     * @throws IOException If any of the usual Input/ Output related exceptions occur
+     * @throws ClassNotFoundException If the class of a serialized object cannot be found
      */
     @Override
     public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
