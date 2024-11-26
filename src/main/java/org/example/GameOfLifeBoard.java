@@ -6,16 +6,20 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.example.observer.Subject;
 
+import java.io.Externalizable;
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectOutput;
 import java.util.*;
 
 import static java.lang.Math.floorMod;
 
-public class GameOfLifeBoard extends Subject {
-    private final GameOfLifeCell[] board;
-    private final int width;
-    private final int height;
+public class GameOfLifeBoard extends Subject implements Externalizable {
+    private GameOfLifeCell[] board;
+    private int width;
+    private int height;
 
-    private final GameOfLifeSimulator simulator;
+    private GameOfLifeSimulator simulator;
 
     /**
      * Copies all fields, copies each cell from the board and binds them.
@@ -287,5 +291,32 @@ public class GameOfLifeBoard extends Subject {
                 .append("board", board)
                 .append("simulator", simulator)
                 .toString();
+    }
+
+    /**
+     * @param out the stream to write the object to
+     * @throws IOException
+     */
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        out.writeObject(board);
+        out.writeInt(width);
+        out.writeInt(height);
+        out.writeObject(simulator);
+        out.flush();
+    }
+
+    /**
+     * @param in the stream to read data from in order to restore the object
+     * @throws IOException
+     * @throws ClassNotFoundException
+     */
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        board = (GameOfLifeCell[]) in.readObject();
+        width = in.readInt();
+        height = in.readInt();
+        simulator = (GameOfLifeSimulator) in.readObject();
+        bindNeighbours();
     }
 }
