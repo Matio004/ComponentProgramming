@@ -12,21 +12,25 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     }
 
     @Override
-    public GameOfLifeBoard read() throws IOException, ClassNotFoundException {
+    public GameOfLifeBoard read() throws RuntimeException {
         try (ObjectInputStream input = new ObjectInputStream(inputStream)) {
             return (GameOfLifeBoard) input.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @Override
-    public void write(GameOfLifeBoard obj) throws IOException {
+    public void write(GameOfLifeBoard obj) throws RuntimeException {
         try (ObjectOutputStream output = new ObjectOutputStream(outputStream)) {
             output.writeObject(obj);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @Override
-    public void close() throws Exception {
+    public void close() throws IOException {
         inputStream.close();
         outputStream.close();
     }
