@@ -67,7 +67,7 @@
                 <artifactId>maven-checkstyle-plugin</artifactId>
                 <version>3.3.1</version>
                 <configuration>
-                    <configLocation>../checkstyle2023.xml</configLocation>
+                    <configLocation>checkstyle2023.xml</configLocation>
                 </configuration>
                 <executions>
                     <execution>
@@ -136,7 +136,7 @@
                 <artifactId>maven-checkstyle-plugin</artifactId>
                 <version>3.3.1</version>
                 <configuration>
-                    <configLocation>../checkstyle2023.xml</configLocation>
+                    <configLocation>checkstyle2023.xml</configLocation>
                     <inputEncoding>UTF-8</inputEncoding>
                     <consoleOutput>true</consoleOutput>
                     <linkXRef>false</linkXRef>
