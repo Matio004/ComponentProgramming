@@ -191,4 +191,56 @@ class GameOfLifeCellTest {
         cell = new GameOfLifeCell(true);
         assertDoesNotThrow(() -> cell.toString());
     }
+
+    /**
+     * sgn(x.compareTo(y)) == -sgn(y.compareTo(x)).
+     * x.compareTo(y) must throw an exception if y.compareTo(x) throws an exception.
+     */
+    @Test
+    void testCompareTo0() {
+        cell = new GameOfLifeCell(true);
+
+        assertThrows(NullPointerException.class, () -> cell.compareTo(cell1));
+        assertThrows(NullPointerException.class, () -> cell1.compareTo(cell));
+
+        cell1 = new GameOfLifeCell(false);
+
+        assertEquals(cell.compareTo(cell1), -cell1.compareTo(cell));
+    }
+
+    /**
+     * x.compareTo(y)==0 implies that sgn(x.compareTo(z)) == sgn(y.compareTo(z)).
+     */
+    @Test
+    void testCompareTo1() {
+        cell = new GameOfLifeCell(true);
+        cell1 = new GameOfLifeCell(true);
+        GameOfLifeCell cell2 = new GameOfLifeCell(false);
+
+        if (cell.compareTo(cell1) == 0) {
+            assertEquals(cell.compareTo(cell2), cell1.compareTo(cell2));
+        }
+
+        cell = new GameOfLifeCell(true);
+        cell1 = new GameOfLifeCell(false);
+        cell2 = new GameOfLifeCell(false);
+
+        if (cell.compareTo(cell1) != 0) {
+            assertNotEquals(cell.compareTo(cell2), cell1.compareTo(cell2));
+        }
+    }
+
+    /**
+     * Strictly recommended, but not required (x.compareTo(y)==0) == (x.equals(y)).
+     */
+    @Test
+    void testCompareTo2() {
+        cell = new GameOfLifeCell(true);
+        cell1 = new GameOfLifeCell(true);
+
+        assertEquals(cell.equals(cell1), cell.compareTo(cell1) == 0);
+
+        cell1 = new GameOfLifeCell(false);
+        assertEquals(cell.equals(cell1), cell.compareTo(cell1) == 0);
+    }
 }

@@ -140,11 +140,11 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
 
     /**
      * @param o the object to be compared.
-     * @return
+     * @return 0 if objects are equal, if this > o returns x > 0, if this < o returns x < 0
      */
     @Override
-    public int compareTo(GameOfLifeCell o) {
-        return 0;
+    public int compareTo(GameOfLifeCell o) throws NullPointerException, ClassCastException {
+        return (value ? 1 : -1) - (o.value ? 1 : -1);
     }
 
     /**
