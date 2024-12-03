@@ -113,7 +113,6 @@ public class GameOfLifeCellBox implements Cloneable {
     public GameOfLifeCellBox clone() throws CloneNotSupportedException {
         GameOfLifeCellBox clone = (GameOfLifeCellBox) super.clone();
 
-        List<GameOfLifeCell> clonedCells = new ArrayList<>();
         for (GameOfLifeCell cell : this.cells) {
             clone.cells.add(cell.clone());
         }

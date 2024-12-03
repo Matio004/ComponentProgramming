@@ -243,4 +243,14 @@ class GameOfLifeCellTest {
         cell1 = new GameOfLifeCell(false);
         assertEquals(cell.equals(cell1), cell.compareTo(cell1) == 0);
     }
+
+    @Test
+    void testClone() throws CloneNotSupportedException {
+        cell = new GameOfLifeCell(true);
+        //GameOfLifeCell clone = cell.clone();
+
+        //assertEquals(cell.getCellValue(), clone.getCellValue());
+        //neighbours
+        //assertSame(cell, clone);
+    }
 }

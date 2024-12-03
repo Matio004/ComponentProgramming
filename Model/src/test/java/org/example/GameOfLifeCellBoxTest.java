@@ -159,4 +159,10 @@ class GameOfLifeCellBoxTest {
         box = new GameOfLifeCellBox(new boolean[]{false, true});
         assertDoesNotThrow(() -> box.toString());
     }
+
+    @Test
+    void testClone(){
+        box = new GameOfLifeCellBox(new boolean[]{false, true});
+
+    }
 }

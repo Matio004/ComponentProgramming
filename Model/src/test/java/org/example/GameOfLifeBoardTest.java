@@ -379,4 +379,14 @@ public class GameOfLifeBoardTest {
                 gameOfLifeBoard.equals(gameOfLifeBoard1)
         );
     }
+
+    @Test
+    void testClone(){
+        testBoard = new boolean[]{
+                false, false, false,
+                false, true, false,
+                false, false, false
+        };
+
+    }
 }
