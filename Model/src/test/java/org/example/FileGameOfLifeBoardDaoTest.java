@@ -4,10 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Paths;
 
+import static org.example.GameOfLifeBoardDaoFactory.getFileDao;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FileGameOfLifeBoardDaoTest {
-    GameOfLifeBoardDaoFactory factory = new GameOfLifeBoardDaoFactory();
     GameOfLifeBoard board = new GameOfLifeBoard(new boolean[] {
             false, false, false, false, false,
             false, false, false, false, false,
@@ -18,7 +18,7 @@ class FileGameOfLifeBoardDaoTest {
 
     @Test
     void testWriteRead() {
-        try (FileGameOfLifeBoardDao dao = (FileGameOfLifeBoardDao) factory.getFileDao(
+        try (FileGameOfLifeBoardDao dao = (FileGameOfLifeBoardDao) getFileDao(
                 Paths.get("target","test").toString())
         ) {
             dao.write(board);
