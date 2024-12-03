@@ -139,6 +139,7 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
     }
 
     /**
+     * Comparison is consistent with equals().
      * @param o the object to be compared.
      * @return 0 if objects are equal, if this > o returns x > 0, if this < o returns x < 0
      */
@@ -148,7 +149,8 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
     }
 
     /**
-     * @return
+     * Clones an object the same way as the copy constructor does.
+     * @return new object with empty neighbors
      */
     @Override
     public GameOfLifeCell clone() {

@@ -329,7 +329,8 @@ public class GameOfLifeBoard extends Subject implements Externalizable, Cloneabl
     }
 
     /**
-     * @return
+     * Clones an object the same way as the copy constructor does.
+     * @return new object, skips cloning simulator
      */
     @Override
     public GameOfLifeBoard clone() {

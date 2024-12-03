@@ -105,7 +105,8 @@ public class GameOfLifeCellBox implements Cloneable {
     }
 
     /**
-     * @return
+     * Clones an object the same way as the copy constructor does.
+     * @return deep copy, clones cells using GameOfLifeCell::clone
      */
     @Override
     public GameOfLifeCellBox clone() {
