@@ -9,7 +9,7 @@ import java.io.*;
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
 
-public class GameOfLifeCell implements Serializable {
+public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameOfLifeCell> {
     private boolean value;
     private transient GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
 
@@ -136,5 +136,22 @@ public class GameOfLifeCell implements Serializable {
         return new ToStringBuilder(this, SHORT_PREFIX_STYLE)
                 .append("value", value)
                 .toString();
+    }
+
+    /**
+     * @param o the object to be compared.
+     * @return
+     */
+    @Override
+    public int compareTo(GameOfLifeCell o) {
+        return 0;
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public GameOfLifeCell clone() {
+        return new GameOfLifeCell(false);
     }
 }

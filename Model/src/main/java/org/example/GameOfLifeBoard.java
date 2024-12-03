@@ -14,7 +14,7 @@ import java.util.*;
 
 import static java.lang.Math.floorMod;
 
-public class GameOfLifeBoard extends Subject implements Externalizable {
+public class GameOfLifeBoard extends Subject implements Externalizable, Cloneable {
     private GameOfLifeCell[] board;
     private int width;
     private int height;
@@ -326,5 +326,13 @@ public class GameOfLifeBoard extends Subject implements Externalizable {
         height = in.readInt();
         simulator = (GameOfLifeSimulator) in.readObject();
         bindNeighbours();
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public GameOfLifeBoard clone() {
+        return new GameOfLifeBoard();
     }
 }
