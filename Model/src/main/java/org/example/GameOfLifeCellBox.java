@@ -5,6 +5,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -109,7 +110,14 @@ public class GameOfLifeCellBox implements Cloneable {
      * @return deep copy, clones cells using GameOfLifeCell::clone
      */
     @Override
-    public GameOfLifeCellBox clone() {
-        return new GameOfLifeCellBox(0);
+    public GameOfLifeCellBox clone() throws CloneNotSupportedException {
+        GameOfLifeCellBox clone = (GameOfLifeCellBox) super.clone();
+
+        List<GameOfLifeCell> clonedCells = new ArrayList<>();
+        for (GameOfLifeCell cell : this.cells) {
+            clone.cells.add(cell.clone());
+        }
+        clone.index = this.index;
+        return clone;
     }
 }

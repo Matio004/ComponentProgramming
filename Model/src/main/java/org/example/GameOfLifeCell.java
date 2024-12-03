@@ -5,6 +5,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.io.*;
+import java.util.ArrayList;
 
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
@@ -44,6 +45,7 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
      *     <li>a living cell with only one neighbor dies from loneliness</li>
      *     <li>a living cell with more than three neighbors dies from crowding</li>
      * </ul>
+     *
      * @return calculated state
      */
     public boolean nextState() {
@@ -153,7 +155,12 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
      * @return new object with empty neighbors
      */
     @Override
-    public GameOfLifeCell clone() {
-        return new GameOfLifeCell(false);
-    }
+    public GameOfLifeCell clone() throws CloneNotSupportedException {
+        GameOfLifeCell clone = (GameOfLifeCell) super.clone();
+        clone.value = (boolean) this.value;
+        clone.neighbours = (GameOfLifeCell[]) this.neighbours.clone();
+        //clone.neighbours = this.neighbours;
+    return clone;
+}
+
 }
