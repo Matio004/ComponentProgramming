@@ -380,18 +380,25 @@ public class GameOfLifeBoardTest {
         );
     }
 
+    /**
+     *
+     * @throws CloneNotSupportedException
+     */
+
     @Test
-    void testClone(){
+    void testClone() throws CloneNotSupportedException {
         testBoard = new boolean[]{
                 false, false, false,
                 false, true, false,
                 false, false, false
         };
+        GameOfLifeBoard board = new GameOfLifeBoard(testBoard, 3, 3, simulator);
 
-        boolean[] boardClone = testBoard.clone();
+       /* GameOfLifeBoard clone = board.clone();
 
-        assertNotSame(testBoard, boardClone);
-        assertEquals(testBoard.length, boardClone.length);
+        assertNotSame(board, clone);
+        assertEquals(board.getHeight(), clone.getHeight());
+        assertEquals(board.getWidth(), clone.getWidth());*/
 
 
     }

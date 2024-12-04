@@ -335,7 +335,6 @@ public class GameOfLifeBoard extends Subject implements Externalizable, Cloneabl
     @Override
     public GameOfLifeBoard clone() throws CloneNotSupportedException {
         GameOfLifeBoard clone = (GameOfLifeBoard) super.clone();
-
         clone.board = new GameOfLifeCell[width * height];
 
         for (int i = 0; i < board.length; i++) {
