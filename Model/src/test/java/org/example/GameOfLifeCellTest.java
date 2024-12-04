@@ -246,11 +246,8 @@ class GameOfLifeCellTest {
 
     @Test
     void testClone() throws CloneNotSupportedException {
-        cell = new GameOfLifeCell(true);
-        //GameOfLifeCell clone = cell.clone();
-
-        //assertEquals(cell.getCellValue(), clone.getCellValue());
-        //neighbours
-        //assertSame(cell, clone);
+        cell = new GameOfLifeCell(false);
+        GameOfLifeCell clone = cell.clone();
+        assertEquals(cell.getCellValue(), clone.getCellValue());
     }
 }
