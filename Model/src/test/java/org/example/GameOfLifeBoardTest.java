@@ -394,11 +394,11 @@ public class GameOfLifeBoardTest {
         };
         GameOfLifeBoard board = new GameOfLifeBoard(testBoard, 3, 3, simulator);
 
-       /* GameOfLifeBoard clone = board.clone();
+       GameOfLifeBoard clone = board.clone();
 
         assertNotSame(board, clone);
         assertEquals(board.getHeight(), clone.getHeight());
-        assertEquals(board.getWidth(), clone.getWidth());*/
+        assertEquals(board.getWidth(), clone.getWidth());
 
 
     }
