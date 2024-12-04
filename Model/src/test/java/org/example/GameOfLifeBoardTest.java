@@ -385,16 +385,11 @@ public class GameOfLifeBoardTest {
      */
     @Test
     void testClone() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        GameOfLifeBoard board = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = new GameOfLifeBoard(5, 5, 5, new PlainGameOfLifeSimulator());
 
-       GameOfLifeBoard clone = board.clone();
+        gameOfLifeBoard1 = gameOfLifeBoard.clone();
 
-        assertNotSame(board, clone);
-        assertEquals(board, clone);
+        assertNotSame(gameOfLifeBoard, gameOfLifeBoard1);
+        assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 }

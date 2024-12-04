@@ -338,7 +338,7 @@ public class GameOfLifeBoard extends Subject implements Externalizable, Cloneabl
         try {
             clone = (GameOfLifeBoard) super.clone();
         } catch (CloneNotSupportedException e) {
-            clone = new GameOfLifeBoard();
+            throw new RuntimeException(e);
         }
 
         clone.width = width;

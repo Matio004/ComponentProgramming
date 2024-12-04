@@ -250,7 +250,7 @@ class GameOfLifeCellTest {
     @Test
     void testClone() {
         cell = new GameOfLifeCell(false);
-        GameOfLifeCell clone = cell.clone();
-        assertEquals(cell.getCellValue(), clone.getCellValue());
+        cell1 = cell.clone();
+        assertEquals(cell, cell1);
     }
 }

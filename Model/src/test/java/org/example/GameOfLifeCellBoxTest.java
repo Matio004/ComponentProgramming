@@ -166,9 +166,9 @@ class GameOfLifeCellBoxTest {
     @Test
     void testClone() {
         box = new GameOfLifeCellBox(new boolean[]{false, true, false});
-        GameOfLifeCellBox clone = box.clone();
+        box1 = box.clone();
 
-        assertNotSame(box, clone);
-        assertEquals(box, clone);
+        assertNotSame(box, box1);
+        assertEquals(box, box1);
     }
 }
