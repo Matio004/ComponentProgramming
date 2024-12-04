@@ -162,27 +162,13 @@ class GameOfLifeCellBoxTest {
 
     /**
      *
-     * @throws CloneNotSupportedException
      */
     @Test
-    void testClone() throws CloneNotSupportedException {
-
-
-        GameOfLifeCellBox box = new GameOfLifeCellBox(new boolean[]{false, true, false});
-        for (GameOfLifeCell cell : box.getCells()){
-            cell.setNeighbours(new GameOfLifeCell[8]);
-        }
+    void testClone() {
+        box = new GameOfLifeCellBox(new boolean[]{false, true, false});
         GameOfLifeCellBox clone = box.clone();
 
         assertNotSame(box, clone);
-
-        for (int i = 0; i < box.getCells().size(); i++){
-            //assertNotSame(box.getCells().get(i), clone.getCells().get(i)); ?
-        }
-
-        assertEquals(box.getIndex(), clone.getIndex());
-
-        assertSame(box.countAliveCells(), clone.countAliveCells());
-        assertEquals(box.countDeadCells(), clone.countDeadCells());
+        assertEquals(box, clone);
     }
 }

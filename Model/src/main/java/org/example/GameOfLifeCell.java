@@ -155,10 +155,10 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
      * @return new object with empty neighbors
      */
     @Override
-    public GameOfLifeCell clone() throws CloneNotSupportedException {
-        GameOfLifeCell clone = (GameOfLifeCell) super.clone();
-        clone.value = this.value;
-        clone.setNeighbours(this.neighbours);
+    public GameOfLifeCell clone() {
+        GameOfLifeCell clone = new GameOfLifeCell(value);
+        // clone.value = value;
+        neighbours = new GameOfLifeCell[8];
     return clone;
 }
 

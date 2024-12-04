@@ -333,18 +333,21 @@ public class GameOfLifeBoard extends Subject implements Externalizable, Cloneabl
      * @return new object, skips cloning simulator
      */
     @Override
-    public GameOfLifeBoard clone() throws CloneNotSupportedException {
-        GameOfLifeBoard clone = (GameOfLifeBoard) super.clone();
-        clone.board = new GameOfLifeCell[width * height];
+    public GameOfLifeBoard clone() {
+        GameOfLifeBoard clone = new GameOfLifeBoard();
+
+        clone.width = width;
+        clone.height = height;
+
+        clone.simulator = simulator;
+
+        clone.board = new GameOfLifeCell[board.length];
 
         for (int i = 0; i < board.length; i++) {
             clone.board[i] = board[i].clone();
         }
 
-        clone.bindNeighbours();
-        clone.width = width;
-        clone.height = height;
-        clone.simulator = simulator;
+        bindNeighbours();
         return clone;
     }
 }

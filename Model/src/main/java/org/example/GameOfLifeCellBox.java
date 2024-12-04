@@ -20,7 +20,6 @@ public class GameOfLifeCellBox implements Cloneable {
     public GameOfLifeCellBox(int length) {
         cells = Arrays.asList(new GameOfLifeCell[length]);
         cells.replaceAll(ignored -> new GameOfLifeCell(false));
-
     }
 
     /**
@@ -28,16 +27,10 @@ public class GameOfLifeCellBox implements Cloneable {
      * @param cells booleans
      */
     public GameOfLifeCellBox(boolean[] cells) {
-        this.cells = new ArrayList<>(cells.length);
-        for (int i = 0; i < cells.length; i++) {
-            this.cells.add(new GameOfLifeCell(cells[i]));
-        }
-
-        /*
         this.cells = Arrays.asList(new GameOfLifeCell[cells.length]);
         for (int i = 0; i < cells.length; i++) {
             this.cells.set(i, new GameOfLifeCell(cells[i]));
-        }*/
+        }
     }
 
     /**
@@ -116,26 +109,14 @@ public class GameOfLifeCellBox implements Cloneable {
      * @return deep copy, clones cells using GameOfLifeCell::clone
      */
     @Override
-    public GameOfLifeCellBox clone() throws CloneNotSupportedException {
-        GameOfLifeCellBox clone = (GameOfLifeCellBox) super.clone();
+    public GameOfLifeCellBox clone() {
+        GameOfLifeCellBox clone = new GameOfLifeCellBox(cells.size());
 
-        List<GameOfLifeCell> cellClone = new ArrayList<>(cells.size());
+        clone.index = index;
 
-        for (GameOfLifeCell cell : this.cells) {
-            cellClone.add(cell.clone());
+        for (int i = 0; i < cells.size(); i++) {
+            clone.cells.set(i, cells.get(i).clone());
         }
-        clone.cells.clear();
-        clone.cells.addAll(cellClone); //with cells final
-
-        clone.index = this.index;
         return clone;
-    }
-
-    public List<GameOfLifeCell> getCells() {
-        return cells;
-    }
-
-    public int getIndex() {
-        return index;
     }
 }

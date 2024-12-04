@@ -246,10 +246,9 @@ class GameOfLifeCellTest {
 
     /**
      * Test the equality of values in cloned cells
-     * @throws CloneNotSupportedException
      */
     @Test
-    void testClone() throws CloneNotSupportedException {
+    void testClone() {
         cell = new GameOfLifeCell(false);
         GameOfLifeCell clone = cell.clone();
         assertEquals(cell.getCellValue(), clone.getCellValue());
