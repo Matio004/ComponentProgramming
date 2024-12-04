@@ -5,7 +5,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.io.*;
-import java.util.ArrayList;
 
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
@@ -156,9 +155,14 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
      */
     @Override
     public GameOfLifeCell clone() {
-        GameOfLifeCell clone = new GameOfLifeCell(value);
-        // clone.value = value;
-        neighbours = new GameOfLifeCell[8];
+        GameOfLifeCell clone;
+        try {
+            clone = (GameOfLifeCell) super.clone();
+            clone.value = value;
+            clone.neighbours = new GameOfLifeCell[neighbours.length];
+        } catch (CloneNotSupportedException e) {
+            clone = new GameOfLifeCell(value);
+        }
     return clone;
 }
 
