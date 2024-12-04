@@ -8,7 +8,8 @@ public class GameOfLifeBoardPrototypeFactory implements PrototypeFactory<GameOfL
     }
 
     /**
-     * @return
+     * Clones prototype passed through constructor.
+     * @return a clone
      */
     @Override
     public GameOfLifeBoard make() {

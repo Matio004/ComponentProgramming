@@ -8,6 +8,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameOfLifeBoardTest {
     boolean[] testBoard;
+    GameOfLifeBoardPrototypeFactory board3o3PrototypeFactory = new GameOfLifeBoardPrototypeFactory(
+      new GameOfLifeBoard(new boolean[]{
+              false, false, false,
+              false, true, false,
+              false, false, false
+      }, 3, 3, new PlainGameOfLifeSimulator())
+    );
 
     GameOfLifeBoard gameOfLifeBoard;
     GameOfLifeBoard gameOfLifeBoard1;
@@ -62,12 +69,7 @@ public class GameOfLifeBoardTest {
     @Test
     @DisplayName("Returning a copy of a board state")
     public void testGet() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -89,12 +91,7 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testGetExceptions() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(-1, 0));
         assertThrows(IndexOutOfBoundsException.class, ()->gameOfLifeBoard.get(0, -1));
@@ -109,12 +106,7 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testSet() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         gameOfLifeBoard.set(1, 1, false);
         assertEquals(gameOfLifeBoard, new GameOfLifeBoard(new boolean[]{
@@ -138,12 +130,7 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testGetHeight() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         assertEquals(3, gameOfLifeBoard.getHeight());
 
@@ -154,12 +141,7 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testGetWidth() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         assertEquals(3, gameOfLifeBoard.getWidth());
     }
@@ -169,12 +151,7 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testEqualsSameObjects() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
         gameOfLifeBoard1 = gameOfLifeBoard;
 
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
@@ -186,12 +163,7 @@ public class GameOfLifeBoardTest {
     @Test
     @DisplayName("Testing equality - null board")
     public void testEqualsNull() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
         assertNotEquals(gameOfLifeBoard, null);
     }
 
@@ -201,12 +173,7 @@ public class GameOfLifeBoardTest {
     @Test
     @DisplayName("Testing equality - new object")
     public void testEqualsOtherClass() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
         assertNotEquals(gameOfLifeBoard, new Object());
     }
 
@@ -216,12 +183,7 @@ public class GameOfLifeBoardTest {
     @Test
     @DisplayName("Testing the lack of equality between boards of different widths")
     public void testEqualsDifferentWidth() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         testBoard = new boolean[]{
                 false, false, false, false,
@@ -238,12 +200,7 @@ public class GameOfLifeBoardTest {
     @Test
     @DisplayName("Testing the lack of equality between boards of different heights")
     public void testEqualsDifferentHeight() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         testBoard = new boolean[]{
                 false, false, false,
@@ -261,12 +218,7 @@ public class GameOfLifeBoardTest {
     @Test
     @DisplayName("Testing the lack of equality between different boards")
     public void testEqualsDifferentBoard() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
         gameOfLifeBoard1 = new GameOfLifeBoard(new boolean[]{
                 true, false, false,
                 false, true, false,
@@ -282,13 +234,8 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testHashCode() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
-        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
+        gameOfLifeBoard1 = board3o3PrototypeFactory.make();
 
         assertEquals(gameOfLifeBoard.hashCode(), gameOfLifeBoard1.hashCode());
 
@@ -308,12 +255,7 @@ public class GameOfLifeBoardTest {
      */
     @Test
     public void testToString() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
 
         assertDoesNotThrow(() -> gameOfLifeBoard.toString());
     }
@@ -362,13 +304,8 @@ public class GameOfLifeBoardTest {
      */
     @Test
     void testEqualsHashCoherence() {
-        testBoard = new boolean[]{
-                false, false, false,
-                false, true, false,
-                false, false, false
-        };
-        gameOfLifeBoard = new GameOfLifeBoard(testBoard, 3, 3, simulator);
-        gameOfLifeBoard1 = new GameOfLifeBoard(testBoard, 3, 3, simulator);
+        gameOfLifeBoard = board3o3PrototypeFactory.make();
+        gameOfLifeBoard1 = board3o3PrototypeFactory.make();
 
         assertTrue(
                 gameOfLifeBoard.equals(gameOfLifeBoard1) &&

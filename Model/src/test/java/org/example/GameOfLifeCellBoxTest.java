@@ -13,7 +13,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testAppend() {
-        box = new GameOfLifeCellBox(2);
+        box = new GameOfLifeColumn(2);
         assertEquals(0, box.countAliveCells());
         box.append(new GameOfLifeCell(true));
 
@@ -31,7 +31,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testCountAliveCells() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
         assertEquals(3, box.countAliveCells());
@@ -42,7 +42,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testCountDeadCells() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
         assertEquals(2, box.countDeadCells());
@@ -53,7 +53,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testEqualsSameObjects() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
         box1 = box;
@@ -65,7 +65,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     public void testEqualsNull() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
         assertNotEquals(box, null);
@@ -76,7 +76,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     public void testEqualsOtherClass() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
         assertNotEquals(box, new Object());
@@ -87,16 +87,16 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     public void testEquals() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
-        box1 = new GameOfLifeCellBox(new boolean[]{
+        box1 = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
 
         assertEquals(box, box1);
 
-        box1 = new GameOfLifeCellBox(new boolean[]{
+        box1 = new GameOfLifeColumn(new boolean[]{
                 false, true, true, false, false
         });
         assertNotEquals(box, box1);
@@ -119,16 +119,16 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testHashCode() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
-        box1 = new GameOfLifeCellBox(new boolean[]{
+        box1 = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
 
         assertEquals(box.hashCode(), box1.hashCode());
 
-        box1 = new GameOfLifeCellBox(new boolean[]{
+        box1 = new GameOfLifeColumn(new boolean[]{
                 false, true, true, false, false
         });
         assertNotEquals(box.hashCode(), box1.hashCode());
@@ -140,10 +140,10 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testEqualsHashCoherence() {
-        box = new GameOfLifeCellBox(new boolean[]{
+        box = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
-        box1 = new GameOfLifeCellBox(new boolean[]{
+        box1 = new GameOfLifeColumn(new boolean[]{
                 true, true, true, false, false
         });
 
@@ -156,7 +156,7 @@ class GameOfLifeCellBoxTest {
 
     @Test
     void testToString() {
-        box = new GameOfLifeCellBox(new boolean[]{false, true});
+        box = new GameOfLifeColumn(new boolean[]{false, true});
         assertDoesNotThrow(() -> box.toString());
     }
 
@@ -165,7 +165,7 @@ class GameOfLifeCellBoxTest {
      */
     @Test
     void testClone() {
-        box = new GameOfLifeCellBox(new boolean[]{false, true, false});
+        box = new GameOfLifeColumn(new boolean[]{false, true, false});
         box1 = box.clone();
 
         assertNotSame(box, box1);

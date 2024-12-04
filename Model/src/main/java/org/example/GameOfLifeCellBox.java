@@ -8,7 +8,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import java.util.Arrays;
 import java.util.List;
 
-public class GameOfLifeCellBox implements Cloneable {
+public abstract class GameOfLifeCellBox implements Cloneable {
     private final List<GameOfLifeCell> cells;
     private int index = 0;
 
