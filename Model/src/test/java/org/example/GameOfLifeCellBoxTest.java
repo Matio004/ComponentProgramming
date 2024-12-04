@@ -160,6 +160,10 @@ class GameOfLifeCellBoxTest {
         assertDoesNotThrow(() -> box.toString());
     }
 
+    /**
+     *
+     * @throws CloneNotSupportedException
+     */
     @Test
     void testClone() throws CloneNotSupportedException {
 

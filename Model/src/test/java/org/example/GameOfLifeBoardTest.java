@@ -388,5 +388,11 @@ public class GameOfLifeBoardTest {
                 false, false, false
         };
 
+        boolean[] boardClone = testBoard.clone();
+
+        assertNotSame(testBoard, boardClone);
+        assertEquals(testBoard.length, boardClone.length);
+
+
     }
 }
