@@ -19,8 +19,8 @@ public class GameOfLifeCellBox implements Cloneable {
      */
     public GameOfLifeCellBox(int length) {
         cells = Arrays.asList(new GameOfLifeCell[length]);
-
         cells.replaceAll(ignored -> new GameOfLifeCell(false));
+
     }
 
     /**
@@ -28,10 +28,16 @@ public class GameOfLifeCellBox implements Cloneable {
      * @param cells booleans
      */
     public GameOfLifeCellBox(boolean[] cells) {
+        this.cells = new ArrayList<>(cells.length);
+        for (int i = 0; i < cells.length; i++) {
+            this.cells.add(new GameOfLifeCell(cells[i]));
+        }
+
+        /*
         this.cells = Arrays.asList(new GameOfLifeCell[cells.length]);
         for (int i = 0; i < cells.length; i++) {
             this.cells.set(i, new GameOfLifeCell(cells[i]));
-        }
+        }*/
     }
 
     /**
@@ -113,10 +119,23 @@ public class GameOfLifeCellBox implements Cloneable {
     public GameOfLifeCellBox clone() throws CloneNotSupportedException {
         GameOfLifeCellBox clone = (GameOfLifeCellBox) super.clone();
 
+        List<GameOfLifeCell> cellClone = new ArrayList<>(cells.size());
+
         for (GameOfLifeCell cell : this.cells) {
-            clone.cells.add(cell.clone());
+            cellClone.add(cell.clone());
         }
+        clone.cells.clear();
+        clone.cells.addAll(cellClone); //with cells final
+
         clone.index = this.index;
         return clone;
+    }
+
+    public List<GameOfLifeCell> getCells() {
+        return cells;
+    }
+
+    public int getIndex() {
+        return index;
     }
 }
