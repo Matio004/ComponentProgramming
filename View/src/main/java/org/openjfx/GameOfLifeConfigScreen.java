@@ -1,29 +1,27 @@
 package org.openjfx;
 
-import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.stage.Stage;
+
 import org.example.Density;
 import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
 
-public class GameOfLifeConfigScreen extends Application {
+public class GameOfLifeConfigScreen {
 
     private final TextField widthField = new TextField();
     private final TextField heightField = new TextField();
     private final ComboBox<Density> densityComboBox = new ComboBox<>();
     private final Button startButton = new Button("Start Simulation");
 
-    private Stage thisStage;
+    private final GameOfLifeApp parent;
 
-    public static void main(String[] args) {
-        launch(args);
+    public GameOfLifeConfigScreen(GameOfLifeApp parent) {
+        this.parent = parent;
     }
 
-    @Override
-    public void start(Stage primaryStage) {
+    public Scene createScene() {
         // Setting up the controls for the first scene
         widthField.setPromptText("Width (4-20)");
         heightField.setPromptText("Height (4-20)");
@@ -39,12 +37,8 @@ public class GameOfLifeConfigScreen extends Application {
                 startButton
         );
 
-        Scene configScene = new Scene(layout, 600, 600);
-        primaryStage.setTitle("Game of Life Configuration");
-        primaryStage.setScene(configScene);
-        primaryStage.show();
+        return new Scene(layout, 600, 600);
 
-        thisStage = primaryStage;
     }
 
     private void startSimulation() {
@@ -81,10 +75,8 @@ public class GameOfLifeConfigScreen extends Application {
     }
 
     private void showGameBoardScene(GameOfLifeBoard board) {
-        GameOfLifeBoardScreen boardScreen = new GameOfLifeBoardScreen(board);
+        GameOfLifeBoardScreen boardScreen = new GameOfLifeBoardScreen(board, parent);
         Scene boardScene = boardScreen.createBoardScene();
-
-        thisStage.setScene(boardScene);
-        thisStage.setTitle("Game of Life Simulation");
+        parent.setScene(boardScene);
     }
 }

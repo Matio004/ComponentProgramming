@@ -5,16 +5,17 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
 
 public class GameOfLifeBoardScreen {
 
     private final GameOfLifeBoard board;
+    private final GameOfLifeApp parent;
 
-    public GameOfLifeBoardScreen(GameOfLifeBoard board) {
+    public GameOfLifeBoardScreen(GameOfLifeBoard board, GameOfLifeApp parent) {
         this.board = board;
+        this.parent = parent;
     }
 
     public Scene createBoardScene() {
@@ -46,11 +47,11 @@ public class GameOfLifeBoardScreen {
 
         Button configButton = new Button("Config");
         configButton.setOnAction(e -> {
-
+            parent.toConfig();
         });
 
         VBox layout = new VBox(10);
-        layout.getChildren().addAll(grid, nextStepButton);
+        layout.getChildren().addAll(grid, nextStepButton, configButton);
 
         return new Scene(layout, 600, 600);
     }

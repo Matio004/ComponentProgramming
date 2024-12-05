@@ -62,6 +62,31 @@ public class GameOfLifeBoardTest {
 
     }
 
+    @Test
+    void testGameOfLifeBoardFalse() {
+        assertThrows(
+                NullPointerException.class, ()-> new GameOfLifeBoard(
+                        1, 1, null
+                )
+        );
+        assertDoesNotThrow(
+                ()->{
+                    new GameOfLifeBoard(
+                            1, 1,
+                            new PlainGameOfLifeSimulator());
+                }
+        );
+
+        gameOfLifeBoard = new GameOfLifeBoard(3, 5, new PlainGameOfLifeSimulator());
+        assertEquals(3, gameOfLifeBoard.getWidth());
+        assertEquals(5, gameOfLifeBoard.getHeight());
+        gameOfLifeBoard = new GameOfLifeBoard(1, 1, new PlainGameOfLifeSimulator());
+        assertEquals(new GameOfLifeBoard(
+                new boolean[]{false},
+                1, 1, new PlainGameOfLifeSimulator()), gameOfLifeBoard
+        );
+    }
+
     /**
      * Testing the return of a copy of the board state.
      * Ensuring that the returned array does not affect the state.

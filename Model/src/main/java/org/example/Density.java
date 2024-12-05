@@ -22,12 +22,16 @@ public enum Density {
             }
         }
 
-        for (int i = 0; i < board.getWidth() * board.getHeight() * alivePercentage; i++) {
-            board.set(
-                    random.nextInt(board.getHeight()),
-                    random.nextInt(board.getWidth()),
-                    true
-            );
+        int y;
+        int x;
+        for (int i = (int) (board.getWidth() * board.getHeight() * alivePercentage); i > 0;) {
+            y = random.nextInt(board.getHeight());
+            x = random.nextInt(board.getWidth());
+            if (board.get(y, x).getCellValue()) {
+                continue;
+            }
+            board.set(y, x, true);
+            i--;
         }
     }
 }

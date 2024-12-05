@@ -46,6 +46,7 @@
                 <version>3.3.1</version>
                 <configuration>
                     <configLocation>../checkstyle2023.xml</configLocation>
+                    <excludes>**/module-info.java</excludes>
                 </configuration>
                 <executions>
                     <execution>
@@ -110,6 +111,7 @@
                 <version>3.3.1</version>
                 <configuration>
                     <configLocation>../checkstyle2023.xml</configLocation>
+                    <excludes>**/module-info.java</excludes>
                     <inputEncoding>UTF-8</inputEncoding>
                     <consoleOutput>true</consoleOutput>
                     <linkXRef>false</linkXRef>
