@@ -117,6 +117,20 @@ public class GameOfLifeBoard extends Subject implements Externalizable, Cloneabl
     public GameOfLifeBoard() {
     }
 
+    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator simulator) throws NullPointerException {
+        Objects.requireNonNull(simulator);
+
+        board = new GameOfLifeCell[width * height];
+        for (int i = 0; i < board.length; i++) {
+            board[i] = new GameOfLifeCell(false);
+        }
+        this.width = width;
+        this.height = height;
+        this.simulator = simulator;
+
+        bindNeighbours();
+    }
+
     /**
      * Binds neighbors to each cell.
      */

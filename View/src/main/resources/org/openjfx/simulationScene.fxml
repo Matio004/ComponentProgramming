@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.GridPane?>
+
+<GridPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="SimulationController"
+          hgap="1" vgap="1" style="-fx-padding: 10; -fx-background-color: white; -fx-border-color: black;">
+</GridPane>
