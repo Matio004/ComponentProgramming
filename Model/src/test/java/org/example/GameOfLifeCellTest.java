@@ -252,5 +252,7 @@ class GameOfLifeCellTest {
         cell = new GameOfLifeCell(false);
         cell1 = cell.clone();
         assertEquals(cell, cell1);
+        cell1.updateState(true);
+        assertNotEquals(cell, cell1);
     }
 }

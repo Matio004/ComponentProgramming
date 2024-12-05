@@ -353,5 +353,8 @@ public class GameOfLifeBoardTest {
 
         assertNotSame(gameOfLifeBoard, gameOfLifeBoard1);
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
+
+        gameOfLifeBoard1.set(0, 0, !gameOfLifeBoard1.get(0, 0).getCellValue());
+        assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 }

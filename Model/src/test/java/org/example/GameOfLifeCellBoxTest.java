@@ -171,4 +171,5 @@ class GameOfLifeCellBoxTest {
         assertNotSame(box, box1);
         assertEquals(box, box1);
     }
+
 }
