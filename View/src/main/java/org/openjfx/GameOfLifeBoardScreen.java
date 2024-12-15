@@ -1,3 +1,4 @@
+/*
 package org.openjfx;
 
 import javafx.scene.Scene;
@@ -74,3 +75,4 @@ public class GameOfLifeBoardScreen {
     }
 }
 
+*/

@@ -1,3 +1,4 @@
+/*
 package org.openjfx;
 
 import javafx.scene.Scene;
@@ -80,3 +81,4 @@ public class GameOfLifeConfigScreen {
         parent.setScene(boardScene);
     }
 }
+*/
