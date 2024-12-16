@@ -12,12 +12,12 @@ class GameOfLifeCellTest {
      * Tests the cell value getter.
      */
     @Test
-    void testGetCellValue() {
+    void testGetValue() {
         cell = new GameOfLifeCell(true);
-        assertTrue(cell.getCellValue());
+        assertTrue(cell.getValue());
 
         cell = new GameOfLifeCell(false);
-        assertFalse(cell.getCellValue());
+        assertFalse(cell.getValue());
     }
 
     /**

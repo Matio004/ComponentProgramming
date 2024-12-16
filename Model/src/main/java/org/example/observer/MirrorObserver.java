@@ -24,7 +24,7 @@ public class MirrorObserver extends AbstractObserver {
 
         for (int i = 0; i < concreteSubject.getHeight(); i++) {
             for (int j = 0; j < concreteSubject.getWidth(); j++) {
-                board.set(i, j, concreteSubject.get(i, j).getCellValue());
+                board.set(i, j, concreteSubject.get(i, j).getValue());
             }
         }
     }

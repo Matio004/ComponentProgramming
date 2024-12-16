@@ -27,7 +27,7 @@ public enum Density {
         for (int i = (int) (board.getWidth() * board.getHeight() * alivePercentage); i > 0;) {
             y = random.nextInt(board.getHeight());
             x = random.nextInt(board.getWidth());
-            if (board.get(y, x).getCellValue()) {
+            if (board.get(y, x).getValue()) {
                 continue;
             }
             board.set(y, x, true);

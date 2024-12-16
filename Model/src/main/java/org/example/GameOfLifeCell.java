@@ -4,6 +4,8 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.io.*;
 
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
@@ -12,6 +14,8 @@ import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameOfLifeCell> {
     private boolean value;
     private transient GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
+
+    private transient PropertyChangeSupport support = support = new PropertyChangeSupport(this);;
 
     /**
      * Copies value filed.
@@ -32,7 +36,7 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
         this.value = value;
     }
 
-    public boolean getCellValue() {
+    public boolean getValue() {
         return value;
     }
 
@@ -65,6 +69,7 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
      */
     public void updateState(boolean newState) {
         value = newState;
+        support.firePropertyChange("value", !value, value);
     }
 
     /**
@@ -165,5 +170,17 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
         clone.neighbours = new GameOfLifeCell[neighbours.length];
 
         return clone;
+    }
+
+    public void addValueListener(PropertyChangeListener listener) {
+        support.addPropertyChangeListener(listener);
+    }
+
+    public void removeValueListener(PropertyChangeListener listener) {
+        support.removePropertyChangeListener(listener);
+    }
+
+    public void setValue(boolean value) {
+        this.value = value;
     }
 }

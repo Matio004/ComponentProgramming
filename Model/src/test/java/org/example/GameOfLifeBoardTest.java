@@ -101,10 +101,10 @@ public class GameOfLifeBoardTest {
                 if (i == 1 && j == 1) {
                     continue;
                 }
-                assertFalse(gameOfLifeBoard.get(i, j).getCellValue());
+                assertFalse(gameOfLifeBoard.get(i, j).getValue());
             }
         }
-        assertTrue(gameOfLifeBoard.get(1, 1).getCellValue());
+        assertTrue(gameOfLifeBoard.get(1, 1).getValue());
     }
 
     /**
@@ -354,7 +354,7 @@ public class GameOfLifeBoardTest {
         assertNotSame(gameOfLifeBoard, gameOfLifeBoard1);
         assertEquals(gameOfLifeBoard, gameOfLifeBoard1);
 
-        gameOfLifeBoard1.set(0, 0, !gameOfLifeBoard1.get(0, 0).getCellValue());
+        gameOfLifeBoard1.set(0, 0, !gameOfLifeBoard1.get(0, 0).getValue());
         assertNotEquals(gameOfLifeBoard, gameOfLifeBoard1);
     }
 }

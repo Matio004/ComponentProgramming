@@ -14,5 +14,5 @@
      <Label layoutX="35.0" layoutY="33.0" text="%width_label" />
      <Label layoutX="35.0" layoutY="78.0" text="%height_label" />
      <Label layoutX="35.0" layoutY="123.0" text="%density_label" />
-     <Button fx:id="simulate" layoutX="126.0" layoutY="247.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="149.0" text="%simulate_button" />
+     <Button fx:id="simulate" layoutX="126.0" layoutY="247.0" mnemonicParsing="false" onAction="#onSimulationPressed" prefHeight="26.0" prefWidth="149.0" text="%simulate_button" />
   </children></AnchorPane>

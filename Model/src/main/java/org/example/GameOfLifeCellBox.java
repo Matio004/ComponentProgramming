@@ -52,7 +52,7 @@ public abstract class GameOfLifeCellBox implements Cloneable {
     public int countAliveCells() {
         int counter = 0;
         for (GameOfLifeCell cell : cells) {
-            if (cell.getCellValue()) {
+            if (cell.getValue()) {
                 counter++;
             }
         }
