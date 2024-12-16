@@ -1,0 +1,52 @@
+package org.openjfx;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import org.example.GameOfLifeBoard;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public abstract class Navigator {
+    private static final String CONTROLLER = "Controller";
+
+    public static void switchPage(Class<? extends AbstractController> controller, Stage stage, GameOfLifeBoard board) {
+        try {
+            URL fxml = getFxml(controller);
+            ResourceBundle resourceBundle = getResourceBundle(controller);
+            FXMLLoader loader = new FXMLLoader(fxml, resourceBundle);
+            Parent parent = loader.load();
+            AbstractController abstractController = loader.getController();
+
+            abstractController.setup(board);
+
+            abstractController.setStage(stage);
+            Scene scene = new Scene(parent);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static URL getFxml(Class<? extends AbstractController> controller) {
+        String name = controller.getSimpleName();
+
+        if (name.endsWith(CONTROLLER) && name.length() > CONTROLLER.length()) {
+            return controller.getResource(name.substring(0, name.length() - CONTROLLER.length()) + "Form.fxml");
+        }
+        throw new RuntimeException("Wrong controller name!");
+    }
+
+    private static ResourceBundle getResourceBundle(Class<? extends AbstractController> controller) {
+        String name = controller.getSimpleName();
+
+        if (name.endsWith(CONTROLLER) && name.length() > CONTROLLER.length()) {
+            return ResourceBundle.getBundle(name.substring(0, name.length() - CONTROLLER.length()) + "Form");
+        }
+        throw new RuntimeException("Wrong resource name!");
+    }
+}
