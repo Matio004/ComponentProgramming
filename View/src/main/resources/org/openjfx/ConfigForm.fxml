@@ -13,7 +13,7 @@
       <TextField id="width" fx:id="width" layoutX="126.0" layoutY="29.0" promptText="%width_prompt" />
       <TextField id="height" fx:id="height" layoutX="126.0" layoutY="74.0" promptText="%height_prompt" />
       <ChoiceBox id="density" fx:id="density" layoutX="126.0" layoutY="119.0" prefWidth="150.0" />
-      <Label layoutX="35.0" layoutY="33.0" text="%width_label" />
+      <Label  layoutX="35.0" layoutY="33.0" text="%width_label" />
       <Label layoutX="35.0" layoutY="78.0" text="%height_label" />
       <Label layoutX="35.0" layoutY="123.0" text="%density_label" />
       <Button fx:id="simulate" layoutX="126.0" layoutY="247.0" mnemonicParsing="false" onAction="#onSimulationPressed" prefHeight="26.0" prefWidth="149.0" text="%simulate_button" />

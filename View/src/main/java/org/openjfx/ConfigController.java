@@ -45,6 +45,7 @@ public class ConfigController extends AbstractController {
         density.getItems().addAll(Density.values());
         density.setValue(Density.MEDIUM);
         languageSelector.getItems().addAll("English", "Polski", "Deutsch");
+        languageSelector.setValue("English");
         languageSelector.setOnAction(event -> changeLanguage());
         reloadText();
 
