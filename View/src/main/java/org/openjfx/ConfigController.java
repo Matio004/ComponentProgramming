@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import org.example.Density;
@@ -29,6 +30,8 @@ public class ConfigController extends AbstractController {
     public Button load;
     @FXML
     public Button simulate;
+    @FXML
+    private ComboBox<String>languageSelector;
 
     private GameOfLifeBoard board;
 
@@ -40,7 +43,34 @@ public class ConfigController extends AbstractController {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         density.getItems().addAll(Density.values());
         density.setValue(Density.MEDIUM);
+        languageSelector.getItems().addAll("English", "Polski", "Deutsch");
+        languageSelector.setOnAction(event -> changeLanguage());
+        reloadText();
+
     }
+    private void changeLanguage() {
+        String language = languageSelector.getValue();
+        switch (language) {
+            case "Polski":
+                LanguageSelector.selectLanguage("pl");
+                break;
+            case "Deutsch":
+                LanguageSelector.selectLanguage("de");
+                break;
+            case "English":
+                LanguageSelector.selectLanguage("en");
+                break;
+        }
+        reloadText();
+    }
+    private void reloadText() {
+        ResourceBundle rb = LanguageSelector.getRb();
+        width.setPromptText(rb.getString("width_prompt"));
+        height.setPromptText(rb.getString("height_prompt"));
+        simulate.setText(rb.getString("simulate_button"));
+        load.setText(rb.getString("load"));
+    }
+
 
     @FXML
     public void onLoadPressed() {
