@@ -3,10 +3,7 @@ package org.openjfx;
 import javafx.fxml.FXML;
 
 
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import org.example.Density;
 import org.example.FileGameOfLifeBoardDao;
@@ -32,6 +29,10 @@ public class ConfigController extends AbstractController {
     public Button simulate;
     @FXML
     private ComboBox<String>languageSelector;
+    @FXML
+    private Label author1Label;
+    @FXML
+    private Label author2Label;
 
     private GameOfLifeBoard board;
 
@@ -48,6 +49,10 @@ public class ConfigController extends AbstractController {
         languageSelector.setValue("English");
         languageSelector.setOnAction(event -> changeLanguage());
         reloadText();
+
+        ResourceBundle authors = ResourceBundle.getBundle("authors");
+        author1Label.setText(authors.getString("author1"));
+        author2Label.setText(authors.getString("author2"));
 
     }
     private void changeLanguage() {
