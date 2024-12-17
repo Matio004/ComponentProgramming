@@ -5,11 +5,17 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import org.example.Dao;
+import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
+import java.io.File;
 
 public class BoardDisplayController extends AbstractController {
     @FXML
@@ -18,6 +24,8 @@ public class BoardDisplayController extends AbstractController {
     public Button config;
     @FXML
     public Button nextStep;
+    @FXML
+    public Button saveButton;
 
     private GameOfLifeBoard board;
 
@@ -38,6 +46,17 @@ public class BoardDisplayController extends AbstractController {
     @FXML
     public void onNextStepPressed() {
         board.doSimulationStep();
+    }
+
+    @FXML
+    public void onSavePressed() {
+        FileChooser fileChooser = new FileChooser();
+        File file = fileChooser.showSaveDialog(getStage());
+        try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
+            dao.write(board);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

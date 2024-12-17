@@ -11,11 +11,11 @@ import java.io.*;
 import static org.apache.commons.lang3.builder.ToStringStyle.SHORT_PREFIX_STYLE;
 
 
-public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameOfLifeCell> {
+public class GameOfLifeCell implements Externalizable, Cloneable, Comparable<GameOfLifeCell> {
     private boolean value;
-    private transient GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
+    private GameOfLifeCell[] neighbours = new GameOfLifeCell[8];
 
-    private transient PropertyChangeSupport support = support = new PropertyChangeSupport(this);;
+    private PropertyChangeSupport support = new PropertyChangeSupport(this);
 
     /**
      * Copies value filed.
@@ -34,6 +34,9 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
      */
     public GameOfLifeCell(boolean value) {
         this.value = value;
+    }
+
+    public GameOfLifeCell() {
     }
 
     public boolean getValue() {
@@ -142,6 +145,29 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
         return new ToStringBuilder(this, SHORT_PREFIX_STYLE)
                 .append("value", value)
                 .toString();
+    }
+
+    /**
+     * Writes object to stream.
+     * @param out the stream to write the object to
+     * @throws IOException Any of the usual Input/ Output related exceptions
+     */
+    @Override
+    public void writeExternal(ObjectOutput out) throws IOException {
+        out.writeBoolean(value);
+        out.flush();
+    }
+
+    /**
+     * Reads from stream, binds neighbors.
+     * @param in the stream to read data from in order to restore the object
+     * @throws IOException If any of the usual Input/ Output related exceptions occur
+     * @throws ClassNotFoundException If the class of a serialized object cannot be found
+     */
+    @Override
+    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+        value = in.readBoolean();
+        support = new PropertyChangeSupport(this);
     }
 
     /**
