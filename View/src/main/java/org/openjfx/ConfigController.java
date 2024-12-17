@@ -41,6 +41,7 @@ public class ConfigController extends AbstractController {
      */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
         density.getItems().addAll(Density.values());
         density.setValue(Density.MEDIUM);
         languageSelector.getItems().addAll("English", "Polski", "Deutsch");
@@ -64,7 +65,7 @@ public class ConfigController extends AbstractController {
         reloadText();
     }
     private void reloadText() {
-        ResourceBundle rb = LanguageSelector.getRb();
+        ResourceBundle rb = LanguageSelector.getResourceBundle();
         width.setPromptText(rb.getString("width_prompt"));
         height.setPromptText(rb.getString("height_prompt"));
         simulate.setText(rb.getString("simulate_button"));

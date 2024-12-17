@@ -5,7 +5,7 @@ import java.util.ResourceBundle;
 
 public class LanguageSelector {
     private static Locale currentLocale = Locale.ENGLISH;
-    private static ResourceBundle rb = ResourceBundle.getBundle("ConfigForm", currentLocale);
+    private static ResourceBundle resourceBundle = ResourceBundle.getBundle("ConfigForm", currentLocale);
 
     /**
      * Zwraca odpowiedni język na podstawie przekazanego tagu
@@ -13,14 +13,14 @@ public class LanguageSelector {
      */
     public static void selectLanguage(String language) {
         currentLocale = Locale.forLanguageTag(language);
-        rb = ResourceBundle.getBundle("ConfigForm", currentLocale);
+        resourceBundle = ResourceBundle.getBundle("ConfigForm", currentLocale);
     }
 
     public static Locale getCurrentLocale() {
         return currentLocale;
     }
 
-    public static ResourceBundle getRb() {
-        return rb;
+    public static ResourceBundle getResourceBundle() {
+        return resourceBundle;
     }
 }
