@@ -35,7 +35,14 @@ public class BoardDisplayController extends AbstractController {
      */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        reloadText();
+    }
 
+    private void reloadText() {
+        ResourceBundle resourceBundle = LanguageSelector.getResourceBundle("BoardDisplayForm");
+        config.setText(resourceBundle.getString("config"));
+        saveButton.setText(resourceBundle.getString("save"));
+        nextStep.setText(resourceBundle.getString("nextStep"));
     }
 
     @FXML

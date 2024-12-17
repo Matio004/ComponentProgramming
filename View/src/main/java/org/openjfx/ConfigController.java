@@ -65,7 +65,7 @@ public class ConfigController extends AbstractController {
         reloadText();
     }
     private void reloadText() {
-        ResourceBundle rb = LanguageSelector.getResourceBundle();
+        ResourceBundle rb = LanguageSelector.getResourceBundle("ConfigForm");
         width.setPromptText(rb.getString("width_prompt"));
         height.setPromptText(rb.getString("height_prompt"));
         simulate.setText(rb.getString("simulate_button"));
