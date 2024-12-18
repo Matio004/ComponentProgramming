@@ -24,6 +24,12 @@ public class ConfigController extends AbstractController {
     @FXML
     public ChoiceBox<Density> density;
     @FXML
+    public Label width_label;
+    @FXML
+    public Label height_label;
+    @FXML
+    public Label density_label;
+    @FXML
     public Button load;
     @FXML
     public Button simulate;
@@ -76,6 +82,9 @@ public class ConfigController extends AbstractController {
         height.setPromptText(rb.getString("height_prompt"));
         simulate.setText(rb.getString("simulate_button"));
         load.setText(rb.getString("load"));
+        width_label.setText(rb.getString("width_label"));
+        height_label.setText(rb.getString("height_label"));
+        density_label.setText(rb.getString("density_label"));
     }
 
 
