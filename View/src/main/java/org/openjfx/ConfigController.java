@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
+import javafx.util.StringConverter;
 import org.example.Density;
 import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
@@ -48,7 +49,22 @@ public class ConfigController extends AbstractController {
      */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        density.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Density density) {
+                return translateDensity(density);
+            }
 
+            @Override
+            public Density fromString(String s) {
+                for(Density d : Density.values()) {
+                    if(translateDensity(d).equals(s)) {
+                        return d;
+                    }
+                }
+                return null;
+            }
+        });
         density.getItems().addAll(Density.values());
         density.setValue(Density.MEDIUM);
         languageSelector.getItems().addAll("English", "Polski", "Deutsch");
@@ -85,6 +101,18 @@ public class ConfigController extends AbstractController {
         width_label.setText(rb.getString("width_label"));
         height_label.setText(rb.getString("height_label"));
         density_label.setText(rb.getString("density_label"));
+
+        density.setItems(density.getItems());
+    }
+
+    public static String translateDensity(Density density) {
+        ResourceBundle rb = LanguageSelector.getResourceBundle("ConfigForm");
+        switch (density){
+            case LOW: return rb.getString("density.LOW");
+            case MEDIUM: return rb.getString("density.MEDIUM");
+            case HIGH: return rb.getString("density.HIGH");
+        }
+        return density.name();
     }
 
 
