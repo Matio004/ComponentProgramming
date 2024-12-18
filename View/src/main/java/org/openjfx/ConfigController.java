@@ -5,13 +5,14 @@ import javafx.fxml.FXML;
 
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
+import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.util.StringConverter;
 import org.example.Density;
 import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
 import org.example.AuthorsResource;
-
 
 import java.io.File;
 import java.io.IOException;
@@ -117,6 +118,14 @@ public class ConfigController extends AbstractController {
         return density.name();
     }
 
+    private void showErrorPopup(){
+        ResourceBundle resourceBundle = LanguageSelector.getResourceBundle("ConfigForm");
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle(resourceBundle.getString("error_title"));
+        alert.setHeaderText(resourceBundle.getString("error_header"));
+        alert.setContentText(resourceBundle.getString("error_message"));
+        alert.showAndWait();
+    }
 
     @FXML
     public void onLoadPressed() {
@@ -132,6 +141,18 @@ public class ConfigController extends AbstractController {
 
     @FXML
     public void onSimulationPressed() {
+        try{
+            int widthValue = Integer.parseInt(width.getText());
+            int heightValue = Integer.parseInt(height.getText());
+            if(widthValue < 4 || widthValue > 20  || heightValue < 4 || heightValue > 20) {
+                showErrorPopup();
+                return;
+            }
+        }
+        catch(NumberFormatException e){
+            showErrorPopup();
+            return;
+        }
         board = new GameOfLifeBoard(
                 Integer.parseInt(width.getText()), Integer.parseInt(height.getText()), new PlainGameOfLifeSimulator()
         );
