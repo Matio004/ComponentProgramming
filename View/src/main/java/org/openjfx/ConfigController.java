@@ -101,7 +101,6 @@ public class ConfigController extends AbstractController {
         width_label.setText(rb.getString("width_label"));
         height_label.setText(rb.getString("height_label"));
         density_label.setText(rb.getString("density_label"));
-
         density.setItems(density.getItems());
     }
 
