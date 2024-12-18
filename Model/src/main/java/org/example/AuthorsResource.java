@@ -1,4 +1,4 @@
-package org.example.observer;
+package org.example;
 import java.util.Enumeration;
 import java.util.ResourceBundle;
 import java.util.Vector;

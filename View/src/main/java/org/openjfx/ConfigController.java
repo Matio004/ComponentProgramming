@@ -10,6 +10,7 @@ import org.example.Density;
 import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
+import org.example.AuthorsResource;
 
 
 import java.io.File;
@@ -42,6 +43,7 @@ public class ConfigController extends AbstractController {
     private Label author2Label;
 
     private GameOfLifeBoard board;
+    private ResourceBundle authorsResources;
 
     /**
      * @param url
@@ -72,9 +74,9 @@ public class ConfigController extends AbstractController {
         languageSelector.setOnAction(event -> changeLanguage());
         reloadText();
 
-        ResourceBundle authors = ResourceBundle.getBundle("authors");
-        author1Label.setText(authors.getString("author1"));
-        author2Label.setText(authors.getString("author2"));
+        authorsResources = new AuthorsResource();
+        author1Label.setText(authorsResources.getString("author1"));
+        author2Label.setText(authorsResources.getString("author2"));
 
     }
 
