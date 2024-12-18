@@ -15,6 +15,12 @@ public class LanguageSelector {
     public static void selectLanguage(String language) {
         currentLocale = Locale.forLanguageTag(language);
     }
+
+    /**
+     *
+     * @param formName - nazwa formy resource bundle (Config/BoardDisplay)
+     * @return
+     */
     public static ResourceBundle getResourceBundle(String formName) {
         return ResourceBundle.getBundle(formName, currentLocale);
     }

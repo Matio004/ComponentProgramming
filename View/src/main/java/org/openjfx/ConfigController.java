@@ -77,6 +77,7 @@ public class ConfigController extends AbstractController {
         author2Label.setText(authors.getString("author2"));
 
     }
+
     private void changeLanguage() {
         String language = languageSelector.getValue();
         switch (language) {
@@ -93,23 +94,23 @@ public class ConfigController extends AbstractController {
         reloadText();
     }
     private void reloadText() {
-        ResourceBundle rb = LanguageSelector.getResourceBundle("ConfigForm");
-        width.setPromptText(rb.getString("width_prompt"));
-        height.setPromptText(rb.getString("height_prompt"));
-        simulate.setText(rb.getString("simulate_button"));
-        load.setText(rb.getString("load"));
-        width_label.setText(rb.getString("width_label"));
-        height_label.setText(rb.getString("height_label"));
-        density_label.setText(rb.getString("density_label"));
+        ResourceBundle resourceBundle = LanguageSelector.getResourceBundle("ConfigForm");
+        width.setPromptText(resourceBundle.getString("width_prompt"));
+        height.setPromptText(resourceBundle.getString("height_prompt"));
+        simulate.setText(resourceBundle.getString("simulate_button"));
+        load.setText(resourceBundle.getString("load"));
+        width_label.setText(resourceBundle.getString("width_label"));
+        height_label.setText(resourceBundle.getString("height_label"));
+        density_label.setText(resourceBundle.getString("density_label"));
         density.setItems(density.getItems());
     }
 
     public static String translateDensity(Density density) {
-        ResourceBundle rb = LanguageSelector.getResourceBundle("ConfigForm");
+        ResourceBundle resourceBundle = LanguageSelector.getResourceBundle("ConfigForm");
         switch (density){
-            case LOW: return rb.getString("density.LOW");
-            case MEDIUM: return rb.getString("density.MEDIUM");
-            case HIGH: return rb.getString("density.HIGH");
+            case LOW: return resourceBundle.getString("density.LOW");
+            case MEDIUM: return resourceBundle.getString("density.MEDIUM");
+            case HIGH: return resourceBundle.getString("density.HIGH");
         }
         return density.name();
     }
