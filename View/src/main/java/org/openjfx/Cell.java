@@ -4,11 +4,9 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.beans.property.adapter.JavaBeanBooleanProperty;
 import javafx.beans.property.adapter.JavaBeanBooleanPropertyBuilder;
-import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.util.StringConverter;
-import javafx.util.converter.BooleanStringConverter;
 import org.example.GameOfLifeCell;
 
 import java.util.Objects;
@@ -18,11 +16,10 @@ public class Cell extends Rectangle {
     private final JavaBeanBooleanProperty alive;
 
     public Cell(GameOfLifeCell cell) {
-        super(20, 20);
+        super(30, 30);
         Objects.requireNonNull(cell);
         color = new SimpleStringProperty();
         JavaBeanBooleanPropertyBuilder builder = JavaBeanBooleanPropertyBuilder.create();
-
 
         try {
             alive = builder
@@ -46,13 +43,8 @@ public class Cell extends Rectangle {
             }
         });
         setFill(Paint.valueOf(color.get()));
-        setOnMouseClicked(mouseEvent -> alive.set(!alive.get()));
-        alive.addListener(
-                (observableValue, aBoolean,
-                 t1) -> setFill(Paint.valueOf(color.get()))
-        );
+        setOnMouseClicked(ignore -> alive.set(!alive.get()));
+        alive.addListener(ignore -> setFill(Paint.valueOf(color.get())));
         cell.addValueListener(evt -> alive.set((boolean) evt.getNewValue()));
     }
-
-
 }

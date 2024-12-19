@@ -8,10 +8,13 @@ import org.example.GameOfLifeBoard;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public abstract class Navigator {
     private static final String CONTROLLER = "Controller";
+    private static Locale locale = Locale.ROOT;
+    private static String lang = "English";
 
     public static void switchPage(Class<? extends AbstractController> controller, Stage stage, GameOfLifeBoard board) {
         try {
@@ -45,8 +48,24 @@ public abstract class Navigator {
         String name = controller.getSimpleName();
 
         if (name.endsWith(CONTROLLER) && name.length() > CONTROLLER.length()) {
-            return ResourceBundle.getBundle(name.substring(0, name.length() - CONTROLLER.length()) + "Form");
+            return ResourceBundle.getBundle(
+                    name.substring(0, name.length() - CONTROLLER.length()) + "Form",
+                    locale
+            );
         }
         throw new RuntimeException("Wrong resource name!");
+    }
+
+    public static Locale getLocale() {
+        return locale;
+    }
+
+    public static String getLang() {
+        return lang;
+    }
+
+    public static void setLang(String lang) {
+        Navigator.lang = lang;
+        Navigator.locale = lang.equals("Polski") ? Locale.forLanguageTag("pl") : Locale.ROOT;
     }
 }

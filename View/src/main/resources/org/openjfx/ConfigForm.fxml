@@ -13,11 +13,12 @@
       <TextField id="width" fx:id="width" layoutX="126.0" layoutY="29.0" promptText="%width_prompt" />
       <TextField id="height" fx:id="height" layoutX="126.0" layoutY="74.0" promptText="%height_prompt" />
       <ChoiceBox id="density" fx:id="density" layoutX="126.0" layoutY="119.0" prefWidth="150.0" />
-      <Label fx:id="width_label" layoutX="35.0" layoutY="33.0" text="%width_label" />
-      <Label fx:id="height_label" layoutX="35.0" layoutY="78.0" text="%height_label" />
-      <Label fx:id="author1Label" layoutX="35.0" layoutY="160.0" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
-      <Label fx:id="author2Label" layoutX="35.0" layoutY="180.0" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
-      <Label fx:id="density_label" layoutX="35.0" layoutY="123.0" text="%density_label" />
+      <Label layoutX="35.0" layoutY="33.0" text="%width_label" />
+      <Label layoutX="35.0" layoutY="78.0" text="%height_label" />
+      <Label fx:id="authors" layoutX="35.0" layoutY="160.0" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
+      <Label fx:id="author1Label" layoutX="35.0" layoutY="180.0" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
+      <Label fx:id="author2Label" layoutX="35.0" layoutY="200.0" style="-fx-font-size: 10px; -fx-text-fill: gray;" />
+      <Label layoutX="35.0" layoutY="123.0" text="%density_label" />
       <Button fx:id="simulate" layoutX="126.0" layoutY="247.0" mnemonicParsing="false" onAction="#onSimulationPressed" prefHeight="26.0" prefWidth="149.0" text="%simulate_button" />
       <Button fx:id="load" layoutX="35.0" layoutY="248.0" mnemonicParsing="false" onAction="#onLoadPressed" text="%load" />
   </children></AnchorPane>
