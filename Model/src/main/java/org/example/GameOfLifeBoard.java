@@ -366,7 +366,7 @@ public class GameOfLifeBoard extends Subject implements Externalizable, Cloneabl
             clone.board[i] = board[i].clone();
         }
 
-        bindNeighbours();
+        clone.bindNeighbours();
         return clone;
     }
 }
