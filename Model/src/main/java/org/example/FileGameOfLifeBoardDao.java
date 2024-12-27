@@ -3,9 +3,9 @@ package org.example;
 import java.io.*;
 
 public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
-    private String path;
+    private final String path;
 
-    public FileGameOfLifeBoardDao(String path) throws FileNotFoundException {
+    public FileGameOfLifeBoardDao(String path) {
         this.path = path;
     }
 
