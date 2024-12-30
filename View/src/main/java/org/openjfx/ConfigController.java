@@ -11,6 +11,7 @@ import org.example.Density;
 import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
+import org.example.exceptions.DaoException;
 
 import java.io.File;
 import java.io.IOException;
@@ -114,7 +115,7 @@ public class ConfigController extends AbstractController {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 Navigator.switchPage(BoardDisplayController.class, getStage(), dao.read());
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                throw new DaoException("READ_ERROR", e);
             }
         }
     }

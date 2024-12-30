@@ -7,6 +7,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
+import org.example.exceptions.DaoException;
 
 import java.io.IOException;
 import java.net.URL;
@@ -50,7 +51,7 @@ public class BoardDisplayController extends AbstractController {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 dao.write(board);
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                throw new DaoException("SAVE_ERROR", e);
             }
         }
     }

@@ -1,5 +1,7 @@
 package org.example;
 
+import org.example.exceptions.DaoException;
+
 import java.io.*;
 
 public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
@@ -10,26 +12,26 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     }
 
     @Override
-    public GameOfLifeBoard read() throws RuntimeException {
+    public GameOfLifeBoard read() throws DaoException {
         try (
                 FileInputStream inputStream = new FileInputStream(path);
                 ObjectInputStream input = new ObjectInputStream(inputStream)
         ) {
             return (GameOfLifeBoard) input.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            throw new DaoException("OPEN_ERROR", e);
         }
     }
 
     @Override
-    public void write(GameOfLifeBoard obj) throws RuntimeException {
+    public void write(GameOfLifeBoard obj) throws DaoException {
         try (
                 FileOutputStream outputStream = new FileOutputStream(path);
                 ObjectOutputStream output = new ObjectOutputStream(outputStream)
         ) {
             output.writeObject(obj);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new DaoException("WRITE ERROR", e);
         }
     }
 
