@@ -12,6 +12,7 @@ import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
 import org.example.exceptions.DaoException;
+import org.example.exceptions.InvalidDensityException;
 
 import java.io.File;
 import java.io.IOException;
@@ -58,7 +59,7 @@ public class ConfigController extends AbstractController {
                     case "+" -> Density.LOW;
                     case "++" -> Density.MEDIUM;
                     case "+++" -> Density.HIGH;
-                    default -> throw new IllegalStateException("Unexpected value: " + s);
+                    default -> throw new InvalidDensityException(InvalidDensityException.INVALID_DENSITY + s);
                 };
             }
         });
@@ -115,7 +116,7 @@ public class ConfigController extends AbstractController {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 Navigator.switchPage(BoardDisplayController.class, getStage(), dao.read());
             } catch (IOException e) {
-                throw new DaoException("READ_ERROR", e);
+                throw new DaoException(DaoException.READ_ERROR, e);
             }
         }
     }

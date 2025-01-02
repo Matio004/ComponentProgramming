@@ -19,7 +19,7 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
         ) {
             return (GameOfLifeBoard) input.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            throw new DaoException("OPEN_ERROR", e);
+            throw new DaoException(DaoException.READ_ERROR, e);
         }
     }
 
@@ -31,7 +31,7 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
         ) {
             output.writeObject(obj);
         } catch (IOException e) {
-            throw new DaoException("WRITE ERROR", e);
+            throw new DaoException(DaoException.WRITE_ERROR, e);
         }
     }
 

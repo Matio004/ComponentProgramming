@@ -51,7 +51,7 @@ public class BoardDisplayController extends AbstractController {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 dao.write(board);
             } catch (IOException e) {
-                throw new DaoException("SAVE_ERROR", e);
+                throw new DaoException(DaoException.WRITE_ERROR, e);
             }
         }
     }
