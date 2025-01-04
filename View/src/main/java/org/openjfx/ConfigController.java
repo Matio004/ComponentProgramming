@@ -114,7 +114,7 @@ public class ConfigController extends AbstractController {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 Navigator.switchPage(BoardDisplayController.class, getStage(), dao.read());
             } catch (DaoException e) {
-                logger.error(e.getMessage());
+                logger.error(e.getLocalizedMessage());
             }
         } else {
             logger.warn("No file selected");
@@ -134,7 +134,7 @@ public class ConfigController extends AbstractController {
             density.getValue().setDensity(board);
             Navigator.switchPage(BoardDisplayController.class, getStage(), board);
         } catch (NumberFormatException ignore) {
-            logger.warn("");
+            logger.warn("Text is not a number");
         }
     }
 

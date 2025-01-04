@@ -15,7 +15,7 @@ import java.util.ResourceBundle;
 
 public abstract class Navigator {
     private static final String CONTROLLER = "Controller";
-    private static Locale locale = Locale.ROOT;
+    private static Locale locale = Locale.ENGLISH;
     private static String lang = "English";
 
     private static final Logger logger = org.slf4j.LoggerFactory.getLogger(Navigator.class);
@@ -70,7 +70,11 @@ public abstract class Navigator {
 
     public static void setLang(String lang) {
         Navigator.lang = lang;
-        Navigator.locale = lang.equals("Polski") ? Locale.forLanguageTag("pl") : Locale.ROOT;
+        Navigator.locale = switch (lang) {
+            case "English" -> Locale.ENGLISH;
+            case "Polski" -> Locale.forLanguageTag("pl");
+            default -> Locale.ROOT;
+        };
         Navigator.logger.debug("Language changed to: {}", lang);
         ApplicationException.setLocale(locale);
     }

@@ -63,7 +63,7 @@ public class BoardDisplayController extends AbstractController {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 dao.write(board);
             } catch (DaoException e) {
-                logger.error(e.getMessage());
+                logger.error(e.getLocalizedMessage());
             }
         } else {
             logger.warn("No file selected");
