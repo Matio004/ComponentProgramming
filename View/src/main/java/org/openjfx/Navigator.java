@@ -5,6 +5,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.GameOfLifeBoard;
+import org.example.exceptions.ApplicationException;
+import org.slf4j.Logger;
 
 import java.io.IOException;
 import java.net.URL;
@@ -15,6 +17,8 @@ public abstract class Navigator {
     private static final String CONTROLLER = "Controller";
     private static Locale locale = Locale.ROOT;
     private static String lang = "English";
+
+    private static final Logger logger = org.slf4j.LoggerFactory.getLogger(Navigator.class);
 
     public static void switchPage(Class<? extends AbstractController> controller, Stage stage, GameOfLifeBoard board) {
         try {
@@ -67,5 +71,7 @@ public abstract class Navigator {
     public static void setLang(String lang) {
         Navigator.lang = lang;
         Navigator.locale = lang.equals("Polski") ? Locale.forLanguageTag("pl") : Locale.ROOT;
+        Navigator.logger.debug("Language changed to: {}", lang);
+        ApplicationException.setLocale(locale);
     }
 }

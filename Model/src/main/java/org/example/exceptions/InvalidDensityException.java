@@ -1,7 +1,6 @@
 package org.example.exceptions;
 
-public class InvalidDensityException extends ApplicationException
-{
+public class InvalidDensityException extends ApplicationException {
     public static final String INVALID_DENSITY = "invalid_density";
 
     public InvalidDensityException(String message) {

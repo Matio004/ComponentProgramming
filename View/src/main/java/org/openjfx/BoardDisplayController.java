@@ -8,8 +8,9 @@ import javafx.stage.FileChooser;
 import org.example.FileGameOfLifeBoardDao;
 import org.example.GameOfLifeBoard;
 import org.example.exceptions.DaoException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -26,6 +27,8 @@ public class BoardDisplayController extends AbstractController {
     public Button saveButton;
 
     private GameOfLifeBoard board;
+
+    private final Logger logger = LoggerFactory.getLogger(BoardDisplayController.class);
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -59,9 +62,11 @@ public class BoardDisplayController extends AbstractController {
         if (file != null) {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 dao.write(board);
-            } catch (IOException e) {
-                throw new DaoException(DaoException.WRITE_ERROR, e);
+            } catch (DaoException e) {
+                logger.error(e.getMessage());
             }
+        } else {
+            logger.warn("No file selected");
         }
     }
 

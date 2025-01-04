@@ -36,6 +36,6 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     }
 
     @Override
-    public void close() throws IOException {
+    public void close() throws DaoException {
     }
 }

@@ -13,9 +13,10 @@ import org.example.GameOfLifeBoard;
 import org.example.PlainGameOfLifeSimulator;
 import org.example.exceptions.DaoException;
 import org.example.exceptions.InvalidDensityException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -34,6 +35,8 @@ public class ConfigController extends AbstractController {
     private ComboBox<String> languageSelector;
 
     private GameOfLifeBoard board;
+
+    private final Logger logger = LoggerFactory.getLogger(ConfigController.class);
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -110,9 +113,11 @@ public class ConfigController extends AbstractController {
         if (file != null) {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 Navigator.switchPage(BoardDisplayController.class, getStage(), dao.read());
-            } catch (IOException e) {
-                throw new DaoException(DaoException.READ_ERROR, e);
+            } catch (DaoException e) {
+                logger.error(e.getMessage());
             }
+        } else {
+            logger.warn("No file selected");
         }
     }
 
@@ -129,7 +134,7 @@ public class ConfigController extends AbstractController {
             density.getValue().setDensity(board);
             Navigator.switchPage(BoardDisplayController.class, getStage(), board);
         } catch (NumberFormatException ignore) {
-
+            logger.warn("");
         }
     }
 
