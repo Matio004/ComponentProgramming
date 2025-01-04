@@ -117,7 +117,7 @@ public class ConfigController extends AbstractController {
                 logger.error(e.getLocalizedMessage());
             }
         } else {
-            logger.warn("No file selected");
+            logger.warn("Load canceled");
         }
     }
 
@@ -127,14 +127,19 @@ public class ConfigController extends AbstractController {
             int widthValue = Integer.parseInt(width.getText());
             int heightValue = Integer.parseInt(height.getText());
             if (widthValue < 4 || widthValue > 20 || heightValue < 4 || heightValue > 20) {
+                logger.warn("Size is not valid: {}x{}", widthValue, heightValue);
                 showErrorPopup();
                 return;
             }
             board = new GameOfLifeBoard(widthValue, heightValue, new PlainGameOfLifeSimulator());
             density.getValue().setDensity(board);
+            logger.debug(
+                    "Board created. Density, width and height set to: {}, {}, {}",
+                    density.getValue(), widthValue, heightValue
+            );
             Navigator.switchPage(BoardDisplayController.class, getStage(), board);
         } catch (NumberFormatException ignore) {
-            logger.warn("Text is not a number");
+            logger.warn("Text is not a number: {}", width.getText());
         }
     }
 

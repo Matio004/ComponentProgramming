@@ -18,8 +18,10 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
                 ObjectInputStream input = new ObjectInputStream(inputStream)
         ) {
             return (GameOfLifeBoard) input.readObject();
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException e) {
             throw new DaoException(DaoException.READ_ERROR, e);
+        } catch (ClassNotFoundException e) {
+            throw new DaoException(DaoException.NO_CLASS, e);
         }
     }
 

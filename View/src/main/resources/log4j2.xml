@@ -4,10 +4,10 @@
                xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-config-2.xsd">
     <Appenders>
         <Console name="Console" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d [%t] %p %c - %m%n"/>
+            <PatternLayout pattern="[%p] %d{dd-MM-yyyy HH:mm:ss} [%t] %c - %m%n"/>
         </Console>
         <File name="File" fileName="target/logs/logs.log">
-            <PatternLayout pattern="%d [%t] %p %c - %m%n"/>
+            <PatternLayout pattern="[%p] %d{dd-MM-yyyy HH:mm:ss} [%t] %c - %m%n"/>
         </File>
     </Appenders>
     <Loggers>

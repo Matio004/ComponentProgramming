@@ -62,17 +62,20 @@ public class BoardDisplayController extends AbstractController {
         if (file != null) {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
                 dao.write(board);
+                logger.info("Board saved to: {}", file);
             } catch (DaoException e) {
                 logger.error(e.getLocalizedMessage());
             }
         } else {
-            logger.warn("No file selected");
+            logger.warn("Save canceled");
         }
     }
 
     @Override
     public void setup(GameOfLifeBoard board) {
         Objects.requireNonNull(board);
+        logger.info("New board loaded: {}", board);
+
         this.board = board;
         for (int i = 0; i < board.getHeight(); i++) {
             HBox row = new HBox();

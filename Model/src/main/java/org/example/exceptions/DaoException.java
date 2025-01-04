@@ -4,6 +4,7 @@ package org.example.exceptions;
 public class DaoException extends ApplicationException {
   public static final String READ_ERROR = "read_error";
   public static final String WRITE_ERROR = "write_error";
+  public static final String NO_CLASS = "no_class";
 
     public DaoException(String key) {
       super(key);
