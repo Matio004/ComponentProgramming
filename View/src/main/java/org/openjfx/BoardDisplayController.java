@@ -45,7 +45,16 @@ public class BoardDisplayController extends AbstractController {
 
     @FXML
     public void onSavePressed() {
+        ResourceBundle bundle = ResourceBundle.getBundle(
+                "org.openjfx.FileChooserResource", Navigator.getLocale()
+        );
+
         FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle(bundle.getString("write"));
+        fileChooser.getExtensionFilters().addAll(
+                (FileChooser.ExtensionFilter) bundle.getObject("file"),
+                (FileChooser.ExtensionFilter) bundle.getObject("file1")
+        );
         File file = fileChooser.showSaveDialog(getStage());
         if (file != null) {
             try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {

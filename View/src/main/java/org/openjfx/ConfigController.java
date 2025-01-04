@@ -32,12 +32,6 @@ public class ConfigController extends AbstractController {
     public Button simulate;
     @FXML
     private ComboBox<String> languageSelector;
-    @FXML
-    public Label authors;
-    @FXML
-    private Label author1Label;
-    @FXML
-    private Label author2Label;
 
     private GameOfLifeBoard board;
 
@@ -84,13 +78,6 @@ public class ConfigController extends AbstractController {
         languageSelector.getItems().addAll("English", "Polski");
         languageSelector.setValue(Navigator.getLang());
         languageSelector.setOnAction(ignore -> changeLanguage());
-
-        ResourceBundle authorsResources = ResourceBundle.getBundle(
-                "org.openjfx.AuthorsResource", Navigator.getLocale()
-        );
-        authors.setText(authorsResources.getString("authors"));
-        author1Label.setText(authorsResources.getString("author1"));
-        author2Label.setText(authorsResources.getString("author2"));
     }
 
     private void changeLanguage() {
@@ -109,7 +96,15 @@ public class ConfigController extends AbstractController {
 
     @FXML
     public void onLoadPressed() {
+        ResourceBundle bundle = ResourceBundle.getBundle(
+                "org.openjfx.FileChooserResource", Navigator.getLocale()
+        );
         FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle(bundle.getString("read"));
+        fileChooser.getExtensionFilters().addAll(
+                (FileChooser.ExtensionFilter) bundle.getObject("file"),
+                (FileChooser.ExtensionFilter) bundle.getObject("file1")
+        );
         File file = fileChooser.showOpenDialog(getStage());
 
         if (file != null) {

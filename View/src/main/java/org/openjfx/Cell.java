@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.beans.property.adapter.JavaBeanBooleanProperty;
 import javafx.beans.property.adapter.JavaBeanBooleanPropertyBuilder;
+import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 import javafx.util.StringConverter;
@@ -25,7 +26,7 @@ public class Cell extends Rectangle {
             alive = builder
                     .bean(cell)
                     .name("cellValue")
-                    .setter("setValue")
+                    .setter("updateState")
                     .getter("getValue")
                     .build();
         } catch (NoSuchMethodException e) {
@@ -43,6 +44,7 @@ public class Cell extends Rectangle {
             }
         });
         setFill(Paint.valueOf(color.get()));
+        setStroke(Color.GRAY);
         setOnMouseClicked(ignore -> alive.set(!alive.get()));
         alive.addListener(ignore -> setFill(Paint.valueOf(color.get())));
         cell.addValueListener(evt -> alive.set((boolean) evt.getNewValue()));

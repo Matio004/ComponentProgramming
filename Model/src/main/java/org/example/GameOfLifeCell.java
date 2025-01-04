@@ -71,8 +71,9 @@ public class GameOfLifeCell implements Externalizable, Cloneable, Comparable<Gam
      * @param newState boolean new state
      */
     public void updateState(boolean newState) {
+        boolean old = value;
         value = newState;
-        support.firePropertyChange("value", !value, value);
+        support.firePropertyChange("value", old, value);
     }
 
     /**
@@ -162,10 +163,9 @@ public class GameOfLifeCell implements Externalizable, Cloneable, Comparable<Gam
      * Reads from stream, binds neighbors.
      * @param in the stream to read data from in order to restore the object
      * @throws IOException If any of the usual Input/ Output related exceptions occur
-     * @throws ClassNotFoundException If the class of a serialized object cannot be found
      */
     @Override
-    public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
+    public void readExternal(ObjectInput in) throws IOException {
         value = in.readBoolean();
         support = new PropertyChangeSupport(this);
     }
@@ -206,7 +206,4 @@ public class GameOfLifeCell implements Externalizable, Cloneable, Comparable<Gam
         support.removePropertyChangeListener(listener);
     }
 
-    public void setValue(boolean value) {
-        this.value = value;
-    }
 }

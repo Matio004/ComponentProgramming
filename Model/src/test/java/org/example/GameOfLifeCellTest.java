@@ -255,4 +255,22 @@ class GameOfLifeCellTest {
         cell1.updateState(true);
         assertNotEquals(cell, cell1);
     }
+
+    /**
+     * Tests if updating state of observed object triggers change.
+     */
+    @Test
+    void testObserver() {
+        cell = new GameOfLifeCell(false);
+        cell1 = new GameOfLifeCell(false);
+        cell.addValueListener(evt -> cell1.updateState((Boolean) evt.getNewValue()));
+        assertFalse(cell.getValue());
+        assertFalse(cell1.getValue());
+        cell.updateState(true);
+        assertTrue(cell.getValue());
+        assertTrue(cell1.getValue());
+        cell.updateState(false);
+        assertFalse(cell.getValue());
+        assertFalse(cell1.getValue());
+    }
 }
