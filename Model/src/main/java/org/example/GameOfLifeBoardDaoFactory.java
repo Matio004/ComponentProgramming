@@ -1,13 +1,11 @@
 package org.example;
 
-import java.io.FileNotFoundException;
-
 public class GameOfLifeBoardDaoFactory {
     private GameOfLifeBoardDaoFactory() {
 
     }
 
-    public static Dao<GameOfLifeBoard> getFileDao(String path) throws FileNotFoundException {
+    public static Dao<GameOfLifeBoard> getFileDao(String path) {
         return new FileGameOfLifeBoardDao(path);
     }
 }

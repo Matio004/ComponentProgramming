@@ -7,10 +7,7 @@ import javafx.scene.control.*;
 import javafx.stage.FileChooser;
 import javafx.scene.control.Alert.AlertType;
 import javafx.util.StringConverter;
-import org.example.Density;
-import org.example.FileGameOfLifeBoardDao;
-import org.example.GameOfLifeBoard;
-import org.example.PlainGameOfLifeSimulator;
+import org.example.*;
 import org.example.exceptions.DaoException;
 import org.example.exceptions.InvalidDensityException;
 import org.slf4j.Logger;
@@ -111,7 +108,7 @@ public class ConfigController extends AbstractController {
         File file = fileChooser.showOpenDialog(getStage());
 
         if (file != null) {
-            try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.toString())) {
+            try (Dao<GameOfLifeBoard> dao = GameOfLifeBoardDaoFactory.getFileDao(file.toString())) {
                 Navigator.switchPage(BoardDisplayController.class, getStage(), dao.read());
             } catch (DaoException e) {
                 logger.error(e.getLocalizedMessage());

@@ -17,4 +17,9 @@ public interface Dao<T> extends AutoCloseable {
      * @throws DaoException if an I/ O error occurs while writing stream header
      */
     void write(T obj) throws DaoException;
+
+    @Override
+    default void close() throws DaoException {
+
+    }
 }
