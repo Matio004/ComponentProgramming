@@ -25,23 +25,25 @@ class FileGameOfLifeBoardDaoTest {
         ) {
             dao.write(board);
             assertEquals(board, dao.read());
-        } catch (DaoException | FileNotFoundException e){
+        } catch (DaoException e){
             System.out.println(e.getMessage());
         }
     }
 
     @Test
     void testWriteIOException(){
-        String invalidPath ="target/invalid/invalidFile";
-        try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(invalidPath)){
+        try (FileGameOfLifeBoardDao dao = (FileGameOfLifeBoardDao) getFileDao(
+                Paths.get("target", "invalid", "invalidFile").toString())
+        ) {
             assertThrows(DaoException.class, () -> dao.write(board));
         }
     }
 
     @Test
     void testReadIOException(){
-        String invalidPath ="target/invalid/invalidFile";
-        try (FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(invalidPath)) {
+        try (FileGameOfLifeBoardDao dao = (FileGameOfLifeBoardDao) getFileDao(
+                Paths.get("target", "invalid", "invalidFile").toString())
+        ) {
             assertThrows(DaoException.class, dao::read);
         }
     }
