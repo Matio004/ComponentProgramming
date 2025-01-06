@@ -21,7 +21,7 @@ public class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
         } catch (IOException e) {
             throw new DaoException(DaoException.READ_ERROR, e);
         } catch (ClassNotFoundException e) {
-            throw new DaoException(DaoException.NO_CLASS, e);
+            throw new DaoException(DaoException.NO_CLASS_ERROR, e);
         }
     }
 

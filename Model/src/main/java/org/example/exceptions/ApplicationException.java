@@ -5,7 +5,7 @@ import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
 public class ApplicationException extends RuntimeException {
-    private static final String bundleName = "messages";
+    private static final String bundleName = "exceptions";
     private static ResourceBundle messages = ResourceBundle.getBundle(bundleName, Locale.ROOT);
 
     public ApplicationException(String message) {
