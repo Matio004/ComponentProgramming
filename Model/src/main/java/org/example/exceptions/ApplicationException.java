@@ -17,7 +17,7 @@ public class ApplicationException extends RuntimeException {
     }
 
     public static void setLocale(Locale locale) {
-        ApplicationException.messages = ResourceBundle.getBundle(bundleName, locale);
+        messages = ResourceBundle.getBundle(bundleName, locale);
     }
 
     @Override

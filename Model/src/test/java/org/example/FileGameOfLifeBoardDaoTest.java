@@ -3,7 +3,6 @@ package org.example;
 import org.example.exceptions.DaoException;
 import org.junit.jupiter.api.Test;
 
-import java.io.FileNotFoundException;
 import java.nio.file.Paths;
 
 import static org.example.GameOfLifeBoardDaoFactory.getFileDao;

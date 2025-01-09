@@ -6,7 +6,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import org.example.Dao;
-import org.example.FileGameOfLifeBoardDao;
 import org.example.FileGameOfLifeBoardDaoDecorator;
 import org.example.GameOfLifeBoard;
 import org.example.exceptions.DaoException;

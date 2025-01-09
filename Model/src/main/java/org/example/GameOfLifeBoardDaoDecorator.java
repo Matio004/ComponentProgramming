@@ -21,11 +21,7 @@ public abstract class GameOfLifeBoardDaoDecorator implements Dao<GameOfLifeBoard
     }
 
     @Override
-    public void close() throws DaoException {
-        try {
-            delegate.close();
-        } catch (Exception e) {
-            throw new DaoException("", e);
-        }
+    public void close() {
+        delegate.close();
     }
 }

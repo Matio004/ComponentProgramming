@@ -19,12 +19,7 @@ public class FileGameOfLifeBoardDaoDecorator extends GameOfLifeBoardDaoDecorator
     }
 
     @Override
-    public GameOfLifeBoard read() throws DaoException {
-        return super.read();
-    }
-
-    @Override
-    public void close() throws DaoException {
+    public void close() {
         super.close();
         originalDao.close();
     }
