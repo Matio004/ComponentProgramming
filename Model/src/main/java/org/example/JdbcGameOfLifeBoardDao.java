@@ -7,6 +7,7 @@ import java.io.*;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 
 public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
@@ -35,6 +36,15 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
         }
         this.path = path;
+    }
+
+    private void createTable(String createTableStatement) throws DaoJdbcException {
+        try{
+            Statement tableStatement = connection.createStatement();
+            tableStatement.execute(createTableStatement);
+        } catch (SQLException e) {
+            throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, e);
+        }
     }
 
     @Override
