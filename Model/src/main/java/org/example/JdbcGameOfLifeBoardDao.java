@@ -1,13 +1,31 @@
 package org.example;
 
 import org.example.exceptions.DaoException;
+import org.example.exceptions.DaoJdbcException;
 
 import java.io.*;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 
 public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
-    private final String path;
 
-    public JdbcGameOfLifeBoardDao(String path) {
+    private static String JdbcURL = "jdbc:postgresql://localhost:5432/game_of_life?currentSchema=public&user=postgres&password=postgres&password=GameOfLife2025";
+
+    private String path;
+    private static Connection connection ;
+
+    public JdbcGameOfLifeBoardDao(String path) throws DaoJdbcException {
+        try {
+            connection = DriverManager.getConnection(JdbcURL);
+            connection.setAutoCommit(false);
+        } catch (SQLException e) {
+            throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, e);
+            //createTable("CREATE TABLE board ( board_id SERIAL PRIMARY KEY NOT NULL," + " name VARCHAR(255))");
+            //
+
+        }
         this.path = path;
     }
 
