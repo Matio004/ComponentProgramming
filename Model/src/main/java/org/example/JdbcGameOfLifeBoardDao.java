@@ -23,7 +23,15 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
         } catch (SQLException e) {
             throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, e);
             //createTable("CREATE TABLE board ( board_id SERIAL PRIMARY KEY NOT NULL," + " name VARCHAR(255))");
-            //
+            //...
+
+            /*
+            try{
+                connection.commit();
+            }catch(SQLException se){
+                throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, se);
+            }
+            */
 
         }
         this.path = path;
