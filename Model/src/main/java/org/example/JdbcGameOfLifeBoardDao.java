@@ -23,8 +23,29 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
             connection.setAutoCommit(false);
         } catch (SQLException e) {
             throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, e);
-            //createTable("CREATE TABLE board ( board_id SERIAL PRIMARY KEY NOT NULL," + " name VARCHAR(255))");
-            //...
+        }
+        this.path = path;
+        /*
+        createTable(
+                "CREATE TABLE Board (" +
+                        "  board_id SERIAL PRIMARY KEY NOT NULL, " +
+                        "  name VARCHAR(255), " +
+                        "  width INT NOT NULL, " +
+                        "  height INT NOT NULL" +
+                        ")"
+        );
+
+        createTable(
+                "CREATE TABLE Cell (" +
+                        "  cell_id SERIAL PRIMARY KEY NOT NULL, " +
+                        "  board_id INT NOT NULL REFERENCES Board(board_id) ON DELETE CASCADE, " +
+                        "  x INT NOT NULL, " +
+                        "  y INT NOT NULL, " +
+                        "  value BOOLEAN NOT NULL, " +
+                        "  UNIQUE (board_id, x, y)" +
+                        ")"
+        );
+
 
             /*
             try{
@@ -35,8 +56,6 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
             */
 
         }
-        this.path = path;
-    }
 
     private void createTable(String createTableStatement) throws DaoJdbcException {
         try{
