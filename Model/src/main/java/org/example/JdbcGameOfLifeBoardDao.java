@@ -3,59 +3,79 @@ package org.example;
 import org.example.exceptions.DaoException;
 import org.example.exceptions.DaoJdbcException;
 
-import java.io.*;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 
 public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
-    private static String JdbcURL = "jdbc:postgresql://localhost:5432/game_of_life?currentSchema=public&user=postgres&password=postgres&password=GameOfLife2025";
+    private final String JdbcURL =
+            "jdbc:postgresql://localhost:5432/game_of_life?" +
+            "currentSchema=public&user=postgres&password=Gameoflife2025";
 
-    private String path;
-    private static Connection connection ;
+    private final String name;
+    private final Connection connection;
+    private final String insertBoard = "INSERT INTO board (name, width, height) VALUES (?, ?, ?);";
+    private final String insertCell = "INSERT INTO cell (board_id, x, y, value) VALUES (?, ?, ?, ?);";
+    private final String getBoard = "SELECT width, height FROM board WHERE name = ?;";
+    private final String getCells = "SELECT cell.x, cell.y, cell.value FROM cell JOIN board ON cell.board_id = board.board_id WHERE board.name = ?;";
 
-    public JdbcGameOfLifeBoardDao(String path) throws DaoJdbcException {
+
+    public JdbcGameOfLifeBoardDao(String name) throws DaoJdbcException {
         try {
             connection = DriverManager.getConnection(JdbcURL);
             connection.setAutoCommit(false);
         } catch (SQLException e) {
             throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, e);
         }
-        this.path = path;
-        /*
-        createTable(
-                "CREATE TABLE Board (" +
-                        "  board_id SERIAL PRIMARY KEY NOT NULL, " +
-                        "  name VARCHAR(255), " +
-                        "  width INT NOT NULL, " +
-                        "  height INT NOT NULL" +
-                        ")"
-        );
+        this.name = name;
 
-        createTable(
-                "CREATE TABLE Cell (" +
-                        "  cell_id SERIAL PRIMARY KEY NOT NULL, " +
-                        "  board_id INT NOT NULL REFERENCES Board(board_id) ON DELETE CASCADE, " +
-                        "  x INT NOT NULL, " +
-                        "  y INT NOT NULL, " +
-                        "  value BOOLEAN NOT NULL, " +
-                        "  UNIQUE (board_id, x, y)" +
-                        ")"
-        );
+        if (tabelNotExists("board")) {
+            createTable(
+                    "CREATE TABLE board (" +
+                            "board_id SERIAL PRIMARY KEY NOT NULL," +
+                            "name VARCHAR(255), width INT NOT NULL," +
+                            "height INT NOT NULL," +
+                            "UNIQUE (name)" +
+                            ");"
+            );
+        }
+        if (tabelNotExists("cell")) {
+            createTable(
+                    "CREATE TABLE cell (" +
+                            "  cell_id SERIAL PRIMARY KEY NOT NULL, " +
+                            "  board_id INT NOT NULL REFERENCES Board(board_id) ON DELETE CASCADE, " +
+                            "  x INT NOT NULL, " +
+                            "  y INT NOT NULL, " +
+                            "  value BOOLEAN NOT NULL, " +
+                            "  UNIQUE (board_id, x, y)" +
+                            ");"
+            );
+        }
 
-
-            /*
-            try{
-                connection.commit();
-            }catch(SQLException se){
-                throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, se);
-            }
-            */
+        try {
+            connection.commit();
+        } catch(SQLException se) {
+            throw new DaoJdbcException(DaoJdbcException.DATABASE_ERROR, se);
+        }
 
         }
+
+    private boolean tabelNotExists(String name) throws DaoJdbcException {
+        String checkTableSql = "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = ?) AS table_existence;";
+
+        try {
+            PreparedStatement preparedStatement = connection.prepareStatement(checkTableSql);
+            preparedStatement.setString(1, name);
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if (resultSet.next()) {
+                return !resultSet.getBoolean("table_existence");
+            }
+
+        } catch (SQLException e) {
+            throw new DaoJdbcException("", e);
+        }
+        return true;
+    }
 
     private void createTable(String createTableStatement) throws DaoJdbcException {
         try{
@@ -68,31 +88,78 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
     @Override
     public GameOfLifeBoard read() throws DaoException {
-        try (
-                FileInputStream inputStream = new FileInputStream(path);
-                ObjectInputStream input = new ObjectInputStream(inputStream)
-        ) {
-            return (GameOfLifeBoard) input.readObject();
-        } catch (IOException e) {
-            throw new DaoException(DaoException.READ_ERROR, e);
-        } catch (ClassNotFoundException e) {
-            throw new DaoException(DaoException.NO_CLASS_ERROR, e);
+        GameOfLifeBoard board;
+        try {
+            var getBoard = connection.prepareStatement(this.getBoard);
+            getBoard.setString(1, name);
+            var boardResults = getBoard.executeQuery();
+
+            if (!boardResults.next()) {
+                throw new RuntimeException("");
+            }
+            board = new GameOfLifeBoard(
+                    boardResults.getInt("width"),
+                    boardResults.getInt("height"),
+                    new PlainGameOfLifeSimulator()
+            );
+
+            var getCells = connection.prepareStatement(this.getCells);
+            getCells.setString(1, name);
+            var cellsResults = getCells.executeQuery();
+
+            for (int i = 0; i < board.getWidth() * board.getHeight(); i++) {
+                if (cellsResults.next()) {
+                    board.set(
+                            cellsResults.getInt("y"),
+                            cellsResults.getInt("x"),
+                            cellsResults.getBoolean("value"));
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
+        return board;
     }
 
     @Override
     public void write(GameOfLifeBoard obj) throws DaoException {
-        try (
-                FileOutputStream outputStream = new FileOutputStream(path);
-                ObjectOutputStream output = new ObjectOutputStream(outputStream)
-        ) {
-            output.writeObject(obj);
-        } catch (IOException e) {
-            throw new DaoException(DaoException.WRITE_ERROR, e);
+        try {
+            var insertBoard = connection.prepareStatement(this.insertBoard, Statement.RETURN_GENERATED_KEYS);
+            insertBoard.setString(1, name);
+            insertBoard.setInt(2, obj.getWidth());
+            insertBoard.setInt(3, obj.getHeight());
+            insertBoard.execute();
+
+            var boardId = insertBoard.getGeneratedKeys();
+
+            if (!boardId.next()) {
+                throw new RuntimeException("");
+            }
+            int boardIdKey = boardId.getInt("board_id");
+            for (int i = 0; i < obj.getWidth(); i++) {
+                for (int j = 0; j < obj.getHeight(); j++) {
+                    var insertCell = connection.prepareStatement(this.insertCell);
+                    insertCell.setInt(1, boardId.getInt("board_id"));
+                    insertCell.setInt(2, i);
+                    insertCell.setInt(3, j);
+                    insertCell.setBoolean(4, obj.get(j, i).getValue());
+                    insertCell.execute();
+                }
+            }
+            connection.commit();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @Override
     public void close() {
+        try {
+            connection.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
