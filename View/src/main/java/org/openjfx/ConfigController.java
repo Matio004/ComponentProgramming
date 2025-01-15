@@ -1,5 +1,6 @@
 package org.openjfx;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 
 
@@ -147,5 +148,9 @@ public class ConfigController extends AbstractController {
             width.setText(String.valueOf(board.getWidth()));
             height.setText(String.valueOf(board.getHeight()));
         }
+    }
+
+    public void onLoadDbPressed() {
+        Navigator.switchPage(DataBaseLoaderController.class, getStage(), null);
     }
 }

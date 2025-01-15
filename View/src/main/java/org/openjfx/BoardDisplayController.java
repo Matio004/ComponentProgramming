@@ -1,5 +1,6 @@
 package org.openjfx;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
@@ -88,5 +89,9 @@ public class BoardDisplayController extends AbstractController {
             }
             cellBoard.getChildren().add(row);
         }
+    }
+
+    public void onDbSavePressed() {
+        Navigator.switchPage(DataBaseSaverController.class, getStage(), board);
     }
 }

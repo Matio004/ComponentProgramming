@@ -23,6 +23,7 @@
                  </Button>
                  <Button fx:id="nextStep" mnemonicParsing="false" onAction="#onNextStepPressed" text="%next_step" />
                   <Button fx:id="saveButton" mnemonicParsing="false" onAction="#onSavePressed" text="%save" />
+                  <Button mnemonicParsing="false" onAction="#onDbSavePressed" text="%db_save" />
               </children>
                <opaqueInsets>
                   <Insets />

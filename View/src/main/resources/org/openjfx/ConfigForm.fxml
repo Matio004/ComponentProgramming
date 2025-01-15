@@ -16,6 +16,7 @@
       <Label layoutX="35.0" layoutY="33.0" text="%width_label" />
       <Label layoutX="35.0" layoutY="78.0" text="%height_label" />
       <Label layoutX="35.0" layoutY="123.0" text="%density_label" />
-      <Button fx:id="simulate" layoutX="126.0" layoutY="247.0" mnemonicParsing="false" onAction="#onSimulationPressed" prefHeight="26.0" prefWidth="149.0" text="%simulate_button" />
-      <Button fx:id="load" layoutX="35.0" layoutY="248.0" mnemonicParsing="false" onAction="#onLoadPressed" text="%load" />
+      <Button fx:id="simulate" layoutX="126.0" layoutY="246.0" mnemonicParsing="false" onAction="#onSimulationPressed" prefHeight="26.0" prefWidth="149.0" text="%simulate_button" />
+      <Button fx:id="load" layoutX="25.0" layoutY="246.0" mnemonicParsing="false" onAction="#onLoadPressed" text="%load" />
+      <Button layoutX="25.0" layoutY="207.0" mnemonicParsing="false" onAction="#onLoadDbPressed" text="%load_db" />
   </children></AnchorPane>
