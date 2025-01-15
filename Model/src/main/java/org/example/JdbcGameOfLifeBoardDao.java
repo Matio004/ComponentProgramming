@@ -8,16 +8,16 @@ import java.sql.*;
 public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
 
     private static final String jdbcURL =
-            "jdbc:postgresql://localhost:5432/game_of_life?" +
-            "currentSchema=public&user=postgres&password=Gameoflife2025";
+            "jdbc:postgresql://localhost:5432/game_of_life?"
+        + "currentSchema=public&user=postgres&password=Gameoflife2025";
 
     private final String name;
     private final Connection connection;
     private static final String insertBoard = "INSERT INTO board (name, width, height) VALUES (?, ?, ?);";
     private static final String insertCell = "INSERT INTO cell (board_id, x, y, value) VALUES (?, ?, ?, ?);";
     private static final String getBoard = "SELECT width, height FROM board WHERE name = ?;";
-    private static final String getCells = "SELECT cell.x, cell.y, cell.value FROM cell " +
-            "JOIN board ON cell.board_id = board.board_id WHERE board.name = ?;";
+    private static final String getCells = "SELECT cell.x, cell.y, cell.value FROM cell "
+        + "JOIN board ON cell.board_id = board.board_id WHERE board.name = ?;";
 
 
     public JdbcGameOfLifeBoardDao(String name) throws DaoJdbcException {
@@ -31,38 +31,36 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
 
         if (tabelNotExists("board")) {
             createTable(
-                    "CREATE TABLE board (" +
-                            "board_id SERIAL PRIMARY KEY NOT NULL," +
-                            "name VARCHAR(255), width INT NOT NULL," +
-                            "height INT NOT NULL," +
-                            "UNIQUE (name)" +
-                            ");"
+                    "CREATE TABLE board ("
+                           + "board_id SERIAL PRIMARY KEY NOT NULL,"
+                           + "name VARCHAR(255), width INT NOT NULL,"
+                           + "height INT NOT NULL,"
+                           + "UNIQUE (name));"
             );
         }
         if (tabelNotExists("cell")) {
             createTable(
-                    "CREATE TABLE cell (" +
-                            "  cell_id SERIAL PRIMARY KEY NOT NULL, " +
-                            "  board_id INT NOT NULL REFERENCES Board(board_id) ON DELETE CASCADE, " +
-                            "  x INT NOT NULL, " +
-                            "  y INT NOT NULL, " +
-                            "  value BOOLEAN NOT NULL, " +
-                            "  UNIQUE (board_id, x, y)" +
-                            ");"
+                    "CREATE TABLE cell ("
+                           + "  cell_id SERIAL PRIMARY KEY NOT NULL, "
+                           + "  board_id INT NOT NULL REFERENCES Board(board_id) ON DELETE CASCADE, "
+                           + "  x INT NOT NULL, "
+                           + "  y INT NOT NULL, "
+                           + "  value BOOLEAN NOT NULL, "
+                           + "  UNIQUE (board_id, x, y));"
             );
         }
 
         try {
             connection.commit();
-        } catch(SQLException se) {
+        } catch (SQLException se) {
             throw new DaoJdbcException(DaoJdbcException.DATABASE_COMMIT_ERROR, se);
         }
 
         }
 
     private boolean tabelNotExists(String name) throws DaoJdbcException {
-        String checkTableSql = "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = ?)" +
-                "AS table_existence;";
+        String checkTableSql = "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = ?)"
+        + "AS table_existence;";
 
         try {
             PreparedStatement preparedStatement = connection.prepareStatement(checkTableSql);
@@ -79,7 +77,7 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     }
 
     private void createTable(String createTableStatement) throws DaoJdbcException {
-        try{
+        try {
             Statement tableStatement = connection.createStatement();
             tableStatement.execute(createTableStatement);
         } catch (SQLException e) {
